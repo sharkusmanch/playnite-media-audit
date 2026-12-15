@@ -34,6 +34,7 @@ namespace MediaAudit
         public List<Guid> IncludedFilterPresetIds { get; set; } = new List<Guid>();
         public List<Guid> ExcludedFilterPresetIds { get; set; } = new List<Guid>();
         public bool AutoRepairInstalled { get; set; }
+        // Keep the persisted keys so upgrades retain the existing limit and interval.
         public int MaxRetriesPerWindow { get; set; } = 5;
         public int RetryWindowMinutes { get; set; } = 60;
         public bool PreferNewGames { get; set; } = true;
@@ -490,9 +491,9 @@ namespace MediaAudit
                 errors.Add(ResourceProvider.GetString("LOC_MediaAudit_Filter_Choose"));
             if (BackgroundScanEnabled && ScanIntervalMinutes < 1)
                 errors.Add(ResourceProvider.GetString("LOC_MediaAudit_Validation_ScanInterval"));
-            if (MaxRetriesPerWindow < 0 || MaxRetriesPerWindow > RetryBudget.MaxLimit)
+            if (MaxRetriesPerWindow < 0 || MaxRetriesPerWindow > RepairBudget.MaxLimit)
                 errors.Add(ResourceProvider.GetString("LOC_MediaAudit_Validation_RetryLimit"));
-            if (RetryWindowMinutes < 1 || RetryWindowMinutes > RetryBudget.MaxMinutes)
+            if (RetryWindowMinutes < 1 || RetryWindowMinutes > RepairBudget.MaxMinutes)
                 errors.Add(ResourceProvider.GetString("LOC_MediaAudit_Validation_RetryWindow"));
             if (IconMinSize < 1)
                 errors.Add(ResourceProvider.GetString("LOC_MediaAudit_Validation_IconMinSize"));

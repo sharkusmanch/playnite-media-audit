@@ -7,7 +7,7 @@ using System.Web.Script.Serialization;
 namespace MediaAudit
 {
     // Count attempts by media item. A provider can issue several HTTP requests per item.
-    internal sealed class RetryBudget
+    internal sealed class RepairBudget
     {
         internal const int MaxLimit = 10000;
         internal const int MaxMinutes = 7 * 24 * 60;
@@ -20,7 +20,7 @@ namespace MediaAudit
         internal DateTime? ResumeUtc { get; private set; }
         internal int Deferred { get; private set; }
 
-        internal RetryBudget(string path, int limit, int minutes)
+        internal RepairBudget(string path, int limit, int minutes)
         {
             _path = path;
             _limit = Math.Min(MaxLimit, Math.Max(0, limit));
@@ -29,23 +29,24 @@ namespace MediaAudit
             {
                 var saved = _json.Deserialize<List<long>>(File.ReadAllText(path));
                 if (saved == null || saved.Exists(t => t <= 0 || t > DateTime.MaxValue.AddMinutes(-MaxMinutes).Ticks))
-                    throw new InvalidDataException("Invalid retry budget history.");
+                    throw new InvalidDataException("Invalid repair limit history.");
                 _starts = saved;
                 _starts.Sort();
             }
-            catch (FileNotFoundException) { /* No retries yet. */ }
+            catch (FileNotFoundException) { /* No repair attempts yet. */ }
             catch (Exception ex)
             {
-                logger.Warn(ex, "Cannot read Media Audit retry history. Pausing retries for this pass.");
+                logger.Warn(ex, "Cannot read Media Audit repair limit history. Pausing downloads for this pass.");
                 _limit = 0;
+                HistoryUnavailable = true;
             }
         }
 
-        internal bool TryStart(bool isRetry, DateTime now)
+        internal bool HistoryUnavailable { get; private set; }
+
+        internal bool TryStart(DateTime now)
         {
-            if (!isRetry)
-                return true;
-            if (_limit == 0)
+            if (_limit == 0 || HistoryUnavailable)
             {
                 Deferred++;
                 return false;
@@ -59,16 +60,32 @@ namespace MediaAudit
                 if (first > now.Subtract(_window).Ticks)
                 {
                     Deferred++;
-                    if (!ResumeUtc.HasValue)
-                        ResumeUtc = new DateTime(first, DateTimeKind.Utc).Add(_window);
+                    ResumeUtc = new DateTime(first, DateTimeKind.Utc).Add(_window);
                     return false;
                 }
             }
-            _starts.Add(now.Ticks);
+            // Keep the window ordered if the clock is adjusted backwards.
+            int index = _starts.BinarySearch(now.Ticks);
+            _starts.Insert(index < 0 ? ~index : index, now.Ticks);
             if (_starts.Count > MaxLimit)
                 _starts.RemoveRange(0, _starts.Count - MaxLimit);
             // Charge before starting so interruption or a restart cannot reset the cap.
-            RepairBackoff.WriteAtomic(_path, _json.Serialize(_starts));
+            try
+            {
+                RepairBackoff.WriteAtomic(_path, _json.Serialize(_starts));
+            }
+            catch (Exception ex)
+            {
+                logger.Warn(ex, "Cannot save the repair limit history. Pausing downloads for this pass.");
+                HistoryUnavailable = true;
+                Deferred++;
+                return false;
+            }
+            // A later item can take the slot that opened during this pass.
+            // Previously deferred work still needs a wake-up at the next opening.
+            if (Deferred > 0)
+                ResumeUtc = _starts.Count < _limit ? now :
+                    new DateTime(_starts[_starts.Count - _limit], DateTimeKind.Utc).Add(_window);
             return true;
         }
     }

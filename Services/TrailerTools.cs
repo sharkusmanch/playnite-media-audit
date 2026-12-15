@@ -123,18 +123,24 @@ namespace MediaAudit
             public double? duration { get; set; }
         }
 
-        internal bool FromYouTube(Game game, string destination)
+        internal string YouTubeQuery(Game game)
         {
             if (!Ready || !File.Exists(_youtube) || string.IsNullOrWhiteSpace(game.Name))
+                return null;
+            if (MediaMatch.Platforms(game).Length == 0 && (MediaMatch.Emulated(game) || !game.ReleaseYear.HasValue))
+                return null;
+            var query = Regex.Replace(game.Name, @"[^\p{L}\p{Nd} ]", " ").Trim();
+            return query.Length < 4 || query.Length > 160 ? null : query;
+        }
+
+        internal bool FromYouTube(Game game, string destination)
+        {
+            var query = YouTubeQuery(game);
+            if (query == null)
                 return false;
             var name = game.Name;
             var platforms = MediaMatch.Platforms(game);
             var emulated = MediaMatch.Emulated(game);
-            if (platforms.Length == 0 && (emulated || !game.ReleaseYear.HasValue))
-                return false;
-            var query = Regex.Replace(name, @"[^\p{L}\p{Nd} ]", " ").Trim();
-            if (query.Length < 4 || query.Length > 160)
-                return false;
             const string common = "--ignore-config --quiet --no-playlist --no-progress --encoding utf-8 ";
             var lines = Run(_youtube, common + "--flat-playlist --playlist-end 6 --dump-json " +
                 $"\"ytsearch6:{query} official launch trailer\"", 60);

@@ -56,6 +56,8 @@ namespace MediaAudit.Tests
                     Assert.NotEqual(entry.Value, text);
             }
             Assert.Contains("repair-retries.json", translated["LOC_MediaAudit_RepairHistoryError"]);
+            Assert.Contains("repair-retry-history.json", translated["LOC_MediaAudit_RepairHistoryError"]);
+            Assert.Contains("0", translated["LOC_MediaAudit_Settings_RetryHint"]);
         }
 
         [Fact]

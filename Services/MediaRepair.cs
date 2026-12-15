@@ -21,7 +21,7 @@ namespace MediaAudit
         private readonly Func<bool> _canWrite;
         private readonly TrailerTools _tools;
         private readonly GameScope _scope;
-        internal RetryBudget Budget { get; }
+        internal RepairBudget Budget { get; }
 
         internal MediaRepair(IPlayniteAPI api, MediaAuditSettings settings, string dataPath,
             CancellationToken token, Func<bool> canWrite, TrailerTools tools = null, GameScope scope = null)
@@ -30,7 +30,7 @@ namespace MediaAudit
             _scope = scope ?? new GameScope(settings, api.Database);
             _settings = settings;
             _retryFile = Path.Combine(dataPath, "repair-retries.json");
-            Budget = new RetryBudget(Path.Combine(dataPath, "repair-retry-history.json"),
+            Budget = new RepairBudget(Path.Combine(dataPath, "repair-retry-history.json"),
                 settings.MaxRetriesPerWindow, settings.RetryWindowMinutes);
             _token = token;
             _canWrite = canWrite;
@@ -142,7 +142,7 @@ namespace MediaAudit
         {
             bool force = request.Manual;
             var retries = new RepairBackoff(_retryFile);
-            if (!retries.Available)
+            if (!retries.Available || Budget.HistoryUnavailable)
             {
                 HistoryUnavailable = true;
                 return false;
@@ -186,8 +186,26 @@ namespace MediaAudit
                                 continue;
                             if (!retries.Due(game.Id, type, DateTime.UtcNow, force))
                                 continue;
-                            if (!CanPublish(game) || !Budget.TryStart(batch.IsRetry, DateTime.UtcNow))
+                            // Don't reserve a slot when no eligible downloader can run.
+                            if (trailer || logo)
+                            {
+                                bool ambiguous = steam.Ambiguous(game);
+                                bool canUseSteam = steamIds.TryGetValue(game.Id, out var cached)
+                                    ? cached != null : SteamMedia.CanLookup(game, out ambiguous);
+                                if (!canUseSteam && (!trailer || ambiguous || !_settings.SearchYouTube || tools.YouTubeQuery(game) == null))
+                                    continue;
+                            }
+                            if (!CanPublish(game))
                                 continue;
+                            if (!Budget.TryStart(DateTime.UtcNow))
+                            {
+                                if (Budget.HistoryUnavailable)
+                                {
+                                    HistoryUnavailable = true;
+                                    return false;
+                                }
+                                continue;
+                            }
 
                             if (folder == null)
                             {

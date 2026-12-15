@@ -169,7 +169,7 @@ namespace MediaAudit
                         _repairTimer?.Change(delay.Value, TimeSpan.FromHours(4));
                 }
                 var deferred = repair.Budget.Deferred;
-                logger.Info($"Media repair: finished. Retry limit deferred {deferred} item(s).");
+                logger.Info($"Media repair: finished. Global repair limit deferred {deferred} item(s).");
                 if (request.Manual && !_stopped)
                     PlayniteApi.Notifications.Add(new NotificationMessage("MediaAudit_Repair",
                         deferred > 0 ? string.Format(ResourceProvider.GetString("LOC_MediaAudit_RepairDeferred"), deferred)

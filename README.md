@@ -41,7 +41,7 @@ By default, scans cover your library or manual selection and repairs cover insta
 
 1. Turn on **Use filter presets for scans and repairs**. Choose **Include** next to at least one saved Playnite filter. Games matching any included preset qualify, once per game.
 2. Choose **Exclude** next to any presets you want to omit. Exclusions win even when another preset includes the game.
-3. Select **Preview matches** to see the total and how many games are uninstalled. Previewing never downloads or tags anything. A broad filter can start many first attempts when automatic repair is on.
+3. Select **Preview matches** to see the total and how many games are uninstalled. Previewing never downloads or tags anything. All matching games share the same repair limit.
 4. Save the settings. Use **Scan matching games’ media** to audit, or **Repair matching games’ media** to run a repair. The selected-games command checks only selected games that also match.
 
 **Uninstalled games qualify in preset mode.** This overrides the individual installed-only checks while the mode is enabled. The same filters apply to scheduled scans, game updates, automatic repairs and manual commands. The enabled media checks and download choices still apply. A filter named “Missing Trailer” selects games, so those games may also get other enabled repairs.
@@ -56,7 +56,7 @@ In **Media Audit → Settings → Repair installed game media**, choose which me
 |---|---|---|
 | Automatic repair | Off | Checks installed games on startup, installation, library updates and every four hours. |
 | Prioritize new games | On | Handles first attempts before retries, starting with new installations and recent additions. |
-| Maximum retries | 5 | Limits repeat attempts across all games. Set to 0 to pause retries while allowing first attempts. |
+| Global repair limit | 5 | Limits all repair attempts across games and media types, including first attempts, retries and manual runs. Set to 0 to pause repairs. |
 | Rolling window | 60 minutes | Counts attempts in the preceding interval. Each slot becomes available when that attempt leaves the window. |
 | Download trailers from Steam | On | Looks for missing full trailers. Requires FFmpeg and FFprobe. |
 | Search YouTube | Off | Uses yt-dlp to look for an official trailer when Steam has none. Requires trailer downloads to be enabled. |
@@ -71,7 +71,8 @@ The download options apply to manual and automatic repairs. Enabling a download 
 
 - Automatic repair checks eligible games after startup, installation and library updates. It also checks local files every four hours. Starting a game or editing settings pauses repair. When play or editing ends, unfinished manual work resumes in the same Playnite session, preserving new-install priority and completed attempts.
 - **Prioritize newly installed and recently added games** puts first attempts ahead of retries. Games just installed in this session go first, followed by the most recently added installed games. Turn this off to keep visible games first.
-- **Maximum retries** defaults to 5 per **rolling window** of 60 minutes. Set the limit to 0 to pause retries. First attempts stay available. Each repeat attempt for one media item uses one slot, including manual retries. Providers may make several requests per attempt. The extension saves attempt times in `repair-retry-history.json` across restarts. Deferred automatic retries resume as slots open.
+- **Global repair limit** defaults to 5 attempts per **rolling window** of 60 minutes. Manual and automatic runs share this limit across all games, presets and media types. Each attempt to repair one media item uses one slot, even if no match is found. A trailer and a cover for the same game use two slots. One attempt may query several providers. Scans, tagging, previews and skipped items use no slots. Setting the limit to 0 pauses downloads and replacements while audits continue.
+- The extension records attempts before starting work and keeps the rolling history in `repair-retry-history.json` across restarts and settings changes. Deferred items retain their previous backoff. Automatic repair resumes as slots open. Manual repair can bypass the individual retry wait and still uses the global limit.
 - An unsuccessful download waits **1, 3, 7, 14, then 30 days** between attempts, capped at 30 days. Each game's trailer, logo, cover, background and icon have independent timers stored in `repair-retries.json` in the extension data folder. Repairing an item or finding it fixed locally clears its timer. A manual repair bypasses the wait.
 - Covers, backgrounds and icons follow the saved per-field order in **Playnite → Settings → Metadata**. The extension reads this order each pass, skips disabled imports and asks loaded providers in background mode. Official Store uses the game's owning library. By default the first image that passes the configured size and shape checks wins. Providers determine which game their search matches.
 - **Prefer 4K backgrounds** can query additional providers until one returns a suitable 4K image. Existing backgrounds that pass your checks stay in place. For exact 16:9 backgrounds at any resolution, set the ratio to 1.777777777777778, tolerance to 0 and minimum dimensions to 16 × 9. The 4K preset makes 3840 × 2160 a minimum, so leave that preset off if you want smaller images to qualify.

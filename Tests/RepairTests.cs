@@ -19,7 +19,7 @@ namespace MediaAudit.Tests
         }
 
         [Fact]
-        public void ExistingProfilesGetBoundedRetriesAndPriorityByDefault()
+        public void ExistingProfilesGetBoundedRepairsAndPriorityByDefault()
         {
             var settings = new MediaAuditSettings();
             Assert.True(settings.PreferNewGames);
@@ -45,8 +45,8 @@ namespace MediaAudit.Tests
                 backoff.Save();
                 var before = File.ReadAllBytes(path);
                 Assert.True(backoff.Due(gameId, MediaType.Trailer, now.AddDays(1), false));
-                var paused = new RetryBudget(path + ".history", 0, 60);
-                Assert.False(paused.TryStart(backoff.IsRetry(gameId, MediaType.Trailer), now.AddDays(1)));
+                var paused = new RepairBudget(path + ".history", 0, 60);
+                Assert.False(paused.TryStart(now.AddDays(1)));
                 Assert.Equal(1, paused.Deferred);
                 backoff.Save();
                 Assert.Equal(before, File.ReadAllBytes(path));
@@ -60,24 +60,58 @@ namespace MediaAudit.Tests
         }
 
         [Fact]
-        public void RetryLimitRollsAcrossPassesRestartsAndSettingChanges()
+        public void GlobalRepairLimitRollsAcrossPassesRestartsAndSettingChanges()
         {
             var path = Path.Combine(Path.GetTempPath(), Guid.NewGuid() + ".json");
             var now = new DateTime(2026, 1, 1, 10, 45, 0, DateTimeKind.Utc);
             try
             {
-                var limit = new RetryBudget(path, 2, 60);
-                Assert.True(limit.TryStart(true, now));
-                Assert.True(limit.TryStart(true, now.AddMinutes(20)));
-                limit = new RetryBudget(path, 2, 60);
-                Assert.False(limit.TryStart(true, now.AddMinutes(59)));
+                var limit = new RepairBudget(path, 2, 60);
+                Assert.True(limit.TryStart(now));
+                Assert.True(limit.TryStart(now.AddMinutes(20)));
+                limit = new RepairBudget(path, 2, 60);
+                Assert.False(limit.TryStart(now.AddMinutes(59)));
                 Assert.Equal(now.AddHours(1), limit.ResumeUtc);
-                Assert.True(limit.TryStart(false, now.AddMinutes(59)));
-                Assert.True(limit.TryStart(true, now.AddHours(1)));
-                Assert.False(new RetryBudget(path, 2, 60).TryStart(true, now.AddMinutes(79)));
-                Assert.True(new RetryBudget(path, 2, 60).TryStart(true, now.AddMinutes(80)));
-                Assert.False(new RetryBudget(path, 1, 120).TryStart(true, now.AddMinutes(90)));
-                Assert.True(new RetryBudget(path, 1, 10).TryStart(true, now.AddMinutes(90)));
+                Assert.True(limit.TryStart(now.AddHours(1)));
+                Assert.Equal(now.AddMinutes(80), limit.ResumeUtc);
+                Assert.False(new RepairBudget(path, 2, 60).TryStart(now.AddMinutes(79)));
+                Assert.True(new RepairBudget(path, 2, 60).TryStart(now.AddMinutes(80)));
+                Assert.False(new RepairBudget(path, 1, 120).TryStart(now.AddMinutes(90)));
+                Assert.True(new RepairBudget(path, 1, 10).TryStart(now.AddMinutes(90)));
+            }
+            finally { File.Delete(path); }
+        }
+
+        [Fact]
+        public void FailedReservationWriteStopsWorkWithoutOverwritingHistory()
+        {
+            string path = Path.Combine(Path.GetTempPath(), Guid.NewGuid() + ".json");
+            try
+            {
+                File.WriteAllText(path, "[]");
+                var budget = new RepairBudget(path, 5, 60);
+                using (File.Open(path, FileMode.Open, FileAccess.Read, FileShare.None))
+                    Assert.False(budget.TryStart(DateTime.UtcNow));
+                Assert.True(budget.HistoryUnavailable);
+                Assert.False(budget.TryStart(DateTime.UtcNow));
+                Assert.Equal("[]", File.ReadAllText(path));
+            }
+            finally { File.Delete(path); }
+        }
+
+        [Fact]
+        public void ClockRollbackAndRestartCannotReturnExtraRepairSlots()
+        {
+            var path = Path.Combine(Path.GetTempPath(), Guid.NewGuid() + ".json");
+            var now = DateTime.UtcNow;
+            try
+            {
+                var budget = new RepairBudget(path, 2, 60);
+                Assert.True(budget.TryStart(now));
+                Assert.True(budget.TryStart(now.AddMinutes(-10)));
+                Assert.False(budget.TryStart(now.AddMinutes(49)));
+                Assert.Equal(now.AddMinutes(50), budget.ResumeUtc);
+                Assert.False(new RepairBudget(path, 2, 60).TryStart(now.AddMinutes(49)));
             }
             finally { File.Delete(path); }
         }
@@ -95,11 +129,12 @@ namespace MediaAudit.Tests
         }
 
         [Fact]
-        public void PausingRetriesStillAllowsNewItems()
+        public void ZeroPausesAllRepairs()
         {
-            var limit = new RetryBudget(Path.Combine(Path.GetTempPath(), Guid.NewGuid() + ".json"), 0, 60);
-            Assert.False(limit.TryStart(true, DateTime.UtcNow));
-            Assert.True(limit.TryStart(false, DateTime.UtcNow));
+            var limit = new RepairBudget(Path.Combine(Path.GetTempPath(), Guid.NewGuid() + ".json"), 0, 60);
+            Assert.False(limit.TryStart(DateTime.UtcNow));
+            Assert.False(limit.TryStart(DateTime.UtcNow));
+            Assert.Equal(2, limit.Deferred);
             Assert.Null(limit.ResumeUtc);
         }
 

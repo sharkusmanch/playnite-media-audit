@@ -26,7 +26,7 @@ namespace MediaAudit.Tests
             RepairLogos = false,
             RepairArtwork = true,
             ReplaceLowQualityArtwork = true,
-            MaxRetriesPerWindow = 0,
+            MaxRetriesPerWindow = 5,
             CoverMinWidth = 300,
             CoverMinHeight = 300,
             CoverAspectRatio = 1
@@ -114,6 +114,7 @@ namespace MediaAudit.Tests
         [InlineData("replacement-off")]
         public async Task UnknownQualityDoesNotResetPausedRetries(string reason)
         {
+            _settings.MaxRetriesPerWindow = 0;
             _game.CoverImage = ImagePath;
             using (var image = new Bitmap(100, 100)) image.Save(ImagePath);
             PriorMiss();
@@ -181,7 +182,7 @@ namespace MediaAudit.Tests
             _game.IsInstalled = false;
             _settings.UseFilterPresets = true;
             _settings.IncludedFilterPresetIds.Add(Guid.NewGuid());
-            _settings.MaxRetriesPerWindow = 1;
+            _settings.MaxRetriesPerWindow = 2;
             bool included = true;
             var scope = new GameScope(_settings, (id, game) => included);
             var repair = new MediaRepair(_api, _settings, _root, _cancel.Token, () => true, scope: scope);
@@ -189,10 +190,75 @@ namespace MediaAudit.Tests
             Assert.True(await repair.Run(games, new ScanResult(), new RepairRequest(), () => false, g => null));
             Assert.True(File.Exists(State));
             var original = File.ReadAllText(State);
+            var charged = File.ReadAllText(BudgetFile);
             included = false;
             Assert.True(await repair.Run(games, new ScanResult(), new RepairRequest { Manual = true }, () => false, g => null));
             Assert.Equal(original, File.ReadAllText(State));
-            Assert.False(File.Exists(Path.Combine(_root, "repair-retry-history.json")));
+            Assert.Equal(charged, File.ReadAllText(BudgetFile));
+        }
+
+        private string BudgetFile => Path.Combine(_root, "repair-retry-history.json");
+
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public async Task GlobalLimitCoversInitialFieldsRetriesOtherGamesAndManualRuns(bool manualFirst)
+        {
+            _settings.MaxRetriesPerWindow = 1;
+            _game.Icon = null;
+            int requests = 0;
+            _provider = () => requests++;
+            await Run(manualFirst);
+            Assert.Equal(1, requests);
+            Assert.True(new RepairBackoff(State).IsRetry(_game.Id, MediaType.Icon));
+            Assert.False(new RepairBackoff(State).IsRetry(_game.Id, MediaType.Cover));
+            var budget = File.ReadAllText(BudgetFile);
+            var misses = File.ReadAllText(State);
+            await Run(true);
+            _game.Id = Guid.NewGuid();
+            await Run(!manualFirst);
+            Assert.Equal(1, requests);
+            Assert.Equal(budget, File.ReadAllText(BudgetFile));
+            Assert.Equal(misses, File.ReadAllText(State));
+        }
+
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public async Task ZeroStopsFirstAttemptsWithoutCreatingFailureHistory(bool manual)
+        {
+            _settings.MaxRetriesPerWindow = 0;
+            int requests = 0;
+            _provider = () => requests++;
+            await Run(manual);
+            Assert.Equal(0, requests);
+            Assert.False(File.Exists(State));
+            Assert.False(File.Exists(BudgetFile));
+        }
+
+        [Fact]
+        public async Task UnreadableLimitHistoryBlocksNewItemsAndStaysIntact()
+        {
+            File.WriteAllText(BudgetFile, "damaged");
+            int requests = 0;
+            _provider = () => requests++;
+            await Run(true);
+            Assert.Equal(0, requests);
+            Assert.Equal("damaged", File.ReadAllText(BudgetFile));
+            Assert.False(File.Exists(State));
+        }
+
+        [Fact]
+        public async Task IneligibleLogoLookupLeavesTheSlotForArtwork()
+        {
+            _settings.RepairLogos = true;
+            _settings.MaxRetriesPerWindow = 1;
+            int requests = 0;
+            _provider = () => requests++;
+            await Run();
+            Assert.Equal(1, requests);
+            Assert.False(new RepairBackoff(State).IsRetry(_game.Id, MediaType.Logo));
+            Assert.True(new RepairBackoff(State).IsRetry(_game.Id, MediaType.Cover));
         }
 
         [Fact]

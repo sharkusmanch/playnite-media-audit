@@ -47,18 +47,27 @@ namespace MediaAudit
             public Item[] items { get; set; }
         }
 
+        internal static bool CanLookup(Game game, out bool ambiguous)
+        {
+            var id = MediaMatch.SteamId(game, out ambiguous);
+            return id != null || (!ambiguous && CanSearch(game));
+        }
+
+        private static bool CanSearch(Game game)
+        {
+            if (string.IsNullOrWhiteSpace(game.Name) || MediaMatch.Emulated(game) || !game.ReleaseYear.HasValue)
+                return false;
+            var platforms = MediaMatch.Platforms(game);
+            return platforms.Length == 0 || platforms.Any(MediaMatch.Computer);
+        }
+
         internal async Task<string> FindApp(Game game)
         {
             var id = MediaMatch.SteamId(game, out bool ambiguous);
             if (ambiguous)
                 _ambiguous.Add(game.Id);
-            if (ambiguous || id != null || string.IsNullOrWhiteSpace(game.Name))
+            if (ambiguous || id != null || !CanSearch(game))
                 return id;
-            if (MediaMatch.Emulated(game) || !game.ReleaseYear.HasValue)
-                return null;
-            var platforms = MediaMatch.Platforms(game);
-            if (platforms.Length > 0 && !platforms.Any(MediaMatch.Computer))
-                return null;
 
             var results = await Get<SearchResult>("https://store.steampowered.com/api/storesearch/?l=english&cc=us&term=" +
                 Uri.EscapeDataString(game.Name)).ConfigureAwait(false);
