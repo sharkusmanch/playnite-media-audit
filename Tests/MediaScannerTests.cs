@@ -271,6 +271,40 @@ namespace MediaAudit.Tests
             Assert.Empty(Scan().Issues);
         }
 
+        [Theory]
+        [InlineData("song.mp3")]
+        [InlineData("theme.MP3")]
+        [InlineData("theme.flac")]
+        [InlineData("theme.ogg")]
+        [InlineData("theme.spc")]
+        public void UniPlaySongFilesCountForTheMatchingGame(string name)
+        {
+            _settings.CheckGameMusic = true;
+            var root = Path.Combine(_root, "ExtraMetadata", "UniPlaySong", "Games");
+            var dir = Directory.CreateDirectory(Path.Combine(root, _game.Id.ToString())).FullName;
+            var other = Directory.CreateDirectory(Path.Combine(root, Guid.NewGuid().ToString())).FullName;
+            File.WriteAllText(Path.Combine(other, name), "another game");
+            File.WriteAllText(Path.Combine(dir, "song.mp3.part"), "partial file");
+            File.WriteAllText(Path.Combine(dir, "song.mp3part"), "partial file");
+            File.WriteAllText(Path.Combine(dir, "metadata.txt"), "title");
+            File.WriteAllText(Path.Combine(dir, name), "");
+            Assert.Equal(MediaType.GameMusic, Scan().Issues.Single().MediaType);
+            File.WriteAllText(Path.Combine(dir, name), "track");
+            var result = Scan();
+            Assert.Empty(result.Issues);
+            Assert.False(result.IsIndeterminate(_game.Id, MediaType.GameMusic));
+        }
+
+        [Fact]
+        public void PlayniteSoundStillCountsWhenUniPlaySongHasOnlyMetadata()
+        {
+            _settings.CheckGameMusic = true;
+            var dir = Directory.CreateDirectory(Path.Combine(_root, "ExtraMetadata", "UniPlaySong", "Games", _game.Id.ToString()));
+            File.WriteAllText(Path.Combine(dir.FullName, "title.txt"), "song title");
+            File.WriteAllText(Path.Combine(Music, "title.mp3"), "track");
+            Assert.Empty(Scan().Issues);
+        }
+
         [Fact]
         public void MusicRequiresExactMp3ExtensionAndAcceptsAnyNonEmptyTrack()
         {

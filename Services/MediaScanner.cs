@@ -16,6 +16,15 @@ namespace MediaAudit
         private readonly MediaAuditSettings _settings;
         private readonly string _extraMetadataPath;
         private readonly string _playniteSoundPath;
+        private readonly string _uniPlaySongPath;
+        // UniPlaySong 1.9.7, Constants.SupportedAudioExtensions. Companion
+        // metadata, folders for other games and partial downloads don't qualify.
+        private static readonly HashSet<string> UniPlaySongFormats = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        {
+            ".mp3", ".wav", ".ogg", ".flac", ".wma", ".aif", ".m4a", ".aac", ".mid",
+            ".vgm", ".vgz", ".spc", ".nsf", ".nsfe", ".gbs", ".gym", ".hes", ".kss",
+            ".sap", ".ay", ".psf", ".minipsf"
+        };
 
         public MediaScanner(IPlayniteAPI api, MediaAuditSettings settings)
             : this(api.Paths.ConfigurationPath, reference => api.Database.GetFullFilePath(reference), settings) { }
@@ -26,6 +35,7 @@ namespace MediaAudit
             _settings = settings;
             _extraMetadataPath = Path.Combine(configurationPath, "ExtraMetadata", "games");
             _playniteSoundPath = Path.Combine(configurationPath, "ExtraMetadata", "PlayniteSound", "games");
+            _uniPlaySongPath = Path.Combine(configurationPath, "ExtraMetadata", "UniPlaySong", "Games");
         }
 
         public ScanResult ScanGames(IEnumerable<Game> games) => ScanGames(games, CancellationToken.None);
@@ -125,20 +135,33 @@ namespace MediaAudit
             return present;
         }
 
-        private void CheckGameMusicExists(Game game, ScanResult result)
+        private static bool? HasTrack(string root, Guid id, Func<string, bool> supported)
         {
-            var musicDir = new DirectoryInfo(Path.Combine(_playniteSoundPath, game.Id.ToString()));
+            var musicDir = new DirectoryInfo(Path.Combine(root, id.ToString()));
             try
             {
-                // .NET Framework's *.mp3 wildcard also matches longer extensions.
-                var present = Probe(musicDir.FullName, game, MediaType.GameMusic, result, true);
-                if (!present.HasValue || (present.Value && musicDir.EnumerateFiles("*.mp3").Any(file =>
-                    file.Extension.Equals(".mp3", StringComparison.OrdinalIgnoreCase) && file.Length > 0)))
-                    return;
+                var present = Present(musicDir.FullName, true);
+                if (present != true)
+                    return present;
+                return musicDir.EnumerateFiles().Any(file => supported(file.Extension) && file.Length > 0);
             }
             catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
             {
-                logger.Warn(ex, $"Cannot inspect game music for '{game.Name}'.");
+                logger.Warn(ex, $"Cannot inspect game music for {id}.");
+                return null;
+            }
+        }
+
+        private void CheckGameMusicExists(Game game, ScanResult result)
+        {
+            var ups = HasTrack(_uniPlaySongPath, game.Id, UniPlaySongFormats.Contains);
+            if (ups == true)
+                return;
+            var sound = HasTrack(_playniteSoundPath, game.Id, ext => ext.Equals(".mp3", StringComparison.OrdinalIgnoreCase));
+            if (sound == true)
+                return;
+            if (!ups.HasValue || !sound.HasValue)
+            {
                 result.MarkIndeterminate(game.Id, MediaType.GameMusic);
                 return;
             }

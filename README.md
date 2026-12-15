@@ -18,7 +18,7 @@ Your existing scan settings carry over. Automatic repair, YouTube search and art
 - **Backgrounds** -- landscape validation with presets from 720p to 4K and ultrawide
 - **Logos** -- aspect ratio and resolution checks via ExtraMetadata
 - **Trailers and microtrailers** -- existence checks via ExtraMetadata
-- **Game music** -- existence checks via PlayniteSound
+- **Game music** checks for local tracks from UniPlaySong or PlayniteSound. A non-empty track in either player’s folder for the game counts. The check ignores partial downloads and metadata files.
 
 ## Installation
 
