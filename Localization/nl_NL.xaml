@@ -115,4 +115,18 @@
     <sys:String x:Key="LOC_MediaAudit_Preset_AnyLogo">Elk logo</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Preset_Ultrawide">21:9 ultrabreed</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Preset_AnyLandscape">Elk liggend formaat</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Title">Opgeslagen Playnite-filters</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Enable">Gebruik opgeslagen filters voor scans en herstel</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Hint">Een spel hoeft maar aan één opgenomen filter te voldoen. Uitsluitingen krijgen voorrang. Ook niet-geïnstalleerde spellen tellen mee wanneer alleen geïnstalleerde spellen zijn aangevinkt.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Include">Opnemen</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Exclude">Uitsluiten</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Choose">Selecteer minstens één filter om op te nemen.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Preview">Resultaten bekijken</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Count">{0} overeenkomende spellen, waarvan {1} niet geïnstalleerd</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Missing">Ontbrekend filter ({0})</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Empty">Geen spel in deze selectie voldoet aan de filters.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Error">Een opgeslagen filter ontbreekt of is niet beschikbaar. Controleer de selectie in de instellingen van Media Audit.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Repair">Media van overeenkomende spellen herstellen</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Scan">Media van overeenkomende spellen scannen</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Done">Mediacontrole voor overeenkomende spellen voltooid.</sys:String>
 </ResourceDictionary>

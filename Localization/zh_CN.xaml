@@ -115,4 +115,18 @@
     <sys:String x:Key="LOC_MediaAudit_Preset_AnyLogo">任意徽标</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Preset_Ultrawide">21:9 超宽屏</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Preset_AnyLandscape">任意横版</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Title">Playnite 筛选预设</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Enable">使用筛选预设进行扫描和修复</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Hint">匹配任一包含预设的游戏均会处理，排除项优先。即使选择了仅检查已安装的游戏，也会处理未安装的游戏。</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Include">包含</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Exclude">排除</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Choose">请至少选择一个要包含的预设。</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Preview">预览匹配结果</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Count">共匹配 {0} 款游戏，其中 {1} 款未安装</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Missing">预设缺失（{0}）</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Empty">所选游戏中没有符合预设条件的游戏。</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Error">筛选预设缺失或不可用。请在 Media Audit 设置中检查所选预设。</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Repair">修复匹配游戏的媒体</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Scan">扫描匹配游戏的媒体</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Done">已完成匹配游戏的媒体检查。</sys:String>
 </ResourceDictionary>

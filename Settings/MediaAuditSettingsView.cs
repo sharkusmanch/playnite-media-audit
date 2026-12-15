@@ -8,7 +8,7 @@ using System.Windows.Data;
 
 namespace MediaAudit
 {
-    public class MediaAuditSettingsView : UserControl
+    public partial class MediaAuditSettingsView : UserControl
     {
         private static readonly ILogger logger = LogManager.GetLogger();
 
@@ -66,10 +66,13 @@ namespace MediaAudit
             new MediaPreset { Name = "LOC_MediaAudit_Preset_AnyLandscape", AspectRatio = 1.6,   Tolerance = 0.5,  MinWidth = 1280, MinHeight = 720 },
         };
 
-        public MediaAuditSettingsView()
+        public MediaAuditSettingsView() : this(null) { }
+
+        internal MediaAuditSettingsView(IGameDatabase database)
         {
             logger.Debug("Initializing settings view.");
             var mainStack = new StackPanel { Margin = new Thickness(20) };
+            AddSection(mainStack, Loc("LOC_MediaAudit_Filter_Title"), stack => AddFilterOptions(stack, database));
 
             AddSection(mainStack, Loc("LOC_MediaAudit_Section_General"), stack =>
             {
@@ -80,7 +83,7 @@ namespace MediaAudit
                 AddCheckbox(stack, Loc("LOC_MediaAudit_Settings_TagUndesiredMedia"), "TagUndesiredMedia");
             });
 
-            AddSection(mainStack, Loc("LOC_MediaAudit_Section_Repair"), stack =>
+            _repairHeader = AddSection(mainStack, Loc("LOC_MediaAudit_Section_Repair"), stack =>
             {
                 AddCheckbox(stack, Loc("LOC_MediaAudit_Settings_AutoRepair"), "AutoRepairInstalled");
                 AddCheckbox(stack, Loc("LOC_MediaAudit_Settings_PreferNewGames"), "PreferNewGames");
@@ -255,20 +258,22 @@ namespace MediaAudit
             parent.Children.Add(panel);
         }
 
-        private static void AddSection(StackPanel parent, string header, Action<StackPanel> populate)
+        private static TextBlock AddSection(StackPanel parent, string header, Action<StackPanel> populate)
         {
             var stack = new StackPanel();
+            var title = new TextBlock { Text = header, TextWrapping = TextWrapping.Wrap };
             populate(stack);
             parent.Children.Add(new GroupBox
             {
-                Header = new TextBlock { Text = header, TextWrapping = TextWrapping.Wrap },
+                Header = title,
                 Content = stack,
                 Margin = new Thickness(0, 0, 0, 10),
                 Padding = new Thickness(10)
             });
+            return title;
         }
 
-        private static void AddCheckbox(StackPanel parent, string label, string binding)
+        private CheckBox AddCheckbox(StackPanel parent, string label, string binding)
         {
             var cb = new CheckBox
             {
@@ -278,6 +283,9 @@ namespace MediaAudit
             };
             cb.SetBinding(ToggleButton.IsCheckedProperty, new Binding(binding));
             parent.Children.Add(cb);
+            if (binding.EndsWith("InstalledOnly", StringComparison.Ordinal))
+                _installedOnly.Add(cb);
+            return cb;
         }
 
         private static void AddTextField(StackPanel parent, string label, string binding)

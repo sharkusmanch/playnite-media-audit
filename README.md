@@ -1,6 +1,6 @@
 # Media Audit
 
-Media Audit scans your Playnite library for missing media and artwork that fails your quality checks. It tags affected games and can repair media for installed games.
+Media Audit scans your Playnite library for missing media and artwork that fails your quality checks. It tags affected games and can repair media for installed games or games matched by saved Playnite filters.
 
 **Upgrading from 1.x**
 
@@ -35,6 +35,19 @@ Scans run automatically when a game is installed, added as installed, or its ico
 
 **Report missing icons, covers and backgrounds** controls missing references and missing files for those three fields. Extra media checks have their own switches. Trailer and music checks require a non-empty file with the expected extension. They do not decode media during routine scans. Existing videos, including empty ones, are left untouched for review. Skipped, remote or unreadable images retain their current tags.
 
+## Choose games with Playnite filter presets
+
+By default, scans cover your library or manual selection and repairs cover installed games. To choose a different set, open **Media Audit → Settings → Playnite filter presets**.
+
+1. Turn on **Use filter presets for scans and repairs**. Choose **Include** next to at least one saved Playnite filter. Games matching any included preset qualify, once per game.
+2. Choose **Exclude** next to any presets you want to omit. Exclusions win even when another preset includes the game.
+3. Select **Preview matches** to see the total and how many games are uninstalled. Previewing never downloads or tags anything. A broad filter can start many first attempts when automatic repair is on.
+4. Save the settings. Use **Scan matching games’ media** to audit, or **Repair matching games’ media** to run a repair. The selected-games command checks only selected games that also match.
+
+**Uninstalled games qualify in preset mode.** This overrides the individual installed-only checks while the mode is enabled. The same filters apply to scheduled scans, game updates, automatic repairs and manual commands. The enabled media checks and download choices still apply. A filter named “Missing Trailer” selects games, so those games may also get other enabled repairs.
+
+Preset IDs survive renames. Membership is evaluated at run time. If a preset is deleted or cannot be evaluated, the pass stops. Clear the missing selection or choose a replacement in Settings. Games outside the filters keep their tags and retry history. Turning preset mode off restores the normal scope and the saved installed-only options.
+
 ## Repair installed game media
 
 In **Media Audit → Settings → Repair installed game media**, choose which media to repair. Turn on automatic repair for unattended operation, or use **Extensions → Media Audit → Repair Installed Game Media** for a single pass. The ordinary scan commands only audit and tag.
@@ -56,7 +69,7 @@ The download options apply to manual and automatic repairs. Enabling a download 
 
 ### How repair works
 
-- Automatic repair checks installed games (including hidden ones) after startup, installation and library updates. It also checks local files every four hours. Starting a game or editing settings pauses repair. When play or editing ends, unfinished manual work resumes in the same Playnite session, preserving new-install priority and completed attempts.
+- Automatic repair checks eligible games after startup, installation and library updates. It also checks local files every four hours. Starting a game or editing settings pauses repair. When play or editing ends, unfinished manual work resumes in the same Playnite session, preserving new-install priority and completed attempts.
 - **Prioritize newly installed and recently added games** puts first attempts ahead of retries. Games just installed in this session go first, followed by the most recently added installed games. Turn this off to keep visible games first.
 - **Maximum retries** defaults to 5 per **rolling window** of 60 minutes. Set the limit to 0 to pause retries. First attempts stay available. Each repeat attempt for one media item uses one slot, including manual retries. Providers may make several requests per attempt. The extension saves attempt times in `repair-retry-history.json` across restarts. Deferred automatic retries resume as slots open.
 - An unsuccessful download waits **1, 3, 7, 14, then 30 days** between attempts, capped at 30 days. Each game's trailer, logo, cover, background and icon have independent timers stored in `repair-retries.json` in the extension data folder. Repairing an item or finding it fixed locally clears its timer. A manual repair bypasses the wait.

@@ -115,4 +115,18 @@
     <sys:String x:Key="LOC_MediaAudit_Preset_AnyLogo">Cualquier logotipo</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Preset_Ultrawide">21:9 ultrapanorámico</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Preset_AnyLandscape">Cualquier formato horizontal</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Title">Preajustes de filtro de Playnite</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Enable">Usar preajustes de filtro para analizar y reparar</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Hint">Basta con que el juego coincida con un preajuste incluido. Las exclusiones tienen prioridad. También se incluyen los juegos sin instalar aunque se haya elegido comprobar solo los instalados.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Include">Incluir</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Exclude">Excluir</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Choose">Selecciona al menos un preajuste para incluirlo.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Preview">Vista previa</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Count">{0} juegos coinciden, de los cuales {1} están sin instalar</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Missing">Falta el preajuste ({0})</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Empty">Ningún juego de esta selección coincide con los preajustes.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Error">Falta un preajuste de filtro o no está disponible. Revisa la selección en los ajustes de Media Audit.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Repair">Reparar los medios de los juegos coincidentes</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Scan">Analizar los medios de los juegos coincidentes</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Done">Se han comprobado los medios de los juegos coincidentes.</sys:String>
 </ResourceDictionary>

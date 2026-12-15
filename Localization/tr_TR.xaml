@@ -115,4 +115,18 @@
     <sys:String x:Key="LOC_MediaAudit_Preset_AnyLogo">Her türlü logo</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Preset_Ultrawide">21:9 ultra geniş</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Preset_AnyLandscape">Her yatay biçim</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Title">Playnite filtre önayarları</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Enable">Tarama ve onarım için filtre önayarlarını kullan</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Hint">Dahil edilen önayarlardan biriyle eşleşmek yeterlidir. Hariç tutulanlar önceliklidir. Yalnızca yüklü oyunlar seçili olsa bile yüklü olmayan oyunlar da kapsama alınır.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Include">Dahil et</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Exclude">Hariç tut</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Choose">Dahil etmek için en az bir önayar seçin.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Preview">Eşleşmeleri önizle</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Count">{0} oyun eşleşti, {1} tanesi yüklü değil</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Missing">Eksik önayar ({0})</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Empty">Seçimdeki hiçbir oyun önayarlarla eşleşmiyor.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Error">Bir filtre önayarı eksik veya kullanılamıyor. Media Audit ayarlarında seçimleri kontrol edin.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Repair">Eşleşen oyunların medyasını onar</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Scan">Eşleşen oyunların medyasını tara</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Done">Eşleşen oyunların medya denetimi tamamlandı.</sys:String>
 </ResourceDictionary>

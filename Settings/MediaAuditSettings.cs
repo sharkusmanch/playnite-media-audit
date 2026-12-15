@@ -30,6 +30,9 @@ namespace MediaAudit
         }
 
         // General
+        public bool UseFilterPresets { get; set; }
+        public List<Guid> IncludedFilterPresetIds { get; set; } = new List<Guid>();
+        public List<Guid> ExcludedFilterPresetIds { get; set; } = new List<Guid>();
         public bool AutoRepairInstalled { get; set; }
         public int MaxRetriesPerWindow { get; set; } = 5;
         public int RetryWindowMinutes { get; set; } = 60;
@@ -380,6 +383,9 @@ namespace MediaAudit
 
         private void CopyFrom(MediaAuditSettings source)
         {
+            UseFilterPresets = source.UseFilterPresets;
+            IncludedFilterPresetIds = new List<Guid>(source.IncludedFilterPresetIds ?? new List<Guid>());
+            ExcludedFilterPresetIds = new List<Guid>(source.ExcludedFilterPresetIds ?? new List<Guid>());
             BackgroundScanEnabled = source.BackgroundScanEnabled;
             AutoRepairInstalled = source.AutoRepairInstalled;
             MaxRetriesPerWindow = source.MaxRetriesPerWindow;
@@ -480,6 +486,8 @@ namespace MediaAudit
         public bool VerifySettings(out List<string> errors)
         {
             errors = new List<string>();
+            if (UseFilterPresets && IncludedFilterPresetIds.Count == 0)
+                errors.Add(ResourceProvider.GetString("LOC_MediaAudit_Filter_Choose"));
             if (BackgroundScanEnabled && ScanIntervalMinutes < 1)
                 errors.Add(ResourceProvider.GetString("LOC_MediaAudit_Validation_ScanInterval"));
             if (MaxRetriesPerWindow < 0 || MaxRetriesPerWindow > RetryBudget.MaxLimit)

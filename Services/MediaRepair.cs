@@ -20,12 +20,14 @@ namespace MediaAudit
         private readonly CancellationToken _token;
         private readonly Func<bool> _canWrite;
         private readonly TrailerTools _tools;
+        private readonly GameScope _scope;
         internal RetryBudget Budget { get; }
 
         internal MediaRepair(IPlayniteAPI api, MediaAuditSettings settings, string dataPath,
-            CancellationToken token, Func<bool> canWrite, TrailerTools tools = null)
+            CancellationToken token, Func<bool> canWrite, TrailerTools tools = null, GameScope scope = null)
         {
             _api = api;
+            _scope = scope ?? new GameScope(settings, api.Database);
             _settings = settings;
             _retryFile = Path.Combine(dataPath, "repair-retries.json");
             Budget = new RetryBudget(Path.Combine(dataPath, "repair-retry-history.json"),
@@ -173,7 +175,7 @@ namespace MediaAudit
                                 art == null || !art.Enabled(FieldFor(type)))
                                 continue;
                             var game = _api.Database.Games.Get(batch.Game.Id);
-                            if (game?.IsInstalled != true)
+                            if (!_scope.Allows(game, true))
                                 break;
                             var target = Path.Combine(_api.Paths.ConfigurationPath, "ExtraMetadata", "Games",
                                 game.Id.ToString(), trailer ? "VideoTrailer.mp4" : "Logo.png");
@@ -197,7 +199,7 @@ namespace MediaAudit
                                 if (!steamIds.TryGetValue(game.Id, out var id))
                                 {
                                     try { id = await steam.FindApp(game).ConfigureAwait(false); }
-                                    catch (Exception ex) when (!_token.IsCancellationRequested)
+                                    catch (Exception ex) when (!_token.IsCancellationRequested && !(ex is PresetUnavailableException))
                                     {
                                         logger.Warn(ex, $"Steam search failed for {game.Name}.");
                                     }
@@ -218,14 +220,14 @@ namespace MediaAudit
                                     if (path != null)
                                         SaveArtwork(game, art, field, original, path);
                                 }
-                                catch (Exception ex) when (!_token.IsCancellationRequested)
+                                catch (Exception ex) when (!_token.IsCancellationRequested && !(ex is PresetUnavailableException))
                                 {
                                     logger.Warn(ex, $"Unable to save {field} for {game.Name}.");
                                 }
                             }
                             _token.ThrowIfCancellationRequested();
                             var current = _api.Database.Games.Get(game.Id);
-                            if (current?.IsInstalled == true)
+                            if (_scope.Allows(current, true))
                             {
                                 RecordResult(retries, current, type, Inspect(current, type, target, true));
                                 request.Completed.Add(key);
@@ -236,7 +238,7 @@ namespace MediaAudit
                         if (folder != null && CanPublish(batch.Game))
                             rescan(_api.Database.Games.Get(batch.Game.Id));
                     }
-                    catch (Exception ex) when (!_token.IsCancellationRequested)
+                    catch (Exception ex) when (!_token.IsCancellationRequested && !(ex is PresetUnavailableException))
                     {
                         logger.Warn(ex, $"Media repair failed for {batch.Game.Name}.");
                     }
@@ -258,7 +260,7 @@ namespace MediaAudit
         private bool CanPublish(Game game)
         {
             _token.ThrowIfCancellationRequested();
-            return _canWrite() && _api.Database.Games.Get(game.Id)?.IsInstalled == true;
+            return _canWrite() && _scope.Allows(_api.Database.Games.Get(game.Id), true);
         }
 
         private async Task RepairTrailer(Game game, string id, SteamMedia steam, TrailerTools tools, string folder, string target)
@@ -277,7 +279,7 @@ namespace MediaAudit
                     }
                 }
             }
-            catch (Exception ex) when (!_token.IsCancellationRequested)
+            catch (Exception ex) when (!_token.IsCancellationRequested && !(ex is PresetUnavailableException))
             {
                 logger.Warn(ex, $"Steam trailer unavailable for {game.Name}.");
             }
@@ -290,7 +292,7 @@ namespace MediaAudit
                 if (tools.FromYouTube(game, path) && CanPublish(game) && Publish(path, target))
                     logger.Info($"Media repair: saved YouTube trailer for {game.Name}.");
             }
-            catch (Exception ex) when (!_token.IsCancellationRequested)
+            catch (Exception ex) when (!_token.IsCancellationRequested && !(ex is PresetUnavailableException))
             {
                 logger.Warn(ex, $"YouTube trailer unavailable for {game.Name}.");
             }
@@ -352,7 +354,7 @@ namespace MediaAudit
                         logger.Info($"Media repair: saved Steam logo for {game.Name}.");
                 }
             }
-            catch (Exception ex) when (!_token.IsCancellationRequested)
+            catch (Exception ex) when (!_token.IsCancellationRequested && !(ex is PresetUnavailableException))
             {
                 logger.Warn(ex, $"Steam logo unavailable for {game.Name}.");
             }

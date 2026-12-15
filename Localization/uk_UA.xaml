@@ -115,4 +115,18 @@
     <sys:String x:Key="LOC_MediaAudit_Preset_AnyLogo">Будь-який логотип</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Preset_Ultrawide">21:9 надширокий</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Preset_AnyLandscape">Будь-який горизонтальний</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Title">Збережені фільтри Playnite</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Enable">Використовувати фільтри для перевірки та відновлення</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Hint">Достатньо збігу з одним включеним фільтром. Виключення мають пріоритет. Враховуються й невстановлені ігри, навіть якщо перевірку обмежено встановленими.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Include">Включити</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Exclude">Виключити</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Choose">Виберіть принаймні один фільтр для включення.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Preview">Попередній перегляд</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Count">Відповідних ігор — {0}, з них не встановлено — {1}</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Missing">Фільтр не знайдено ({0})</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Empty">Жодна з вибраних ігор не відповідає фільтрам.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Error">Збережений фільтр відсутній або недоступний. Перевірте вибір у налаштуваннях Media Audit.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Repair">Відновити медіафайли відповідних ігор</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Scan">Перевірити медіафайли відповідних ігор</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Done">Перевірку медіафайлів відповідних ігор завершено.</sys:String>
 </ResourceDictionary>

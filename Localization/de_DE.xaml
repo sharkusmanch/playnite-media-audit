@@ -115,4 +115,18 @@
     <sys:String x:Key="LOC_MediaAudit_Preset_AnyLogo">Beliebiges Logo</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Preset_Ultrawide">21:9 Ultrabreit</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Preset_AnyLandscape">Beliebiges Querformat</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Title">Playnite-Filtervoreinstellungen</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Enable">Filtervoreinstellungen für Prüfung und Reparatur verwenden</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Hint">Spiele müssen mindestens einer eingeschlossenen Voreinstellung entsprechen. Ausschlüsse haben Vorrang. Auch nicht installierte Spiele werden berücksichtigt, selbst wenn die Prüfung auf installierte Spiele beschränkt ist.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Include">Einschließen</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Exclude">Ausschließen</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Choose">Schließe mindestens eine Voreinstellung ein.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Preview">Treffer anzeigen</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Count">{0} passende Spiele, davon {1} nicht installiert</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Missing">Fehlende Voreinstellung ({0})</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Empty">Kein Spiel dieser Auswahl entspricht den Voreinstellungen.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Error">Eine Filtervoreinstellung fehlt oder ist nicht verfügbar. Prüfe die Auswahl in den Einstellungen von Media Audit.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Repair">Medien passender Spiele reparieren</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Scan">Medien passender Spiele prüfen</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Done">Medienprüfung für passende Spiele abgeschlossen.</sys:String>
 </ResourceDictionary>

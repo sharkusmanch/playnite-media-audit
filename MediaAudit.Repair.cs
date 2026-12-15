@@ -132,16 +132,20 @@ namespace MediaAudit
             try
             {
                 run.Token.ThrowIfCancellationRequested();
-                var games = PlayniteApi.Database.Games.Where(g => g.IsInstalled).OrderBy(g => g.Hidden).ToList();
-                logger.Info($"Media repair: checking {games.Count} installed games.");
+                var scope = new GameScope(Settings, PlayniteApi.Database);
+                var games = SelectGames(PlayniteApi.Database.Games, scope, true, request.Manual, run.Token)
+                    .OrderBy(g => g.Hidden).ToList();
+                if (games.Count == 0)
+                    return;
+                logger.Info($"Media repair: checking {games.Count} games ({(scope.UsesPresets ? "filter presets" : "installed")}).");
                 // Reconcile old tags even when the file arrived outside Playnite.
-                var result = ScanAndTag(games, run.Token);
+                var result = ScanAndTag(games, run.Token, alreadySelected: true);
                 run.Token.ThrowIfCancellationRequested();
                 var repair = new MediaRepair(PlayniteApi, Settings, GetPluginUserDataPath(), run.Token,
-                    () => !_stopped && !Settings.IsEditing && !run.IsCancellationRequested);
+                    () => !_stopped && !Settings.IsEditing && !run.IsCancellationRequested, scope: scope);
                 var complete = await repair.Run(games, result, request, NewInstallsPending, game =>
                     !_stopped && !run.IsCancellationRequested && game != null
-                        ? ScanAndTag(new List<Game> { game }, run.Token) : null).ConfigureAwait(false);
+                        ? ScanAndTag(new List<Game> { game }, run.Token, alreadySelected: true) : null).ConfigureAwait(false);
                 run.Token.ThrowIfCancellationRequested();
                 if (!complete)
                 {
@@ -169,7 +173,12 @@ namespace MediaAudit
                 if (request.Manual && !_stopped)
                     PlayniteApi.Notifications.Add(new NotificationMessage("MediaAudit_Repair",
                         deferred > 0 ? string.Format(ResourceProvider.GetString("LOC_MediaAudit_RepairDeferred"), deferred)
-                            : ResourceProvider.GetString("LOC_MediaAudit_RepairComplete"), NotificationType.Info));
+                            : ResourceProvider.GetString(scope.UsesPresets ? "LOC_MediaAudit_Filter_Done"
+                                : "LOC_MediaAudit_RepairComplete"), NotificationType.Info));
+            }
+            catch (PresetUnavailableException ex)
+            {
+                NotifyPresetError(ex);
             }
             catch (OperationCanceledException) when (run.IsCancellationRequested)
             {

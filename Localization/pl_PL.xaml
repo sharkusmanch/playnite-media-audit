@@ -115,4 +115,18 @@
     <sys:String x:Key="LOC_MediaAudit_Preset_AnyLogo">Dowolne logo</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Preset_Ultrawide">21:9 ultraszeroki</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Preset_AnyLandscape">Dowolny poziomy</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Title">Zapisane filtry Playnite</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Enable">Użyj zapisanych filtrów do skanowania i naprawy</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Hint">Wystarczy dopasowanie do jednego uwzględnionego filtra. Wykluczenia mają pierwszeństwo. Uwzględniane są też gry niezainstalowane, nawet jeśli włączono sprawdzanie tylko zainstalowanych.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Include">Uwzględnij</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Exclude">Wyklucz</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Choose">Wybierz co najmniej jeden filtr do uwzględnienia.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Preview">Podgląd wyników</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Count">Liczba pasujących gier wynosi {0}, w tym niezainstalowanych {1}</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Missing">Brakujący filtr ({0})</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Empty">Żadna z wybranych gier nie pasuje do filtrów.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Error">Brak zapisanego filtra lub jest on niedostępny. Sprawdź wybór w ustawieniach Media Audit.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Repair">Napraw multimedia pasujących gier</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Scan">Skanuj multimedia pasujących gier</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Done">Zakończono sprawdzanie multimediów pasujących gier.</sys:String>
 </ResourceDictionary>

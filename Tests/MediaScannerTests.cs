@@ -231,6 +231,16 @@ namespace MediaAudit.Tests
         }
 
         [Fact]
+        public void FilterMatchesOverrideInstalledOnlyForAllExtraMediaChecks()
+        {
+            _settings.UseFilterPresets = true;
+            _game.IsInstalled = false;
+            _settings.CheckLogos = _settings.CheckTrailers = _settings.CheckMicrotrailers = _settings.CheckGameMusic = true;
+            Assert.Equal(new[] { MediaType.Logo, MediaType.Trailer, MediaType.Microtrailer, MediaType.GameMusic },
+                Scan().Issues.Select(i => i.MediaType));
+        }
+
+        [Fact]
         public void InstalledOnlyAppliesSeparatelyToEveryExtraMediaType()
         {
             _settings.CheckLogos = _settings.CheckTrailers = _settings.CheckMicrotrailers = _settings.CheckGameMusic = true;

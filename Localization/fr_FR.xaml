@@ -115,4 +115,18 @@
     <sys:String x:Key="LOC_MediaAudit_Preset_AnyLogo">Tout logo</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Preset_Ultrawide">21:9 ultralarge</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Preset_AnyLandscape">Tout format paysage</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Title">Filtres prédéfinis de Playnite</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Enable">Utiliser les filtres prédéfinis pour l’analyse et la réparation</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Hint">Il suffit de correspondre à un filtre inclus. Les exclusions sont prioritaires. Les jeux non installés sont pris en compte même si la vérification est limitée aux jeux installés.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Include">Inclure</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Exclude">Exclure</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Choose">Sélectionnez au moins un filtre à inclure.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Preview">Aperçu des résultats</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Count">{0} jeux correspondants, dont {1} non installés</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Missing">Filtre introuvable ({0})</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Empty">Aucun jeu de la sélection ne correspond aux filtres.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Error">Un filtre prédéfini est introuvable ou indisponible. Vérifiez la sélection dans les paramètres de Media Audit.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Repair">Réparer les médias des jeux correspondants</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Scan">Analyser les médias des jeux correspondants</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Done">Vérification des médias des jeux correspondants terminée.</sys:String>
 </ResourceDictionary>

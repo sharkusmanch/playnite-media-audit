@@ -115,4 +115,18 @@
     <sys:String x:Key="LOC_MediaAudit_Preset_AnyLogo">Orice logo</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Preset_Ultrawide">21:9 ultralat</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Preset_AnyLandscape">Orice format peisaj</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Title">Filtre prestabilite Playnite</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Enable">Folosește filtre prestabilite pentru scanare și reparare</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Hint">Este suficient ca jocul să corespundă unui filtru inclus. Excluderile au prioritate. Sunt incluse și jocurile neinstalate, chiar dacă verificarea se limitează la cele instalate.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Include">Include în selecție</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Exclude">Exclude din selecție</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Choose">Selectează cel puțin un filtru de inclus.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Preview">Previzualizează rezultatele</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Count">{0} jocuri potrivite, dintre care {1} neinstalate</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Missing">Filtru lipsă ({0})</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Empty">Niciun joc din selecție nu corespunde filtrelor.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Error">Un filtru prestabilit lipsește sau nu este disponibil. Verifică selecția în setările Media Audit.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Repair">Repară fișierele media ale jocurilor potrivite</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Scan">Scanează fișierele media ale jocurilor potrivite</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Done">Verificarea media a jocurilor potrivite s-a încheiat.</sys:String>
 </ResourceDictionary>

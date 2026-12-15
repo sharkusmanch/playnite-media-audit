@@ -113,4 +113,18 @@
     <sys:String x:Key="LOC_MediaAudit_Preset_AnyLogo">Any logo</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Preset_Ultrawide">21:9 Ultrawide</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Preset_AnyLandscape">Any landscape</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Title">Playnite filter presets</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Enable">Use filter presets for scans and repairs</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Hint">Games matching any included preset qualify. Exclusions take priority. Uninstalled games qualify even when installed-only checks are selected.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Include">Include</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Exclude">Exclude</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Choose">Select at least one preset to include.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Preview">Preview matches</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Count">{0} matching games, including {1} uninstalled</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Missing">Missing preset ({0})</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Empty">No games in this selection match the presets.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Error">A filter preset is missing or unavailable. Review the selections in Media Audit settings.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Repair">Repair matching games’ media</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Scan">Scan matching games’ media</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Done">Media check finished for matching games.</sys:String>
 </ResourceDictionary>

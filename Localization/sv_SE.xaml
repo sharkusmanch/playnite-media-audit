@@ -115,4 +115,18 @@
     <sys:String x:Key="LOC_MediaAudit_Preset_AnyLogo">Valfri logotyp</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Preset_Ultrawide">21:9 ultrabred</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Preset_AnyLandscape">Alla liggande format</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Title">Sparade filter i Playnite</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Enable">Använd sparade filter för granskning och reparation</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Hint">Spelet behöver bara matcha ett inkluderat filter. Undantag har företräde. Även spel som inte är installerade tas med när kontrollen är begränsad till installerade spel.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Include">Inkludera</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Exclude">Uteslut</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Choose">Välj minst ett filter att inkludera.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Preview">Förhandsgranska träffar</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Count">{0} matchande spel, varav {1} inte är installerade</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Missing">Filter saknas ({0})</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Empty">Inga spel i urvalet matchar filtren.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Error">Ett sparat filter saknas eller är inte tillgängligt. Kontrollera urvalet i inställningarna för Media Audit.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Repair">Reparera media för matchande spel</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Scan">Granska media för matchande spel</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Done">Mediegranskningen för matchande spel är klar.</sys:String>
 </ResourceDictionary>

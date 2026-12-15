@@ -51,7 +51,8 @@ namespace MediaAudit.Tests
                 Assert.Equal(Placeholders(entry.Value), Placeholders(text));
                 if (entry.Value.Contains("{0}"))
                     string.Format(CultureInfo.InvariantCulture, text, 5, "details");
-                if (entry.Key.Contains("Repair") || entry.Key.Contains("Retry") || entry.Key.EndsWith("_SearchYouTube"))
+                if (entry.Key.Contains("Repair") || entry.Key.Contains("Retry") || entry.Key.Contains("_Filter_") ||
+                    entry.Key.EndsWith("_SearchYouTube"))
                     Assert.NotEqual(entry.Value, text);
             }
             Assert.Contains("repair-retries.json", translated["LOC_MediaAudit_RepairHistoryError"]);

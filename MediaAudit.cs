@@ -91,7 +91,14 @@ namespace MediaAudit
                 return;
             var installed = args.AddedItems.Where(game => game.IsInstalled).Select(game => game.Id).ToList();
             QueueInstalls(installed);
-            QueueScan(installed);
+            if (Settings.UseFilterPresets)
+            {
+                QueueScan(args.AddedItems.Select(game => game.Id));
+                if (args.AddedItems.Any(game => !game.IsInstalled))
+                    QueueRepair();
+            }
+            else
+                QueueScan(installed);
         }
 
         private void OnGamesUpdated(object sender, ItemUpdatedEventArgs<Game> args)
@@ -149,7 +156,33 @@ namespace MediaAudit
             }
         }
 
-        private ScanResult ScanAndTag(List<Game> games, CancellationToken token = default)
+        private List<Game> SelectGames(IEnumerable<Game> candidates, GameScope scope, bool repair, bool manual,
+            CancellationToken token = default)
+        {
+            try
+            {
+                var games = scope.Select(candidates, repair, token);
+                if (manual && scope.UsesPresets && games.Count == 0)
+                    PlayniteApi.Notifications.Add(new NotificationMessage("MediaAudit_Filter",
+                        ResourceProvider.GetString("LOC_MediaAudit_Filter_Empty"), NotificationType.Info));
+                return games;
+            }
+            catch (PresetUnavailableException ex)
+            {
+                NotifyPresetError(ex);
+                return new List<Game>();
+            }
+        }
+
+        private void NotifyPresetError(PresetUnavailableException ex)
+        {
+            logger.Warn(ex, "Media Audit could not evaluate the selected filter presets.");
+            if (!_stopped)
+                PlayniteApi.Notifications.Add(new NotificationMessage("MediaAudit_Filter",
+                    ResourceProvider.GetString("LOC_MediaAudit_Filter_Error"), NotificationType.Error));
+        }
+
+        private ScanResult ScanAndTag(List<Game> games, CancellationToken token = default, bool alreadySelected = false)
         {
             while (!Monitor.TryEnter(_scanLock, 100))
                 token.ThrowIfCancellationRequested();
@@ -160,6 +193,10 @@ namespace MediaAudit
                 if (_stopped || Settings.IsEditing)
                     return new ScanResult();
 
+                if (!alreadySelected)
+                    games = SelectGames(games, new GameScope(Settings, PlayniteApi.Database), false, false, token);
+                if (games.Count == 0)
+                    return new ScanResult();
                 var scanner = new MediaScanner(PlayniteApi, Settings);
                 var result = scanner.ScanGames(games, token);
                 var scannedGameIds = games.Select(g => g.Id).ToHashSet();
@@ -211,14 +248,16 @@ namespace MediaAudit
 
             yield return new MainMenuItem
             {
-                Description = ResourceProvider.GetString("LOC_MediaAudit_Menu_Repair"),
+                Description = ResourceProvider.GetString(Settings.UseFilterPresets
+                    ? "LOC_MediaAudit_Filter_Repair" : "LOC_MediaAudit_Menu_Repair"),
                 MenuSection = menuSection,
                 Action = _ => QueueRepair(true)
             };
 
             yield return new MainMenuItem
             {
-                Description = ResourceProvider.GetString("LOC_MediaAudit_Menu_ScanAll"),
+                Description = ResourceProvider.GetString(Settings.UseFilterPresets
+                    ? "LOC_MediaAudit_Filter_Scan" : "LOC_MediaAudit_Menu_ScanAll"),
                 MenuSection = menuSection,
                 Action = _ => Task.Run(() => RunManualScan(PlayniteApi.Database.Games.ToList()))
             };
@@ -266,7 +305,9 @@ namespace MediaAudit
 
                 // One snapshot for both, so a game added mid-scan can't land in
                 // scannedGameIds unscanned and get read as having nothing wrong with it.
-                var games = PlayniteApi.Database.Games.ToList();
+                var games = SelectGames(PlayniteApi.Database.Games, new GameScope(Settings, PlayniteApi.Database), false, false);
+                if (games.Count == 0)
+                    return;
                 var result = scanner.ScanGames(games);
 
                 var scannedGameIds = games.Select(g => g.Id).ToHashSet();
@@ -317,6 +358,9 @@ namespace MediaAudit
                 if (_stopped || Settings.IsEditing)
                     return;
 
+                games = SelectGames(games, new GameScope(Settings, PlayniteApi.Database), false, true);
+                if (games.Count == 0)
+                    return;
                 var scanner = new MediaScanner(PlayniteApi, Settings);
                 var result = scanner.ScanGames(games);
                 var scannedGameIds = games.Select(g => g.Id).ToHashSet();
@@ -467,6 +511,8 @@ namespace MediaAudit
                     .GroupBy(i => i.GameId)
                     .ToDictionary(g => g.Key, g => g.Select(i => i.MediaType).ToHashSet());
 
+                // A game can leave a filter while a long scan is reading the rest of the library.
+                var scope = new GameScope(Settings, PlayniteApi.Database);
                 using (PlayniteApi.Database.BufferedUpdate())
                 {
                     foreach (var gameId in scannedGameIds)
@@ -476,7 +522,7 @@ namespace MediaAudit
                         try
                         {
                             var game = PlayniteApi.Database.Games.Get(gameId);
-                            if (game == null || !CanWrite()) continue;
+                            if (!scope.Allows(game, false) || !CanWrite()) continue;
 
                             bool changed = false;
                             issuesByGame.TryGetValue(gameId, out var gameIssueTypes);
@@ -508,6 +554,11 @@ namespace MediaAudit
                             if (changed)
                                 PlayniteApi.Database.Games.Update(game);
                         }
+                        catch (PresetUnavailableException ex)
+                        {
+                            NotifyPresetError(ex);
+                            return;
+                        }
                         catch (Exception ex)
                         {
                             // Per game, so one bad entry can't abort tagging for the rest.
@@ -529,7 +580,7 @@ namespace MediaAudit
 
         public override UserControl GetSettingsView(bool firstRunSettings)
         {
-            return new MediaAuditSettingsView();
+            return new MediaAuditSettingsView(PlayniteApi.Database);
         }
     }
 }

@@ -115,4 +115,18 @@
     <sys:String x:Key="LOC_MediaAudit_Preset_AnyLogo">Qualsiasi logo</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Preset_Ultrawide">21:9 ultralargo</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Preset_AnyLandscape">Qualsiasi formato orizzontale</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Title">Filtri predefiniti di Playnite</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Enable">Usa filtri predefiniti per la scansione e la riparazione</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Hint">È sufficiente che un gioco corrisponda a un filtro incluso. Le esclusioni hanno la precedenza. Sono compresi anche i giochi non installati, persino se il controllo è limitato a quelli installati.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Include">Includi</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Exclude">Escludi</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Choose">Seleziona almeno un filtro da includere.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Preview">Anteprima risultati</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Count">{0} giochi corrispondenti, di cui {1} non installati</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Missing">Filtro mancante ({0})</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Empty">Nessun gioco della selezione corrisponde ai filtri.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Error">Un filtro predefinito è mancante o non disponibile. Controlla la selezione nelle impostazioni di Media Audit.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Repair">Ripara i contenuti multimediali dei giochi corrispondenti</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Scan">Analizza i contenuti multimediali dei giochi corrispondenti</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Done">Controllo multimediale dei giochi corrispondenti completato.</sys:String>
 </ResourceDictionary>

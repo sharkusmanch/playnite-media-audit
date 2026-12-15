@@ -115,4 +115,18 @@
     <sys:String x:Key="LOC_MediaAudit_Preset_AnyLogo">Libovolné logo</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Preset_Ultrawide">21:9 ultraširoký</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Preset_AnyLandscape">Libovolný na šířku</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Title">Předvolby filtrů Playnite</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Enable">Použít předvolby filtrů pro kontrolu a opravu</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Hint">Stačí, aby hra odpovídala jedné zahrnuté předvolbě. Vyloučení mají přednost. Zahrnou se i nenainstalované hry bez ohledu na omezení kontroly na nainstalované hry.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Include">Zahrnout</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Exclude">Vyloučit</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Choose">Vyberte alespoň jednu předvolbu k zahrnutí.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Preview">Náhled výsledků</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Count">Odpovídající hry celkem {0}, z toho nenainstalovaných {1}</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Missing">Chybějící předvolba ({0})</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Empty">Žádná hra ve výběru neodpovídá předvolbám.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Error">Předvolba filtru chybí nebo není dostupná. Zkontrolujte výběr v nastavení Media Audit.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Repair">Opravit média odpovídajících her</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Scan">Zkontrolovat média odpovídajících her</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Done">Kontrola médií odpovídajících her dokončena.</sys:String>
 </ResourceDictionary>

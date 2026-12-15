@@ -49,28 +49,28 @@ namespace MediaAudit
                     // so its tags must survive rather than churn on every install cycle.
                     if (_settings.CheckLogos)
                     {
-                        if (ShouldCheckExtra(game, _settings.LogoInstalledOnly))
+                        if (_settings.UseFilterPresets || ShouldCheckExtra(game, _settings.LogoInstalledOnly))
                             CheckExtraImage(game, "Logo.png", MediaType.Logo, result);
                         else
                             result.MarkIndeterminate(game.Id, MediaType.Logo);
                     }
                     if (_settings.CheckTrailers)
                     {
-                        if (ShouldCheckExtra(game, _settings.TrailerInstalledOnly))
+                        if (_settings.UseFilterPresets || ShouldCheckExtra(game, _settings.TrailerInstalledOnly))
                             CheckExtraFileExists(game, "VideoTrailer.mp4", MediaType.Trailer, result);
                         else
                             result.MarkIndeterminate(game.Id, MediaType.Trailer);
                     }
                     if (_settings.CheckMicrotrailers)
                     {
-                        if (ShouldCheckExtra(game, _settings.MicrotrailerInstalledOnly))
+                        if (_settings.UseFilterPresets || ShouldCheckExtra(game, _settings.MicrotrailerInstalledOnly))
                             CheckExtraFileExists(game, "VideoMicrotrailer.mp4", MediaType.Microtrailer, result);
                         else
                             result.MarkIndeterminate(game.Id, MediaType.Microtrailer);
                     }
                     if (_settings.CheckGameMusic)
                     {
-                        if (ShouldCheckExtra(game, _settings.GameMusicInstalledOnly))
+                        if (_settings.UseFilterPresets || ShouldCheckExtra(game, _settings.GameMusicInstalledOnly))
                             CheckGameMusicExists(game, result);
                         else
                             result.MarkIndeterminate(game.Id, MediaType.GameMusic);

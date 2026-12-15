@@ -115,4 +115,18 @@
     <sys:String x:Key="LOC_MediaAudit_Preset_AnyLogo">すべてのロゴ</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Preset_Ultrawide">21:9 ウルトラワイド</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Preset_AnyLandscape">横長全般</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Title">Playnite のフィルタープリセット</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Enable">スキャンと修復にフィルタープリセットを使用する</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Hint">対象のプリセットのいずれかに一致するゲームを処理します。除外設定が優先されます。インストール済みのみを選択していても、未インストールのゲームも対象になります。</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Include">対象</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Exclude">除外</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Choose">対象のプリセットを 1 つ以上選択してください。</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Preview">対象をプレビュー</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Count">対象は {0} 本、うち未インストールは {1} 本</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Missing">見つからないプリセット（{0}）</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Empty">選択したゲームにプリセットと一致するものはありません。</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Error">フィルタープリセットが見つからないか利用できません。Media Audit の設定で選択内容を確認してください。</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Repair">一致するゲームのメディアを修復</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Scan">一致するゲームのメディアをスキャン</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Done">一致するゲームのメディアの確認が完了しました。</sys:String>
 </ResourceDictionary>

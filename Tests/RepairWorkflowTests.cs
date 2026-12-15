@@ -176,6 +176,43 @@ namespace MediaAudit.Tests
         }
 
         [Fact]
+        public async Task UninstalledMatchCanRepairButExcludedGameCannotSpendARetry()
+        {
+            _game.IsInstalled = false;
+            _settings.UseFilterPresets = true;
+            _settings.IncludedFilterPresetIds.Add(Guid.NewGuid());
+            _settings.MaxRetriesPerWindow = 1;
+            bool included = true;
+            var scope = new GameScope(_settings, (id, game) => included);
+            var repair = new MediaRepair(_api, _settings, _root, _cancel.Token, () => true, scope: scope);
+            var games = new[] { _game };
+            Assert.True(await repair.Run(games, new ScanResult(), new RepairRequest(), () => false, g => null));
+            Assert.True(File.Exists(State));
+            var original = File.ReadAllText(State);
+            included = false;
+            Assert.True(await repair.Run(games, new ScanResult(), new RepairRequest { Manual = true }, () => false, g => null));
+            Assert.Equal(original, File.ReadAllText(State));
+            Assert.False(File.Exists(Path.Combine(_root, "repair-retry-history.json")));
+        }
+
+        [Fact]
+        public async Task LeavingPresetDuringProviderLookupDoesNotRecordAMissOrRescan()
+        {
+            _settings.UseFilterPresets = true;
+            _settings.IncludedFilterPresetIds.Add(Guid.NewGuid());
+            bool included = true;
+            _provider = () => included = false;
+            var scope = new GameScope(_settings, (id, game) => included);
+            var worker = new MediaRepair(_api, _settings, _root, _cancel.Token, () => true, scope: scope);
+            bool rescanned = false;
+            Assert.True(await worker.Run(new[] { _game }, new ScanResult(), new RepairRequest(), () => false,
+                game => { rescanned = true; return null; }));
+            Assert.False(included);
+            Assert.False(rescanned);
+            Assert.False(File.Exists(State));
+        }
+
+        [Fact]
         public async Task LocalProviderPngWinsOverLowerPriorityProvider()
         {
             using (var image = new Bitmap(96, 96)) image.Save(ImagePath, ImageFormat.Png);
