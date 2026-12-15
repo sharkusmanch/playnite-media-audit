@@ -5,30 +5,37 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
 using System.Linq;
+using System.Threading;
 
 namespace MediaAudit
 {
     public class MediaScanner
     {
         private static readonly ILogger logger = LogManager.GetLogger();
-        private readonly IPlayniteAPI _api;
+        private readonly Func<string, string> _resolvePath;
         private readonly MediaAuditSettings _settings;
         private readonly string _extraMetadataPath;
         private readonly string _playniteSoundPath;
 
         public MediaScanner(IPlayniteAPI api, MediaAuditSettings settings)
+            : this(api.Paths.ConfigurationPath, reference => api.Database.GetFullFilePath(reference), settings) { }
+
+        internal MediaScanner(string configurationPath, Func<string, string> resolvePath, MediaAuditSettings settings)
         {
-            _api = api;
+            _resolvePath = resolvePath;
             _settings = settings;
-            _extraMetadataPath = Path.Combine(api.Paths.ConfigurationPath, "ExtraMetadata", "games");
-            _playniteSoundPath = Path.Combine(api.Paths.ConfigurationPath, "ExtraMetadata", "PlayniteSound", "games");
+            _extraMetadataPath = Path.Combine(configurationPath, "ExtraMetadata", "games");
+            _playniteSoundPath = Path.Combine(configurationPath, "ExtraMetadata", "PlayniteSound", "games");
         }
 
-        public ScanResult ScanGames(IEnumerable<Game> games)
+        public ScanResult ScanGames(IEnumerable<Game> games) => ScanGames(games, CancellationToken.None);
+
+        internal ScanResult ScanGames(IEnumerable<Game> games, CancellationToken token)
         {
             var result = new ScanResult();
             foreach (var game in games)
             {
+                token.ThrowIfCancellationRequested();
                 try
                 {
                     if (_settings.CheckIcons)
@@ -78,7 +85,14 @@ namespace MediaAudit
                         result.MarkIndeterminate(game.Id, mediaType);
                 }
             }
+            token.ThrowIfCancellationRequested();
             return result;
+        }
+
+        internal static bool ShouldScanUpdate(Game before, Game after)
+        {
+            return (!before.IsInstalled && after.IsInstalled) || before.Icon != after.Icon ||
+                before.CoverImage != after.CoverImage || before.BackgroundImage != after.BackgroundImage;
         }
 
         private static bool ShouldCheckExtra(Game game, bool installedOnly)
@@ -86,21 +100,56 @@ namespace MediaAudit
             return !installedOnly || game.IsInstalled;
         }
 
+        // Exists masks access failures as missing. Only a confirmed absence is actionable.
+        internal static bool? Present(string path, bool directory = false)
+        {
+            try
+            {
+                var attributes = File.GetAttributes(path);
+                return ((attributes & FileAttributes.Directory) != 0) == directory ? true : (bool?)null;
+            }
+            catch (FileNotFoundException) { return false; }
+            catch (DirectoryNotFoundException) { return false; }
+            catch (Exception ex)
+            {
+                logger.Warn($"Media path cannot be inspected ({ex.GetType().Name}).");
+                return null;
+            }
+        }
+
+        private static bool? Probe(string path, Game game, MediaType type, ScanResult result, bool directory = false)
+        {
+            var present = Present(path, directory);
+            if (!present.HasValue)
+                result.MarkIndeterminate(game.Id, type);
+            return present;
+        }
+
         private void CheckGameMusicExists(Game game, ScanResult result)
         {
-            var musicDir = Path.Combine(_playniteSoundPath, game.Id.ToString());
-            if (!Directory.Exists(musicDir) ||
-                !Directory.GetFiles(musicDir, "*.mp3").Any())
+            var musicDir = new DirectoryInfo(Path.Combine(_playniteSoundPath, game.Id.ToString()));
+            try
             {
-                result.Issues.Add(new MediaIssue
-                {
-                    GameId = game.Id,
-                    GameName = game.Name,
-                    MediaType = MediaType.GameMusic,
-                    IssueType = IssueType.Missing,
-                    Description = "No game music found"
-                });
+                // .NET Framework's *.mp3 wildcard also matches longer extensions.
+                var present = Probe(musicDir.FullName, game, MediaType.GameMusic, result, true);
+                if (!present.HasValue || (present.Value && musicDir.EnumerateFiles("*.mp3").Any(file =>
+                    file.Extension.Equals(".mp3", StringComparison.OrdinalIgnoreCase) && file.Length > 0)))
+                    return;
             }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+            {
+                logger.Warn(ex, $"Cannot inspect game music for '{game.Name}'.");
+                result.MarkIndeterminate(game.Id, MediaType.GameMusic);
+                return;
+            }
+            result.Issues.Add(new MediaIssue
+            {
+                GameId = game.Id,
+                GameName = game.Name,
+                MediaType = MediaType.GameMusic,
+                IssueType = IssueType.Missing,
+                Description = "No non-empty game music file found"
+            });
         }
 
         private string GetExtraMetadataFilePath(Game game, string fileName)
@@ -110,24 +159,36 @@ namespace MediaAudit
 
         private void CheckExtraFileExists(Game game, string fileName, MediaType mediaType, ScanResult result)
         {
-            var filePath = GetExtraMetadataFilePath(game, fileName);
-            if (!File.Exists(filePath))
+            var file = new FileInfo(GetExtraMetadataFilePath(game, fileName));
+            try
             {
-                result.Issues.Add(new MediaIssue
-                {
-                    GameId = game.Id,
-                    GameName = game.Name,
-                    MediaType = mediaType,
-                    IssueType = IssueType.Missing,
-                    Description = $"No {mediaType.ToString().ToLower()} found"
-                });
+                var present = Probe(file.FullName, game, mediaType, result);
+                if (!present.HasValue || (present.Value && file.Length > 0))
+                    return;
             }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+            {
+                logger.Warn(ex, $"Cannot inspect {mediaType} for '{game.Name}'.");
+                result.MarkIndeterminate(game.Id, mediaType);
+                return;
+            }
+            result.Issues.Add(new MediaIssue
+            {
+                GameId = game.Id,
+                GameName = game.Name,
+                MediaType = mediaType,
+                IssueType = IssueType.Missing,
+                Description = $"No non-empty {mediaType.ToString().ToLowerInvariant()} found"
+            });
         }
 
         private void CheckExtraImage(Game game, string fileName, MediaType mediaType, ScanResult result)
         {
             var filePath = GetExtraMetadataFilePath(game, fileName);
-            if (!File.Exists(filePath))
+            var present = Probe(filePath, game, mediaType, result);
+            if (!present.HasValue)
+                return;
+            if (!present.Value)
             {
                 result.Issues.Add(new MediaIssue
                 {
@@ -145,7 +206,7 @@ namespace MediaAudit
 
         private void CheckMedia(Game game, string mediaRef, MediaType mediaType, ScanResult result)
         {
-            if (string.IsNullOrEmpty(mediaRef))
+            if (string.IsNullOrWhiteSpace(mediaRef))
             {
                 if (_settings.ReportMissing)
                 {
@@ -161,7 +222,7 @@ namespace MediaAudit
                 return;
             }
 
-            if (mediaRef.StartsWith("http", StringComparison.OrdinalIgnoreCase))
+            if (Uri.TryCreate(mediaRef, UriKind.Absolute, out var uri) && !uri.IsFile)
             {
                 // Nothing local to measure yet, which is not the same as conforming.
                 result.MarkIndeterminate(game.Id, mediaType);
@@ -171,7 +232,7 @@ namespace MediaAudit
             string filePath;
             try
             {
-                filePath = _api.Database.GetFullFilePath(mediaRef);
+                filePath = _resolvePath(mediaRef);
             }
             catch (Exception ex)
             {
@@ -187,7 +248,10 @@ namespace MediaAudit
                 return;
             }
 
-            if (!File.Exists(filePath))
+            var present = Probe(filePath, game, mediaType, result);
+            if (!present.HasValue)
+                return;
+            if (!present.Value)
             {
                 // A reference pointing at a file that is gone was previously skipped in
                 // silence, which then drove tag removal. It is reported now, but under
@@ -258,7 +322,7 @@ namespace MediaAudit
             return width > 0 && height > 0;
         }
 
-        private void CheckImageFile(Game game, string filePath, MediaType mediaType, ScanResult result)
+        internal void CheckImageFile(Game game, string filePath, MediaType mediaType, ScanResult result)
         {
             int width, height;
             try
@@ -293,7 +357,7 @@ namespace MediaAudit
             var standards = GetStandards(mediaType);
             double aspectRatio = (double)width / height;
 
-            if (Math.Abs(aspectRatio - standards.ExpectedAspectRatio) > standards.AspectRatioTolerance)
+            if (!standards.AcceptsAspect(width, height))
             {
                 result.Issues.Add(new MediaIssue
                 {
@@ -321,8 +385,7 @@ namespace MediaAudit
                 });
             }
 
-            if (standards.MaxWidth > 0 && standards.MaxHeight > 0 &&
-                (width > standards.MaxWidth || height > standards.MaxHeight))
+            if (standards.TooLarge(width, height))
             {
                 result.Issues.Add(new MediaIssue
                 {
@@ -337,7 +400,7 @@ namespace MediaAudit
             }
         }
 
-        private MediaStandards GetStandards(MediaType type)
+        internal MediaStandards GetStandards(MediaType type)
         {
             switch (type)
             {

@@ -1,6 +1,10 @@
 # Media Audit
 
-A Playnite extension that scans your game library for missing or non-conforming media (covers, icons, backgrounds, logos, trailers) and tags affected games.
+Media Audit scans your Playnite library for missing media and artwork that fails your quality checks. It tags affected games and can repair media for installed games.
+
+**Upgrading from 1.x**
+
+Your existing scan settings carry over. Automatic repair, YouTube search and artwork replacement are opt-in. To try a single repair pass, review the [repair settings](#repair-installed-game-media) and choose **Extensions → Media Audit → Repair Installed Game Media**.
 
 ## Features
 
@@ -8,6 +12,7 @@ A Playnite extension that scans your game library for missing or non-conforming 
 - **Configurable standards** -- set expected aspect ratios, resolution limits, and tolerances for each media type
 - **Presets** -- built-in presets for common standards (Steam, Epic, GOG, IGDB, SteamGridDB, and more)
 - **Tag-based results** -- automatically tags games with issues (e.g. "Undesired Cover", "Missing Trailer") for easy filtering
+- **Installed game repair** -- optional background downloads for missing trailers, logos and artwork, with a separate setting for backed-up artwork replacement
 - **Covers** -- aspect ratio and resolution validation with presets for Steam, Epic, GOG, IGDB, portrait, and landscape formats
 - **Icons** -- square aspect ratio and size validation
 - **Backgrounds** -- landscape validation with presets from 720p to 4K and ultrawide
@@ -26,7 +31,27 @@ Download the latest `.pext` from [Releases](https://github.com/sharkusmanch/play
 3. Select presets or configure custom aspect ratio and resolution standards
 4. Optionally enable interval-based background scanning
 
-Scans run automatically when game media changes. Use **Extensions** > **Media Audit** > **Scan All Game Media** for a full library scan.
+Scans run automatically when a game is installed, added as installed, or its icon, cover or background reference changes. Use **Extensions** > **Media Audit** > **Scan All Game Media** for a full library scan.
+
+**Report missing icons, covers and backgrounds** controls missing references and missing files for those three fields. Extra media checks have their own switches. Trailer and music checks require a non-empty file with the expected extension. They do not decode media during routine scans. Existing videos, including empty ones, are left untouched for review. Skipped, remote or unreadable images retain their current tags.
+
+## Repair installed game media
+
+In **Media Audit → Settings → Repair installed game media**, choose which media to repair. Turn on automatic repair for unattended operation, or use **Extensions → Media Audit → Repair Installed Game Media** for a single pass. The ordinary scan commands only audit and tag.
+
+- Automatic repair checks installed games (including hidden ones) after startup, installation and library updates. It also checks local files every four hours. Starting a game or editing settings pauses repair. When play or editing ends, unfinished manual work resumes in the same Playnite session, preserving new-install priority and completed attempts.
+- **Prioritize newly installed and recently added games** puts first attempts ahead of retries. Games just installed in this session go first, followed by the most recently added installed games. Turn this off to keep visible games first.
+- **Maximum retries** defaults to 5 per **rolling window** of 60 minutes. Set the limit to 0 to pause retries. First attempts stay available. Each repeat attempt for one media item uses one slot, including manual retries. Providers may make several requests per attempt. The extension saves attempt times in `repair-retry-history.json` across restarts. Deferred automatic retries resume as slots open.
+- An unsuccessful download waits **1, 3, 7, 14, then 30 days** between attempts, capped at 30 days. Each game's trailer, logo, cover, background and icon have independent timers stored in `repair-retries.json` in the extension data folder. Repairing an item or finding it fixed locally clears its timer. A manual repair bypasses the wait.
+- Covers, backgrounds and icons follow the saved per-field order in **Playnite → Settings → Metadata**. The extension reads this order each pass, skips disabled imports and asks loaded providers in background mode. Official Store uses the game's owning library. The first image that passes the configured size and shape checks wins. Providers determine which game their search matches.
+- By default existing images stay in place. **Back up and replace artwork** permits replacement only after a failed, enabled quality check. Media Audit copies the original and records its reference under `ArtworkBackups/<game ID>/<timestamp>-<field>` inside its extension data directory. To restore a previous image, select the saved original in Edit Game, or copy a logo back to the game's ExtraMetadata folder. Disable replacement first if you prefer to keep the original.
+- A failed lookup is saved before starting the next media item. Unreadable images and disabled checks retain their retry history. If the per-item history is locked or damaged, Media Audit leaves it intact and pauses downloads. Restore a known good copy or release the lock before trying again.
+- Steam trailers and logos use a Steam app ID or a single linked Steam store page. A title search requires a unique exact name and matching release year. It skips emulated games and known non-computer platforms. Conflicting Steam results block YouTube fallback. For the optional verified-channel fallback, Media Audit requires a matching platform label or a release-year upload for a computer title. Emulated games require an explicit platform match.
+- New trailers must be identified as trailers, last 15 seconds to 7 minutes, have H.264 video and AAC audio, and pass a sample decode. Missing FFmpeg or FFprobe pauses trailer work before downloads. Existing videos stay in place. Extra Metadata Loader uses `VideoTrailer.mp4` and `Logo.png`.
+- Artwork providers may return image data, a local file or an HTTPS URL. Icon downloads use the largest frame within your size and aspect limits. A concurrent logo download takes priority over an automated replacement.
+- Configure FFmpeg, FFprobe and yt-dlp in Extra Metadata Loader or put the tools on PATH. Steam lookups send game names or app IDs to Steam, and logo lookup uses the public SteamCMD API for artwork paths. Enabling YouTube search sends game titles to YouTube. Review `extensions.log` for repair results.
+
+Automatic repair, YouTube search and replacement are off on a fresh install. Music and microtrailers are audit-only.
 
 ## Building
 

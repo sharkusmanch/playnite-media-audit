@@ -1,5 +1,17 @@
 AddonId: MediaAudit_2e6b5e8ac42d4e5b
 Packages:
+  - Version: 2.0.0
+    RequiredApiVersion: 6.16.0
+    ReleaseDate: 2026-12-14
+    PackageUrl: https://github.com/sharkusmanch/playnite-media-audit/releases/download/v2.0.0/MediaAudit_v2.0.0.pext
+    Changelog:
+      - Repair missing media for installed games from the Extensions menu or turn on automatic repair in Media Audit settings. Automatic repair is off by default.
+      - Find covers, icons and backgrounds using the provider order saved in Playnite. Optionally back up and replace artwork that fails your quality checks.
+      - Download logos and trailers from Steam. Optional YouTube search checks verified channels and skips uncertain matches. Existing trailers stay in place.
+      - Check new trailers with FFmpeg and FFprobe before saving them. YouTube search also requires yt-dlp.
+      - Prioritize new installations and recent library additions. Pause repairs during play and settings edits, then resume unfinished work.
+      - Reduce repeat lookups with per-item backoff and a configurable limit of five retries per rolling hour by default. First attempts are exempt.
+      - Improve scanning for empty files, incomplete music downloads, multi-size icons and images at the aspect ratio threshold. Preserve tags when files are inaccessible.
   - Version: 1.1.0
     RequiredApiVersion: 6.16.0
     ReleaseDate: 2026-07-26

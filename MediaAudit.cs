@@ -12,7 +12,7 @@ using System.Windows.Controls;
 
 namespace MediaAudit
 {
-    public class MediaAuditPlugin : GenericPlugin
+    public partial class MediaAuditPlugin : GenericPlugin
     {
         private static readonly ILogger logger = LogManager.GetLogger();
 
@@ -44,6 +44,8 @@ namespace MediaAudit
         {
             ApplyScanSchedule();
             PlayniteApi.Database.Games.ItemUpdated += OnGamesUpdated;
+            PlayniteApi.Database.Games.ItemCollectionChanged += OnGamesChanged;
+            UpdateRepairSchedule();
         }
 
         // Rebuilds the background scan timer from current settings. Called at startup
@@ -83,23 +85,30 @@ namespace MediaAudit
             }
         }
 
+        private void OnGamesChanged(object sender, ItemCollectionChangedEventArgs<Game> args)
+        {
+            if (args.AddedItems == null)
+                return;
+            var installed = args.AddedItems.Where(game => game.IsInstalled).Select(game => game.Id).ToList();
+            QueueInstalls(installed);
+            QueueScan(installed);
+        }
+
         private void OnGamesUpdated(object sender, ItemUpdatedEventArgs<Game> args)
         {
-            var mediaChanged = args.UpdatedItems.Where(u =>
-            {
-                var o = u.OldData;
-                var n = u.NewData;
-                return o.Icon != n.Icon
-                    || o.CoverImage != n.CoverImage
-                    || o.BackgroundImage != n.BackgroundImage;
-            }).Select(u => u.NewData.Id);
+            QueueInstalls(args.UpdatedItems.Where(u => MediaRepair.NeedsCheck(u.OldData.IsInstalled, u.NewData.IsInstalled))
+                .Select(u => u.NewData.Id));
+            QueueScan(args.UpdatedItems.Where(u => MediaScanner.ShouldScanUpdate(u.OldData, u.NewData))
+                .Select(u => u.NewData.Id));
+        }
 
+        private void QueueScan(IEnumerable<Guid> mediaChanged)
+        {
             lock (_pendingLock)
             {
-                foreach (var id in mediaChanged)
-                    _pendingGameIds.Add(id);
-
-                if (_pendingGameIds.Count == 0)
+                int count = _pendingGameIds.Count;
+                _pendingGameIds.UnionWith(mediaChanged);
+                if (count == _pendingGameIds.Count)
                     return;
             }
 
@@ -118,36 +127,48 @@ namespace MediaAudit
             if (_stopped)
                 return;
 
-            List<Game> games;
+            List<Guid> ids;
             lock (_pendingLock)
             {
                 if (_pendingGameIds.Count == 0)
                     return;
 
-                games = _pendingGameIds
-                    .Select(id => PlayniteApi.Database.Games.Get(id))
-                    .Where(g => g != null)
-                    .ToList();
+                ids = _pendingGameIds.ToList();
                 _pendingGameIds.Clear();
             }
 
-            if (games.Count > 0)
-                ScanAndTag(games);
+            try
+            {
+                var games = ids.Select(id => PlayniteApi.Database.Games.Get(id)).Where(g => g != null).ToList();
+                if (games.Count > 0)
+                    ScanAndTag(games);
+            }
+            catch (Exception ex)
+            {
+                logger.Error(ex, "Error during item update media scan.");
+            }
         }
 
-        private void ScanAndTag(List<Game> games)
+        private ScanResult ScanAndTag(List<Game> games, CancellationToken token = default)
         {
-            lock (_scanLock)
+            while (!Monitor.TryEnter(_scanLock, 100))
+                token.ThrowIfCancellationRequested();
+            try
             {
-                if (_stopped)
-                    return;
+                token.ThrowIfCancellationRequested();
+                int version = Volatile.Read(ref Settings.EditVersion);
+                if (_stopped || Settings.IsEditing)
+                    return new ScanResult();
 
                 var scanner = new MediaScanner(PlayniteApi, Settings);
-                var result = scanner.ScanGames(games);
+                var result = scanner.ScanGames(games, token);
                 var scannedGameIds = games.Select(g => g.Id).ToHashSet();
-                ApplyTags(result, scannedGameIds);
+                token.ThrowIfCancellationRequested();
+                ApplyTags(result, scannedGameIds, version, token);
                 logger.Info($"Media scan (item update): {games.Count} games checked, {result.Issues.Count} issues.");
+                return result;
             }
+            finally { Monitor.Exit(_scanLock); }
         }
 
         public override void OnApplicationStopped(OnApplicationStoppedEventArgs args)
@@ -172,6 +193,8 @@ namespace MediaAudit
 
             _stopped = true;
             PlayniteApi.Database.Games.ItemUpdated -= OnGamesUpdated;
+            PlayniteApi.Database.Games.ItemCollectionChanged -= OnGamesChanged;
+            StopRepairs();
 
             lock (_timerLock)
             {
@@ -185,6 +208,13 @@ namespace MediaAudit
         public override IEnumerable<MainMenuItem> GetMainMenuItems(GetMainMenuItemsArgs args)
         {
             var menuSection = "@" + ResourceProvider.GetString("LOC_MediaAudit_MenuSection");
+
+            yield return new MainMenuItem
+            {
+                Description = ResourceProvider.GetString("LOC_MediaAudit_Menu_Repair"),
+                MenuSection = menuSection,
+                Action = _ => QueueRepair(true)
+            };
 
             yield return new MainMenuItem
             {
@@ -223,6 +253,9 @@ namespace MediaAudit
                     return;
 
                 logger.Info("Starting background media scan...");
+                int version = Volatile.Read(ref Settings.EditVersion);
+                if (Settings.IsEditing)
+                    return;
                 var scanner = new MediaScanner(PlayniteApi, Settings);
 
                 // One snapshot for both, so a game added mid-scan can't land in
@@ -231,7 +264,7 @@ namespace MediaAudit
                 var result = scanner.ScanGames(games);
 
                 var scannedGameIds = games.Select(g => g.Id).ToHashSet();
-                ApplyTags(result, scannedGameIds);
+                ApplyTags(result, scannedGameIds, version);
 
                 if (result.Issues.Count > 0 && Settings.ShowScanNotification)
                 {
@@ -276,13 +309,14 @@ namespace MediaAudit
         {
             lock (_scanLock)
             {
-                if (_stopped)
+                int version = Volatile.Read(ref Settings.EditVersion);
+                if (_stopped || Settings.IsEditing)
                     return;
 
                 var scanner = new MediaScanner(PlayniteApi, Settings);
                 var result = scanner.ScanGames(games);
                 var scannedGameIds = games.Select(g => g.Id).ToHashSet();
-                ApplyTags(result, scannedGameIds);
+                ApplyTags(result, scannedGameIds, version);
 
                 if (result.Issues.Count == 0)
                 {
@@ -311,7 +345,7 @@ namespace MediaAudit
         // Resolves the tag this plugin owns for each enabled media type, keyed by the
         // GUID stored in settings. A type is omitted when it has no tag yet and no game
         // needs one, so disabled or clean checks don't litter the tag list.
-        private Dictionary<MediaType, Tag> ResolveTags(HashSet<MediaType> typesWithIssues)
+        private Dictionary<MediaType, Tag> ResolveTags(HashSet<MediaType> typesWithIssues, Func<bool> canWrite)
         {
             // Work from a snapshot so TagIdsLock is never held across a Playnite database
             // call. Tags.Add/Update raise events Playnite's own UI subscribes to; holding
@@ -324,7 +358,7 @@ namespace MediaAudit
             }
 
             var resolvedIds = new Dictionary<MediaType, Guid>();
-            var tagMap = ResolveTagsCore(typesWithIssues, storedIds, resolvedIds);
+            var tagMap = ResolveTagsCore(typesWithIssues, storedIds, resolvedIds, canWrite);
 
             bool storedIdsChanged = false;
             lock (Settings.TagIdsLock)
@@ -342,7 +376,7 @@ namespace MediaAudit
                 // object, which the open dialog is binding into on every keystroke, so this
                 // would commit changes the user can still cancel. The GUIDs stay in memory
                 // and are written by EndEdit, or by the next scan once the dialog is closed.
-                if (storedIdsChanged && !Settings.IsEditing)
+                if (storedIdsChanged && canWrite())
                     SavePluginSettings(Settings);
             }
 
@@ -352,13 +386,15 @@ namespace MediaAudit
         private Dictionary<MediaType, Tag> ResolveTagsCore(
             HashSet<MediaType> typesWithIssues,
             Dictionary<MediaType, Guid> storedIds,
-            Dictionary<MediaType, Guid> resolvedIds)
+            Dictionary<MediaType, Guid> resolvedIds, Func<bool> canWrite)
         {
             var tagMap = new Dictionary<MediaType, Tag>();
 
             foreach (var mediaType in Settings.EnabledMediaTypes())
             {
                 var name = Settings.TagNameFor(mediaType);
+                if (!canWrite())
+                    break;
                 if (string.IsNullOrWhiteSpace(name))
                     continue;
 
@@ -370,6 +406,8 @@ namespace MediaAudit
                     {
                         // Renaming in settings renames the tag we already own, rather
                         // than abandoning it and starting a second one.
+                        if (!canWrite())
+                            break;
                         tag.Name = name;
                         PlayniteApi.Database.Tags.Update(tag);
                     }
@@ -388,6 +426,8 @@ namespace MediaAudit
                     if (!typesWithIssues.Contains(mediaType))
                         continue;
 
+                    if (!canWrite())
+                        break;
                     tag = new Tag(name);
                     PlayniteApi.Database.Tags.Add(tag);
                 }
@@ -399,16 +439,18 @@ namespace MediaAudit
             return tagMap;
         }
 
-        private void ApplyTags(ScanResult result, HashSet<Guid> scannedGameIds)
+        private void ApplyTags(ScanResult result, HashSet<Guid> scannedGameIds, int version, CancellationToken token = default)
         {
-            if (!Settings.TagUndesiredMedia)
+            bool CanWrite() => !_stopped && !token.IsCancellationRequested && !Settings.IsEditing &&
+                Volatile.Read(ref Settings.EditVersion) == version;
+            if (!CanWrite() || !Settings.TagUndesiredMedia)
                 return;
 
             try
             {
                 var typesWithIssues = result.Issues.Select(i => i.MediaType).ToHashSet();
-                var tagMap = ResolveTags(typesWithIssues);
-                if (tagMap.Count == 0)
+                var tagMap = ResolveTags(typesWithIssues, CanWrite);
+                if (tagMap.Count == 0 || !CanWrite())
                     return;
 
                 // Several media types can be configured with the same tag name and so
@@ -427,10 +469,12 @@ namespace MediaAudit
                 {
                     foreach (var gameId in scannedGameIds)
                     {
+                        if (!CanWrite())
+                            return;
                         try
                         {
                             var game = PlayniteApi.Database.Games.Get(gameId);
-                            if (game == null) continue;
+                            if (game == null || !CanWrite()) continue;
 
                             bool changed = false;
                             issuesByGame.TryGetValue(gameId, out var gameIssueTypes);

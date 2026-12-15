@@ -80,6 +80,25 @@ namespace MediaAudit
                 AddCheckbox(stack, Loc("LOC_MediaAudit_Settings_TagUndesiredMedia"), "TagUndesiredMedia");
             });
 
+            AddSection(mainStack, Loc("LOC_MediaAudit_Section_Repair"), stack =>
+            {
+                AddCheckbox(stack, Loc("LOC_MediaAudit_Settings_AutoRepair"), "AutoRepairInstalled");
+                AddCheckbox(stack, Loc("LOC_MediaAudit_Settings_PreferNewGames"), "PreferNewGames");
+                AddNumericField(stack, Loc("LOC_MediaAudit_Settings_RetryLimit"), "MaxRetriesPerWindow");
+                AddNumericField(stack, Loc("LOC_MediaAudit_Settings_RetryWindow"), "RetryWindowMinutes");
+                stack.Children.Add(new TextBlock
+                {
+                    Text = Loc("LOC_MediaAudit_Settings_RetryHint"),
+                    TextWrapping = TextWrapping.Wrap,
+                    Margin = new Thickness(0, 5, 0, 5)
+                });
+                AddCheckbox(stack, Loc("LOC_MediaAudit_Settings_RepairTrailers"), "RepairTrailers");
+                AddCheckbox(stack, Loc("LOC_MediaAudit_Settings_SearchYouTube"), "SearchYouTube");
+                AddCheckbox(stack, Loc("LOC_MediaAudit_Settings_RepairLogos"), "RepairLogos");
+                AddCheckbox(stack, Loc("LOC_MediaAudit_Settings_RepairArtwork"), "RepairArtwork");
+                AddCheckbox(stack, Loc("LOC_MediaAudit_Settings_ReplaceArtwork"), "ReplaceLowQualityArtwork");
+            });
+
             AddSection(mainStack, Loc("LOC_MediaAudit_Section_MediaTypes"), stack =>
             {
                 AddCheckbox(stack, Loc("LOC_MediaAudit_Settings_CheckIcons"), "CheckIcons");
