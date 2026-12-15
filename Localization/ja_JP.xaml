@@ -78,6 +78,7 @@
     <sys:String x:Key="LOC_MediaAudit_Settings_SearchYouTube">Steam にトレーラーがない場合は YouTube で公式トレーラーを検索する</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_RepairLogos">Steam からロゴをダウンロードする</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_RepairArtwork">Playnite のメタデータプロバイダーから不足しているカバー、背景、アイコンを取得する</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_Prefer4KBackgrounds">修復時に4Kの背景を優先し、低い解像度も許可する</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_ReplaceArtwork">有効な品質チェックに合格しなかった画像をバックアップして置き換える</sys:String>
     <sys:String x:Key="LOC_MediaAudit_RepairComplete">インストール済みゲームのメディアチェックが完了しました。残っている問題はゲームのタグで確認できます。</sys:String>
 

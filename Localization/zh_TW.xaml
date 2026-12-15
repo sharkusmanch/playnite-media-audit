@@ -78,6 +78,7 @@
     <sys:String x:Key="LOC_MediaAudit_Settings_SearchYouTube">如果 Steam 沒有預告片，則在 YouTube 搜尋官方預告片</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_RepairLogos">從 Steam 下載標誌</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_RepairArtwork">透過 Playnite 中繼資料提供者補齊缺少的封面、背景和圖示</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_Prefer4KBackgrounds">修復時優先使用 4K 背景，並允許較低解析度</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_ReplaceArtwork">備份並取代未通過已啟用品質檢查的圖片</sys:String>
     <sys:String x:Key="LOC_MediaAudit_RepairComplete">已完成已安裝遊戲的媒體檢查。請查看遊戲標籤，瞭解尚未解決的問題。</sys:String>
 

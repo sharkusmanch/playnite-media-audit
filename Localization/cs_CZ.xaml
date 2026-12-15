@@ -78,6 +78,7 @@
     <sys:String x:Key="LOC_MediaAudit_Settings_SearchYouTube">Hledat oficiální trailery na YouTube, pokud nejsou dostupné na Steamu</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_RepairLogos">Stahovat loga ze Steamu</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_RepairArtwork">Doplnit chybějící obaly, pozadí a ikony od poskytovatelů metadat v Playnite</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_Prefer4KBackgrounds">Při opravě upřednostnit pozadí ve 4K a povolit i nižší rozlišení</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_ReplaceArtwork">Zálohovat a nahradit obrázky, které neprojdou zapnutými kontrolami kvality</sys:String>
     <sys:String x:Key="LOC_MediaAudit_RepairComplete">Kontrola médií nainstalovaných her byla dokončena. Zbývající problémy najdete podle štítků her.</sys:String>
 

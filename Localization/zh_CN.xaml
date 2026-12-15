@@ -78,6 +78,7 @@
     <sys:String x:Key="LOC_MediaAudit_Settings_SearchYouTube">如果 Steam 上没有预告片，则在 YouTube 上搜索官方预告片</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_RepairLogos">从 Steam 下载徽标</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_RepairArtwork">通过 Playnite 元数据提供程序补全缺失的封面、背景和图标</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_Prefer4KBackgrounds">修复时优先使用 4K 背景，并允许较低分辨率</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_ReplaceArtwork">备份并替换未通过已启用品质检查的图片</sys:String>
     <sys:String x:Key="LOC_MediaAudit_RepairComplete">已完成对已安装游戏的媒体检查。请查看游戏标签，了解尚未解决的问题。</sys:String>
 

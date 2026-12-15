@@ -21,6 +21,7 @@ namespace MediaAudit
         private readonly MediaScanner _scanner;
         private readonly HttpClient _client;
         private readonly CancellationToken _token;
+        private readonly bool _prefer4KBackgrounds;
         private readonly Dictionary<string, Guid[]> _sources;
 
         private class SourceOrder
@@ -40,6 +41,7 @@ namespace MediaAudit
             _scanner = new MediaScanner(api, settings);
             _client = client;
             _token = token;
+            _prefer4KBackgrounds = settings.Prefer4KBackgrounds;
             // The SDK exposes provider plugins, but not the user's per-field priority.
             var path = Path.Combine(api.Paths.ConfigurationPath, "config.json");
             try
@@ -153,6 +155,8 @@ namespace MediaAudit
             if (!_sources.TryGetValue(field.ToString(), out var order))
                 return null;
             var standards = _scanner.GetStandards(TypeFor(field));
+            string fallback = null;
+            string fallbackSource = null;
             foreach (var id in order)
             {
                 _token.ThrowIfCancellationRequested();
@@ -221,6 +225,19 @@ namespace MediaAudit
                             {
                                 if (!Fits(image.Width, image.Height, standards))
                                     continue;
+                                if (_prefer4KBackgrounds && field == MetadataField.BackgroundImage &&
+                                    (image.Width < 3840 || image.Height < 2160))
+                                {
+                                    // Keep the first eligible provider's image safe while looking for UHD.
+                                    if (fallback == null)
+                                    {
+                                        var candidate = Path.Combine(folder, field + ".fallback.png");
+                                        image.Save(candidate, System.Drawing.Imaging.ImageFormat.Png);
+                                        fallback = candidate;
+                                        fallbackSource = source;
+                                    }
+                                    continue;
+                                }
                                 image.Save(path, System.Drawing.Imaging.ImageFormat.Png);
                             }
                         }
@@ -233,7 +250,10 @@ namespace MediaAudit
                     logger.Warn($"Media repair: {source} could not supply {field} for {game.Name} ({ex.GetType().Name}).");
                 }
             }
-            return null;
+            _token.ThrowIfCancellationRequested();
+            if (fallback != null)
+                logger.Info($"Media repair: {fallbackSource} supplied {field} for {game.Name} (below 4K).");
+            return fallback;
         }
     }
 }

@@ -35,6 +35,7 @@ namespace MediaAudit
         public int RetryWindowMinutes { get; set; } = 60;
         public bool PreferNewGames { get; set; } = true;
         public bool RepairArtwork { get; set; } = true;
+        public bool Prefer4KBackgrounds { get; set; }
         public bool ReplaceLowQualityArtwork { get; set; }
         public bool RepairLogos { get; set; } = true;
         public bool RepairTrailers { get; set; } = true;
@@ -385,6 +386,7 @@ namespace MediaAudit
             RetryWindowMinutes = source.RetryWindowMinutes;
             PreferNewGames = source.PreferNewGames;
             RepairArtwork = source.RepairArtwork;
+            Prefer4KBackgrounds = source.Prefer4KBackgrounds;
             ReplaceLowQualityArtwork = source.ReplaceLowQualityArtwork;
             RepairLogos = source.RepairLogos;
             RepairTrailers = source.RepairTrailers;

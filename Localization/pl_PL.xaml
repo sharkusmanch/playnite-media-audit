@@ -78,6 +78,7 @@
     <sys:String x:Key="LOC_MediaAudit_Settings_SearchYouTube">Szukaj oficjalnych zwiastunów w YouTube, gdy brakuje ich w Steam</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_RepairLogos">Pobieraj logotypy ze Steam</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_RepairArtwork">Pobieraj brakujące okładki, tła i ikony od dostawców metadanych w Playnite</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_Prefer4KBackgrounds">Podczas naprawy preferuj tła w 4K i dopuszczaj niższe rozdzielczości</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_ReplaceArtwork">Twórz kopie zapasowe i zastępuj obrazy, które nie przejdą włączonych kontroli jakości</sys:String>
     <sys:String x:Key="LOC_MediaAudit_RepairComplete">Zakończono sprawdzanie multimediów zainstalowanych gier. Pozostałe problemy znajdziesz za pomocą tagów gier.</sys:String>
 

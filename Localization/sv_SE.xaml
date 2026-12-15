@@ -78,6 +78,7 @@
     <sys:String x:Key="LOC_MediaAudit_Settings_SearchYouTube">Sök efter officiella trailers på YouTube om de saknas på Steam</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_RepairLogos">Hämta logotyper från Steam</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_RepairArtwork">Hämta saknade omslag, bakgrunder och ikoner från Playnites metadataleverantörer</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_Prefer4KBackgrounds">Föredra 4K-bakgrunder vid reparation och tillåt lägre upplösningar</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_ReplaceArtwork">Säkerhetskopiera och ersätt bilder som inte klarar aktiverade kvalitetskontroller</sys:String>
     <sys:String x:Key="LOC_MediaAudit_RepairComplete">Mediekontrollen för installerade spel är klar. Se speltaggarna för kvarstående problem.</sys:String>
 

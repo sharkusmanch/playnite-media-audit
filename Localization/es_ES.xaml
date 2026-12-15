@@ -78,6 +78,7 @@
     <sys:String x:Key="LOC_MediaAudit_Settings_SearchYouTube">Buscar tráileres oficiales en YouTube si Steam no los ofrece</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_RepairLogos">Descargar logotipos de Steam</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_RepairArtwork">Obtener las carátulas, fondos e iconos que falten de los proveedores de metadatos de Playnite</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_Prefer4KBackgrounds">Preferir fondos 4K al reparar y permitir resoluciones inferiores</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_ReplaceArtwork">Guardar una copia de seguridad y sustituir las imágenes que no superen los controles de calidad activados</sys:String>
     <sys:String x:Key="LOC_MediaAudit_RepairComplete">Se han comprobado los archivos multimedia de los juegos instalados. Consulta las etiquetas de los juegos para ver los problemas pendientes.</sys:String>
 

@@ -19,6 +19,7 @@
     <sys:String x:Key="LOC_MediaAudit_Settings_SearchYouTube">Search YouTube for official trailers when Steam has none</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_RepairLogos">Download logos from Steam</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_RepairArtwork">Fill missing covers, backgrounds and icons using Playnite metadata providers</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_Prefer4KBackgrounds">Prefer 4K backgrounds during repair and allow lower resolutions</sys:String>
     <sys:String x:Key="LOC_MediaAudit_MenuSection">Media Audit</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Menu_ScanAll">Scan All Game Media</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Menu_ScanSelected">Scan Selected Games' Media</sys:String>

@@ -7,6 +7,7 @@ Packages:
     Changelog:
       - Repair missing media for installed games from the Extensions menu or turn on automatic repair in Media Audit settings. Automatic repair is off by default.
       - Find covers, icons and backgrounds using the provider order saved in Playnite. Optionally back up and replace artwork that fails your quality checks.
+      - Prefer 4K backgrounds during repair with a fallback to the first lower-resolution image that passes your checks.
       - Download logos and trailers from Steam. Optional YouTube search checks verified channels and skips uncertain matches. Existing trailers stay in place.
       - Check new trailers with FFmpeg and FFprobe before saving them. YouTube search also requires yt-dlp.
       - Prioritize new installations and recent library additions. Pause repairs during play and settings edits, then resume unfinished work.

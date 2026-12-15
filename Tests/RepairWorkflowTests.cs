@@ -182,14 +182,55 @@ namespace MediaAudit.Tests
             await CheckProviderIcon(new MetadataFile(ImagePath), 96);
         }
 
-        private sealed class IconPlugin : MetadataPlugin
+        [Theory]
+        [InlineData(false, 1280, 3840, 1280, 0)]
+        [InlineData(true, 3840, 1920, 3840, 0)]
+        [InlineData(true, 1280, 3840, 3840, 1)]
+        [InlineData(true, 640, 1920, 640, 1)]
+        [InlineData(true, 1920, 4032, 1920, 1)]
+        public async Task BackgroundPreferenceRespectsShapeAndProviderOrder(
+            bool prefer4K, int firstWidth, int secondWidth, int expectedWidth, int secondCalls)
+        {
+            Assert.False(_settings.Prefer4KBackgrounds);
+            _settings.Prefer4KBackgrounds = prefer4K;
+            _settings.BackgroundAspectRatio = 16.0 / 9;
+            _settings.BackgroundAspectRatioTolerance = 0;
+            _settings.BackgroundMinWidth = 16;
+            _settings.BackgroundMinHeight = 9;
+            var saved = new MediaAuditSettings(_settings, key => key);
+            var first = BackgroundProvider(firstWidth);
+            var next = BackgroundProvider(secondWidth);
+            File.WriteAllText(Path.Combine(_root, "config.json"),
+                "{\"MetadataSettings\":{\"BackgroundImage\":{\"Sources\":[\"" + first.Id + "\",\"" + next.Id + "\"]}}}");
+            using (var client = new HttpClient())
+            {
+                var art = new ArtworkRepair(_api, saved, client, _cancel.Token);
+                var path = await art.Download(_game, MetadataField.BackgroundImage, _root);
+                Assert.Equal(1, first.Calls);
+                Assert.Equal(secondCalls, next.Calls);
+                using (var image = Image.FromFile(path))
+                    Assert.Equal(expectedWidth, image.Width);
+            }
+        }
+
+        private ImagePlugin BackgroundProvider(int width)
+        {
+            var path = Path.Combine(_root, Guid.NewGuid() + ".png");
+            using (var image = new Bitmap(width, width == 4032 ? 3024 : width * 9 / 16))
+                image.Save(path, ImageFormat.Png);
+            var plugin = new ImagePlugin(_api, Guid.NewGuid(), new MetadataFile(path));
+            _plugins.Add(plugin);
+            return plugin;
+        }
+
+        private sealed class ImagePlugin : MetadataPlugin
         {
             private readonly MetadataFile _file;
             internal int Calls;
-            internal IconPlugin(IPlayniteAPI api, Guid id, MetadataFile file) : base(api) { Id = id; _file = file; }
+            internal ImagePlugin(IPlayniteAPI api, Guid id, MetadataFile file) : base(api) { Id = id; _file = file; }
             public override string Name => "Test provider";
             public override Guid Id { get; }
-            public override List<MetadataField> SupportedFields => new List<MetadataField> { MetadataField.Icon };
+            public override List<MetadataField> SupportedFields => new List<MetadataField> { MetadataField.Icon, MetadataField.BackgroundImage };
             public override OnDemandMetadataProvider GetMetadataProvider(MetadataRequestOptions options)
             {
                 Calls++;
@@ -200,15 +241,16 @@ namespace MediaAudit.Tests
             {
                 private readonly MetadataFile _file;
                 internal Provider(MetadataFile file) { _file = file; }
-                public override List<MetadataField> AvailableFields => new List<MetadataField> { MetadataField.Icon };
+                public override List<MetadataField> AvailableFields => new List<MetadataField> { MetadataField.Icon, MetadataField.BackgroundImage };
                 public override MetadataFile GetIcon(GetMetadataFieldArgs args) => _file;
+                public override MetadataFile GetBackgroundImage(GetMetadataFieldArgs args) => _file;
             }
         }
 
         private async Task CheckProviderIcon(MetadataFile file, int size)
         {
-            var first = new IconPlugin(_api, Guid.NewGuid(), file);
-            var next = new IconPlugin(_api, Guid.NewGuid(), null);
+            var first = new ImagePlugin(_api, Guid.NewGuid(), file);
+            var next = new ImagePlugin(_api, Guid.NewGuid(), null);
             _plugins.Add(first);
             _plugins.Add(next);
             File.WriteAllText(Path.Combine(_root, "config.json"),

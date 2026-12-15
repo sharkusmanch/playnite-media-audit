@@ -78,6 +78,7 @@
     <sys:String x:Key="LOC_MediaAudit_Settings_SearchYouTube">Steam에 트레일러가 없으면 YouTube에서 공식 트레일러 검색</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_RepairLogos">Steam에서 로고 다운로드</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_RepairArtwork">Playnite 메타데이터 제공업체에서 누락된 커버, 배경 및 아이콘 가져오기</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_Prefer4KBackgrounds">복구 시 4K 배경을 우선하고 더 낮은 해상도도 허용</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_ReplaceArtwork">활성화된 품질 검사를 통과하지 못한 이미지 백업 후 교체</sys:String>
     <sys:String x:Key="LOC_MediaAudit_RepairComplete">설치된 게임의 미디어 검사가 완료되었습니다. 남은 문제는 게임 태그에서 확인하세요.</sys:String>
 

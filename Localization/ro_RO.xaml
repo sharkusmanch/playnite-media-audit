@@ -78,6 +78,7 @@
     <sys:String x:Key="LOC_MediaAudit_Settings_SearchYouTube">Caută trailere oficiale pe YouTube dacă nu sunt disponibile pe Steam</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_RepairLogos">Descarcă logouri de pe Steam</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_RepairArtwork">Obține copertele, fundalurile și pictogramele lipsă de la furnizorii de metadate Playnite</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_Prefer4KBackgrounds">Preferă fundalurile 4K la reparare și acceptă rezoluții mai mici</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_ReplaceArtwork">Creează copii de rezervă și înlocuiește imaginile care nu trec verificările de calitate activate</sys:String>
     <sys:String x:Key="LOC_MediaAudit_RepairComplete">Fișierele media ale jocurilor instalate au fost verificate. Consultă etichetele jocurilor pentru a vedea problemele rămase.</sys:String>
 

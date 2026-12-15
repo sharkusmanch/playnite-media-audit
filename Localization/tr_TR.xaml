@@ -78,6 +78,7 @@
     <sys:String x:Key="LOC_MediaAudit_Settings_SearchYouTube">Steam’de yoksa resmî fragmanları YouTube’da ara</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_RepairLogos">Logoları Steam’den indir</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_RepairArtwork">Eksik kapak, arka plan ve simgeleri Playnite meta veri sağlayıcılarından al</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_Prefer4KBackgrounds">Onarım sırasında 4K arka planları tercih et ve daha düşük çözünürlüklere izin ver</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_ReplaceArtwork">Etkin kalite denetimlerinden geçemeyen görselleri yedekle ve değiştir</sys:String>
     <sys:String x:Key="LOC_MediaAudit_RepairComplete">Yüklü oyunların medya denetimi tamamlandı. Kalan sorunlar için oyun etiketlerine bakın.</sys:String>
 

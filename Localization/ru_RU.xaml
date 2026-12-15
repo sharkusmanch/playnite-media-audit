@@ -78,6 +78,7 @@
     <sys:String x:Key="LOC_MediaAudit_Settings_SearchYouTube">Искать официальные трейлеры на YouTube, если их нет в Steam</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_RepairLogos">Скачивать логотипы из Steam</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_RepairArtwork">Загружать недостающие обложки, фоны и значки из источников метаданных Playnite</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_Prefer4KBackgrounds">При восстановлении отдавать предпочтение фонам 4K и допускать более низкие разрешения</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_ReplaceArtwork">Сохранять резервные копии и заменять изображения, не прошедшие включённые проверки качества</sys:String>
     <sys:String x:Key="LOC_MediaAudit_RepairComplete">Проверка медиафайлов установленных игр завершена. Оставшиеся проблемы отмечены тегами игр.</sys:String>
 

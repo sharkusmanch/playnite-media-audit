@@ -96,6 +96,7 @@ namespace MediaAudit
                 AddCheckbox(stack, Loc("LOC_MediaAudit_Settings_SearchYouTube"), "SearchYouTube");
                 AddCheckbox(stack, Loc("LOC_MediaAudit_Settings_RepairLogos"), "RepairLogos");
                 AddCheckbox(stack, Loc("LOC_MediaAudit_Settings_RepairArtwork"), "RepairArtwork");
+                AddCheckbox(stack, Loc("LOC_MediaAudit_Settings_Prefer4KBackgrounds"), "Prefer4KBackgrounds");
                 AddCheckbox(stack, Loc("LOC_MediaAudit_Settings_ReplaceArtwork"), "ReplaceLowQualityArtwork");
             });
 
