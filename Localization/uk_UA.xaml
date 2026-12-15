@@ -129,4 +129,15 @@
     <sys:String x:Key="LOC_MediaAudit_Filter_Repair">Відновити медіафайли відповідних ігор</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Filter_Scan">Перевірити медіафайли відповідних ігор</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Filter_Done">Перевірку медіафайлів відповідних ігор завершено.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Games">Ігри</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Audits">Перевірки</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Repairs">Відновлення</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Artwork">Зображення</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Tags">Позначки</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Downloads">Завантаження</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_AuditOnly">Media Audit перевіряє мікротрейлери та музику ігор без їх завантаження.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_DefaultScope">Перевіряється бібліотека або вибрані ігри. Відновлення охоплює встановлені ігри, зокрема приховані.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Custom">Власні параметри</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_ExactSquare">Квадрат 1:1 (точно)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_ExactWide">16:9 (точно, будь-яка роздільність)</sys:String>
 </ResourceDictionary>

@@ -129,4 +129,15 @@
     <sys:String x:Key="LOC_MediaAudit_Filter_Repair">일치하는 게임의 미디어 복구</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Filter_Scan">일치하는 게임의 미디어 검사</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Filter_Done">일치하는 게임의 미디어 검사가 완료되었습니다.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Games">게임</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Audits">검사</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Repairs">복구</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Artwork">이미지</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Tags">태그</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Downloads">다운로드</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_AuditOnly">마이크로 트레일러와 게임 음악은 검사만 하며 다운로드하지 않습니다.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_DefaultScope">라이브러리 또는 선택한 게임을 검사합니다. 복구 대상은 숨긴 게임을 포함한 설치된 게임입니다.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Custom">사용자 지정</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_ExactSquare">정사각형 1:1(정확히 일치)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_ExactWide">16:9(정확히 일치, 모든 해상도)</sys:String>
 </ResourceDictionary>

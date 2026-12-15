@@ -129,4 +129,15 @@
     <sys:String x:Key="LOC_MediaAudit_Filter_Repair">Reparar os conteúdos multimédia dos jogos correspondentes</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Filter_Scan">Verificar os conteúdos multimédia dos jogos correspondentes</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Filter_Done">Verificação multimédia dos jogos correspondentes concluída.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Games">Jogos</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Audits">Verificações</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Repairs">Reparações</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Artwork">Imagens</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Tags">Etiquetas</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Downloads">Transferências</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_AuditOnly">O Media Audit verifica os microtrailers e a música dos jogos sem os transferir.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_DefaultScope">As verificações abrangem a biblioteca ou os jogos selecionados. As reparações incluem os jogos instalados, mesmo os ocultos.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Custom">Personalizado</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_ExactSquare">Quadrado 1:1 (exato)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_ExactWide">16:9 (exato, qualquer resolução)</sys:String>
 </ResourceDictionary>

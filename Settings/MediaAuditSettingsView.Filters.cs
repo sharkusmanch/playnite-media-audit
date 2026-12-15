@@ -11,40 +11,46 @@ namespace MediaAudit
 {
     public partial class MediaAuditSettingsView
     {
-        private readonly List<CheckBox> _installedOnly = new List<CheckBox>();
+        private readonly List<FrameworkElement> _installedOnly = new List<FrameworkElement>();
         private readonly TextBlock _repairHeader;
 
         private void AddFilterOptions(StackPanel parent, IGameDatabase database)
         {
             var enabled = AddCheckbox(parent, Loc("LOC_MediaAudit_Filter_Enable"), "UseFilterPresets");
+            var defaultScope = Hint(parent, Loc("LOC_MediaAudit_UI_DefaultScope"));
             var panel = new StackPanel { Visibility = Visibility.Collapsed };
             parent.Children.Add(panel);
-            panel.Children.Add(new TextBlock
-            {
-                Text = Loc("LOC_MediaAudit_Filter_Hint"), TextWrapping = TextWrapping.Wrap,
-                Margin = new Thickness(0, 6, 0, 8)
-            });
-            var rows = new StackPanel();
-            var list = new ScrollViewer
-            {
-                Content = rows, MaxHeight = 220, VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
-                HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled
-            };
-            panel.Children.Add(list);
+            Hint(panel, Loc("LOC_MediaAudit_Filter_Hint"));
+
+            var tools = new DockPanel { Margin = new Thickness(0, 12, 0, 10) };
             var preview = new Button
             {
-                Content = Loc("LOC_MediaAudit_Filter_Preview"), HorizontalAlignment = HorizontalAlignment.Left,
-                Margin = new Thickness(0, 8, 0, 0), Padding = new Thickness(8, 3, 8, 3)
+                Content = Loc("LOC_MediaAudit_Filter_Preview"), Padding = new Thickness(8, 4, 8, 4),
+                VerticalAlignment = VerticalAlignment.Center
             };
-            panel.Children.Add(preview);
-            var status = new TextBlock { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 0, 0) };
-            panel.Children.Add(status);
+            tools.Children.Add(preview);
+            var status = new TextBlock
+            {
+                TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center,
+                Margin = new Thickness(12, 0, 0, 0)
+            };
+            tools.Children.Add(status);
+            panel.Children.Add(tools);
+
+            var header = RowGrid();
+            var includeCount = ColumnTitle(header, 1);
+            var excludeCount = ColumnTitle(header, 2);
+            panel.Children.Add(header);
+            var rows = new StackPanel();
+            panel.Children.Add(rows);
             int revision = 0;
 
             void UpdateStatus()
             {
                 revision++;
                 var settings = DataContext as MediaAuditSettings;
+                includeCount.Text = Loc("LOC_MediaAudit_Filter_Include") + $" ({settings?.IncludedFilterPresetIds.Count ?? 0})";
+                excludeCount.Text = Loc("LOC_MediaAudit_Filter_Exclude") + $" ({settings?.ExcludedFilterPresetIds.Count ?? 0})";
                 preview.IsEnabled = database != null && settings?.IncludedFilterPresetIds.Count > 0;
                 status.Text = preview.IsEnabled ? "" : Loc("LOC_MediaAudit_Filter_Choose");
             }
@@ -55,7 +61,8 @@ namespace MediaAudit
                 if (_repairHeader != null)
                     _repairHeader.Text = Loc(active ? "LOC_MediaAudit_Filter_Repair" : "LOC_MediaAudit_Section_Repair");
                 foreach (var option in _installedOnly)
-                    option.IsEnabled = !active;
+                    option.Visibility = active ? Visibility.Collapsed : Visibility.Visible;
+                defaultScope.Visibility = active ? Visibility.Collapsed : Visibility.Visible;
                 panel.Visibility = active ? Visibility.Visible : Visibility.Collapsed;
                 rows.Children.Clear();
                 UpdateStatus();
@@ -113,26 +120,50 @@ namespace MediaAudit
             };
         }
 
-        private static DockPanel FilterRow(MediaAuditSettings settings, Guid id, string name, Action changed)
+        private static Grid RowGrid()
         {
-            var row = new DockPanel { Margin = new Thickness(0, 3, 6, 3) };
-            CheckBox Choice(string key, List<Guid> ids)
+            var grid = new Grid { MinHeight = 32 };
+            foreach (var width in new[] { 54, 23, 23 })
+                grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(width, GridUnitType.Star) });
+            return grid;
+        }
+
+        private static TextBlock ColumnTitle(Grid header, int column)
+        {
+            var title = new TextBlock
+            {
+                TextAlignment = TextAlignment.Center, TextWrapping = TextWrapping.Wrap,
+                FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center
+            };
+            Grid.SetColumn(title, column);
+            header.Children.Add(title);
+            return title;
+        }
+
+        private static Grid FilterRow(MediaAuditSettings settings, Guid id, string name, Action changed)
+        {
+            var row = RowGrid();
+            var caption = new TextBlock { Text = name, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center };
+            row.Children.Add(caption);
+            CheckBox Choice(int column, string key, List<Guid> ids)
             {
                 var label = Loc(key);
                 var box = new CheckBox
                 {
-                    Content = label, IsChecked = ids.Contains(id),
-                    VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(10, 0, 0, 0)
+                    ToolTip = label + " · " + name, IsChecked = ids.Contains(id),
+                    VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center
                 };
                 AutomationProperties.SetName(box, label + " " + name);
-                DockPanel.SetDock(box, Dock.Right);
+                Grid.SetColumn(box, column);
                 row.Children.Add(box);
                 return box;
             }
 
-            var exclude = Choice("LOC_MediaAudit_Filter_Exclude", settings.ExcludedFilterPresetIds);
-            var include = Choice("LOC_MediaAudit_Filter_Include", settings.IncludedFilterPresetIds);
-            row.Children.Add(new TextBlock { Text = name, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center });
+            var include = Choice(1, "LOC_MediaAudit_Filter_Include", settings.IncludedFilterPresetIds);
+            var exclude = Choice(2, "LOC_MediaAudit_Filter_Exclude", settings.ExcludedFilterPresetIds);
+            void Highlight() => caption.FontWeight = include.IsChecked == true || exclude.IsChecked == true
+                ? FontWeights.SemiBold : FontWeights.Normal;
+            Highlight();
 
             void Save(CheckBox selected, CheckBox other)
             {
@@ -148,6 +179,7 @@ namespace MediaAudit
                 }
                 settings.IncludedFilterPresetIds = Updated(settings.IncludedFilterPresetIds, include);
                 settings.ExcludedFilterPresetIds = Updated(settings.ExcludedFilterPresetIds, exclude);
+                Highlight();
                 changed();
             }
 

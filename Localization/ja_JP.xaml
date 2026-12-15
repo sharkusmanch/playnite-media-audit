@@ -129,4 +129,15 @@
     <sys:String x:Key="LOC_MediaAudit_Filter_Repair">一致するゲームのメディアを修復</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Filter_Scan">一致するゲームのメディアをスキャン</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Filter_Done">一致するゲームのメディアの確認が完了しました。</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Games">ゲーム</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Audits">スキャン</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Repairs">修復</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Artwork">画像</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Tags">タグ</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Downloads">ダウンロード</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_AuditOnly">マイクロトレーラーとゲーム音楽は確認のみで、ダウンロードされません。</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_DefaultScope">ライブラリ全体または選択したゲームをスキャンします。修復は非表示のゲームを含むインストール済みのゲームが対象です。</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Custom">カスタム</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_ExactSquare">正方形 1:1（完全一致）</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_ExactWide">16:9（完全一致、解像度不問）</sys:String>
 </ResourceDictionary>

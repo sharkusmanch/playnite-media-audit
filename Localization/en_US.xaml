@@ -127,4 +127,15 @@
     <sys:String x:Key="LOC_MediaAudit_Filter_Repair">Repair matching games’ media</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Filter_Scan">Scan matching games’ media</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Filter_Done">Media check finished for matching games.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Games">Games</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Audits">Audits</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Repairs">Repairs</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Artwork">Artwork</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Tags">Tags</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Downloads">Downloads</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_AuditOnly">Microtrailers and game music are checked only. Media Audit does not download them.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_DefaultScope">Scans check your library or selected games. Repairs cover installed games, including hidden ones.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Custom">Custom</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_ExactSquare">Square 1:1 (exact)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_ExactWide">16:9 (exact, any resolution)</sys:String>
 </ResourceDictionary>

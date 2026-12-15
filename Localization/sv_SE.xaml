@@ -129,4 +129,15 @@
     <sys:String x:Key="LOC_MediaAudit_Filter_Repair">Reparera media för matchande spel</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Filter_Scan">Granska media för matchande spel</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Filter_Done">Mediegranskningen för matchande spel är klar.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Games">Spel</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Audits">Granskning</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Repairs">Reparation</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Artwork">Bilder</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Tags">Taggar</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Downloads">Hämtningar</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_AuditOnly">Media Audit granskar mikrotrailrar och spelmusik utan att hämta dem.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_DefaultScope">Granskningen omfattar biblioteket eller valda spel. Reparation gäller installerade spel, även dolda.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Custom">Anpassad</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_ExactSquare">Kvadrat 1:1 (exakt)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_ExactWide">16:9 (exakt, valfri upplösning)</sys:String>
 </ResourceDictionary>

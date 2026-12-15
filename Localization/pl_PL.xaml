@@ -129,4 +129,15 @@
     <sys:String x:Key="LOC_MediaAudit_Filter_Repair">Napraw multimedia pasujących gier</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Filter_Scan">Skanuj multimedia pasujących gier</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Filter_Done">Zakończono sprawdzanie multimediów pasujących gier.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Games">Gry</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Audits">Skanowanie</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Repairs">Naprawy</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Artwork">Grafiki</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Tags">Tagi</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Downloads">Pobieranie</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_AuditOnly">Media Audit sprawdza mikrozwiastuny i muzykę z gier bez ich pobierania.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_DefaultScope">Skanowanie obejmuje bibliotekę lub wybrane gry. Naprawy dotyczą zainstalowanych gier, również ukrytych.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Custom">Niestandardowe</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_ExactSquare">Kwadrat 1:1 (dokładnie)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_ExactWide">16:9 (dokładnie, dowolna rozdzielczość)</sys:String>
 </ResourceDictionary>

@@ -7,6 +7,7 @@ Packages:
     Changelog:
       - Repair missing media for installed games from the Extensions menu or turn on automatic repair in Media Audit settings. Automatic repair is off by default.
       - Choose Playnite filter presets to scan and repair matching games, including uninstalled titles. Exclude other presets and preview the matching game count before saving.
+      - Find settings in Games, Audits, Repairs, Artwork and Tags tabs. Select exact square and widescreen presets or enter custom ratios like 16:9.
       - Find covers, icons and backgrounds using the provider order saved in Playnite. Optionally back up and replace artwork that fails your quality checks.
       - Prefer 4K backgrounds during repair with a fallback to the first lower-resolution image that passes your checks.
       - Download logos and trailers from Steam. Optional YouTube search checks verified channels and skips uncertain matches. Existing trailers stay in place.

@@ -129,4 +129,15 @@
     <sys:String x:Key="LOC_MediaAudit_Filter_Repair">Восстановить медиафайлы подходящих игр</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Filter_Scan">Проверить медиафайлы подходящих игр</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Filter_Done">Проверка медиафайлов подходящих игр завершена.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Games">Игры</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Audits">Проверки</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Repairs">Восстановление</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Artwork">Изображения</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Tags">Метки</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Downloads">Загрузки</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_AuditOnly">Media Audit проверяет микротрейлеры и музыку игр без их загрузки.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_DefaultScope">Проверяется вся библиотека или выбранные игры. Восстановление охватывает установленные игры, в том числе скрытые.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Custom">Свои параметры</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_ExactSquare">Квадрат 1:1 (точно)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_ExactWide">16:9 (точно, любое разрешение)</sys:String>
 </ResourceDictionary>

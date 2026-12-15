@@ -400,7 +400,9 @@ namespace MediaAudit
             }
         }
 
-        internal MediaStandards GetStandards(MediaType type)
+        internal MediaStandards GetStandards(MediaType type) => GetStandards(type, _settings);
+
+        internal static MediaStandards GetStandards(MediaType type, MediaAuditSettings settings)
         {
             switch (type)
             {
@@ -408,35 +410,35 @@ namespace MediaAudit
                     return new MediaStandards
                     {
                         ExpectedAspectRatio = 1.0,
-                        AspectRatioTolerance = _settings.IconAspectRatioTolerance,
-                        MinWidth = _settings.IconMinSize,
-                        MinHeight = _settings.IconMinSize,
-                        MaxWidth = _settings.IconMaxSize,
-                        MaxHeight = _settings.IconMaxSize
+                        AspectRatioTolerance = settings.IconAspectRatioTolerance,
+                        MinWidth = settings.IconMinSize,
+                        MinHeight = settings.IconMinSize,
+                        MaxWidth = settings.IconMaxSize,
+                        MaxHeight = settings.IconMaxSize
                     };
                 case MediaType.Cover:
                     return new MediaStandards
                     {
-                        ExpectedAspectRatio = _settings.CoverAspectRatio,
-                        AspectRatioTolerance = _settings.CoverAspectRatioTolerance,
-                        MinWidth = _settings.CoverMinWidth,
-                        MinHeight = _settings.CoverMinHeight
+                        ExpectedAspectRatio = settings.CoverAspectRatio,
+                        AspectRatioTolerance = settings.CoverAspectRatioTolerance,
+                        MinWidth = settings.CoverMinWidth,
+                        MinHeight = settings.CoverMinHeight
                     };
                 case MediaType.Background:
                     return new MediaStandards
                     {
-                        ExpectedAspectRatio = _settings.BackgroundAspectRatio,
-                        AspectRatioTolerance = _settings.BackgroundAspectRatioTolerance,
-                        MinWidth = _settings.BackgroundMinWidth,
-                        MinHeight = _settings.BackgroundMinHeight
+                        ExpectedAspectRatio = settings.BackgroundAspectRatio,
+                        AspectRatioTolerance = settings.BackgroundAspectRatioTolerance,
+                        MinWidth = settings.BackgroundMinWidth,
+                        MinHeight = settings.BackgroundMinHeight
                     };
                 case MediaType.Logo:
                     return new MediaStandards
                     {
-                        ExpectedAspectRatio = _settings.LogoAspectRatio,
-                        AspectRatioTolerance = _settings.LogoAspectRatioTolerance,
-                        MinWidth = _settings.LogoMinWidth,
-                        MinHeight = _settings.LogoMinHeight
+                        ExpectedAspectRatio = settings.LogoAspectRatio,
+                        AspectRatioTolerance = settings.LogoAspectRatioTolerance,
+                        MinWidth = settings.LogoMinWidth,
+                        MinHeight = settings.LogoMinHeight
                     };
                 default:
                     throw new ArgumentOutOfRangeException(nameof(type));

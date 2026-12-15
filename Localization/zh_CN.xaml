@@ -129,4 +129,15 @@
     <sys:String x:Key="LOC_MediaAudit_Filter_Repair">修复匹配游戏的媒体</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Filter_Scan">扫描匹配游戏的媒体</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Filter_Done">已完成匹配游戏的媒体检查。</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Games">游戏</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Audits">扫描</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Repairs">修复</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Artwork">图像</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Tags">标签</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Downloads">下载</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_AuditOnly">Media Audit 仅检查微型预告片和游戏音乐，不会下载这些文件。</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_DefaultScope">扫描整个游戏库或选中的游戏。修复范围为已安装的游戏，包括隐藏的游戏。</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Custom">自定义</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_ExactSquare">正方形 1:1（精确匹配）</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_ExactWide">16:9（精确匹配，分辨率不限）</sys:String>
 </ResourceDictionary>

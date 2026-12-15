@@ -129,4 +129,15 @@
     <sys:String x:Key="LOC_MediaAudit_Filter_Repair">Media van overeenkomende spellen herstellen</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Filter_Scan">Media van overeenkomende spellen scannen</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Filter_Done">Mediacontrole voor overeenkomende spellen voltooid.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Games">Spellen</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Audits">Scans</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Repairs">Herstel</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Artwork">Afbeeldingen</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Tags">Tags</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Downloads">Downloads</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_AuditOnly">Media Audit controleert microtrailers en spelmuziek zonder ze te downloaden.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_DefaultScope">Scans controleren de bibliotheek of geselecteerde spellen. Herstel geldt voor geïnstalleerde spellen, ook verborgen spellen.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Custom">Aangepast</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_ExactSquare">Vierkant 1:1 (exact)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_ExactWide">16:9 (exact, elke resolutie)</sys:String>
 </ResourceDictionary>

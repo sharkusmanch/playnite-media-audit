@@ -129,4 +129,15 @@
     <sys:String x:Key="LOC_MediaAudit_Filter_Repair">Opravit média odpovídajících her</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Filter_Scan">Zkontrolovat média odpovídajících her</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Filter_Done">Kontrola médií odpovídajících her dokončena.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Games">Hry</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Audits">Kontroly</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Repairs">Opravy</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Artwork">Obrázky</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Tags">Štítky</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Downloads">Stahování</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_AuditOnly">Media Audit krátké upoutávky a herní hudbu pouze kontroluje. Nestahuje je.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_DefaultScope">Kontrola zahrnuje knihovnu nebo vybrané hry. Opravy se vztahují na nainstalované hry včetně skrytých.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Custom">Vlastní</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_ExactSquare">Čtverec 1:1 (přesně)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_ExactWide">16:9 (přesně, libovolné rozlišení)</sys:String>
 </ResourceDictionary>

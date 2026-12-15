@@ -129,4 +129,15 @@
     <sys:String x:Key="LOC_MediaAudit_Filter_Repair">Eşleşen oyunların medyasını onar</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Filter_Scan">Eşleşen oyunların medyasını tara</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Filter_Done">Eşleşen oyunların medya denetimi tamamlandı.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Games">Oyunlar</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Audits">Taramalar</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Repairs">Onarımlar</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Artwork">Görseller</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Tags">Etiketler</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Downloads">İndirmeler</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_AuditOnly">Media Audit mikro fragmanları ve oyun müziklerini yalnızca kontrol eder. Bu öğeleri indirmez.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_DefaultScope">Taramalar kitaplığı veya seçili oyunları denetler. Onarımlar gizli olanlar dahil yüklü oyunları kapsar.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Custom">Özel</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_ExactSquare">Kare 1:1 (tam)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_ExactWide">16:9 (tam, her çözünürlük)</sys:String>
 </ResourceDictionary>

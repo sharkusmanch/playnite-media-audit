@@ -26,10 +26,15 @@ Download the latest `.pext` from [Releases](https://github.com/sharkusmanch/play
 
 ## Setup
 
-1. Go to **Extensions** > **Media Audit** > **Settings**
-2. Choose which media types to check (icons, covers, backgrounds, logos, trailers, game music)
-3. Select presets or configure custom aspect ratio and resolution standards
-4. Optionally enable interval-based background scanning
+Open **Extensions → Media Audit → Settings**. The five tabs share your saved profile.
+
+| Tab | What you can change |
+|---|---|
+| Games | Include or exclude Playnite filter presets and preview how many games match. |
+| Audits | Pick media checks, the scan schedule, missing artwork reporting and notifications. |
+| Repairs | Configure automatic repairs, the global limit, download sources and replacement options. |
+| Artwork | Choose presets or edit aspect ratios, tolerances and pixel limits. Ratios accept fractions such as 16:9 and decimals such as 1.5. |
+| Tags | Turn tagging on or off and edit the tag name for each media type. |
 
 Scans run automatically when a game is installed, added as installed, or its icon, cover or background reference changes. Use **Extensions** > **Media Audit** > **Scan All Game Media** for a full library scan.
 
@@ -37,7 +42,7 @@ Scans run automatically when a game is installed, added as installed, or its ico
 
 ## Choose games with Playnite filter presets
 
-By default, scans cover your library or manual selection and repairs cover installed games. To choose a different set, open **Media Audit → Settings → Playnite filter presets**.
+By default, scans cover your library or manual selection and repairs cover installed games. To choose a different set, open **Media Audit → Settings → Games**.
 
 1. Turn on **Use filter presets for scans and repairs**. Choose **Include** next to at least one saved Playnite filter. Games matching any included preset qualify, once per game.
 2. Choose **Exclude** next to any presets you want to omit. Exclusions win even when another preset includes the game.
@@ -50,7 +55,7 @@ Preset IDs survive renames. Membership is evaluated at run time. If a preset is 
 
 ## Repair installed game media
 
-In **Media Audit → Settings → Repair installed game media**, choose which media to repair. Turn on automatic repair for unattended operation, or use **Extensions → Media Audit → Repair Installed Game Media** for a single pass. The ordinary scan commands only audit and tag.
+In **Media Audit → Settings → Repairs**, choose which media to repair. Turn on automatic repair for unattended operation, or use **Extensions → Media Audit → Repair Installed Game Media** for a single pass. The ordinary scan commands only audit and tag.
 
 | Setting | Default | Effect |
 |---|---|---|
@@ -75,7 +80,7 @@ The download options apply to manual and automatic repairs. Enabling a download 
 - The extension records attempts before starting work and keeps the rolling history in `repair-retry-history.json` across restarts and settings changes. Deferred items retain their previous backoff. Automatic repair resumes as slots open. Manual repair can bypass the individual retry wait and still uses the global limit.
 - An unsuccessful download waits **1, 3, 7, 14, then 30 days** between attempts, capped at 30 days. Each game's trailer, logo, cover, background and icon have independent timers stored in `repair-retries.json` in the extension data folder. Repairing an item or finding it fixed locally clears its timer. A manual repair bypasses the wait.
 - Covers, backgrounds and icons follow the saved per-field order in **Playnite → Settings → Metadata**. The extension reads this order each pass, skips disabled imports and asks loaded providers in background mode. Official Store uses the game's owning library. By default the first image that passes the configured size and shape checks wins. Providers determine which game their search matches.
-- **Prefer 4K backgrounds** can query additional providers until one returns a suitable 4K image. Existing backgrounds that pass your checks stay in place. For exact 16:9 backgrounds at any resolution, set the ratio to 1.777777777777778, tolerance to 0 and minimum dimensions to 16 × 9. The 4K preset makes 3840 × 2160 a minimum, so leave that preset off if you want smaller images to qualify.
+- **Prefer 4K backgrounds** can query additional providers until one returns a suitable 4K image. Existing backgrounds that pass your checks stay in place. Under **Artwork**, use **16:9 (exact, any resolution)** to accept smaller widescreen images or **16:9 4K** to require at least 3840 × 2160. Use **Square 1:1 (exact)** for square covers.
 - By default existing images stay in place. **Back up and replace artwork** permits replacement only after a failed, enabled quality check. Media Audit copies the original and records its reference under `ArtworkBackups/<game ID>/<timestamp>-<field>` inside its extension data directory. To restore a previous image, select the saved original in Edit Game, or copy a logo back to the game's ExtraMetadata folder. Disable replacement first if you prefer to keep the original.
 - A failed lookup is saved before starting the next media item. Unreadable images and disabled checks retain their retry history. If the per-item history is locked or damaged, Media Audit leaves it intact and pauses downloads. Restore a known good copy or release the lock before trying again.
 - Steam trailers and logos use a Steam app ID or a single linked Steam store page. A title search requires a unique exact name and matching release year. It skips emulated games and known non-computer platforms. Conflicting Steam results block YouTube fallback. For the optional verified-channel fallback, Media Audit requires a matching platform label or a release-year upload for a computer title. Emulated games require an explicit platform match.
