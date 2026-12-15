@@ -12,6 +12,7 @@ Packages:
       - Prioritize new installations and recent library additions. Pause repairs during play and settings edits, then resume unfinished work.
       - Reduce repeat lookups with per-item backoff and a configurable limit of five retries per rolling hour by default. First attempts are exempt.
       - Improve scanning for empty files, incomplete music downloads, multi-size icons and images at the aspect ratio threshold. Preserve tags when files are inaccessible.
+      - Localize repair settings, notifications, artwork presets and new profile tag names across all 19 supported locales. Existing tag names are preserved.
   - Version: 1.1.0
     RequiredApiVersion: 6.16.0
     ReleaseDate: 2026-07-26

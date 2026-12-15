@@ -242,6 +242,12 @@ namespace MediaAudit
             };
         }
 
+        internal static string IssueSummary(ScanResult result, Func<string, string> localize)
+        {
+            return string.Join(", ", result.Issues.GroupBy(i => i.MediaType)
+                .Select(group => $"{localize("LOC_MediaAudit_Media_" + group.Key)} × {group.Count()}"));
+        }
+
         private void RunBackgroundScan()
         {
             if (!Monitor.TryEnter(_scanLock))
@@ -268,9 +274,7 @@ namespace MediaAudit
 
                 if (result.Issues.Count > 0 && Settings.ShowScanNotification)
                 {
-                    var summary = string.Join(", ",
-                        result.Issues.GroupBy(i => i.MediaType)
-                              .Select(g => $"{g.Count()} {g.Key}"));
+                    var summary = IssueSummary(result, key => ResourceProvider.GetString(key));
 
                     Application.Current.Dispatcher.Invoke(() =>
                         PlayniteApi.Notifications.Add(new NotificationMessage(
@@ -328,9 +332,7 @@ namespace MediaAudit
                 }
                 else
                 {
-                    var summary = string.Join(", ",
-                        result.Issues.GroupBy(i => i.MediaType)
-                              .Select(g => $"{g.Count()} {g.Key}"));
+                    var summary = IssueSummary(result, key => ResourceProvider.GetString(key));
 
                     Application.Current.Dispatcher.Invoke(() =>
                         PlayniteApi.Notifications.Add(new NotificationMessage(

@@ -26,7 +26,7 @@
     <!-- Settings: General -->
     <sys:String x:Key="LOC_MediaAudit_Settings_BackgroundScanEnabled">Aktivera intervallbaserad bakgrundsskanning</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_ScanInterval">Skanningsintervall (minuter):</sys:String>
-    <sys:String x:Key="LOC_MediaAudit_Settings_ReportMissing">Rapportera saknad media</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_ReportMissing">Rapportera saknade ikoner, omslag och bakgrunder</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_ShowScanNotification">Visa avisering efter bakgrundsskanning</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_TagUndesiredMedia">Tagga spel med problem</sys:String>
 
@@ -61,4 +61,57 @@
     <sys:String x:Key="LOC_MediaAudit_Validation_IconMinSize">Ikonens minimistorlek m&#229;ste vara minst 1 pixel.</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Validation_CoverMinDimensions">Omslagets minimidimensioner m&#229;ste vara minst 1 pixel.</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Validation_BackgroundMinDimensions">Bakgrundens minimidimensioner m&#229;ste vara minst 1 pixel.</sys:String>
+
+    <!-- Installed game repair -->
+    <sys:String x:Key="LOC_MediaAudit_Menu_Repair">Reparera media för installerade spel</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Section_Repair">Reparera media för installerade spel</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_AutoRepair">Reparera automatiskt vid start, spelinstallation och biblioteksuppdatering</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_PreferNewGames">Prioritera nyinstallerade och nyligen tillagda spel före omförsök</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RetryLimit">Högsta antal omförsök</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RetryWindow">Rullande tidsfönster (minuter)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RetryHint">Varje omförsök räknas en gång per mediefil, även vid manuella omförsök. Ange 0 för att pausa omförsök. Första försök tillåts alltid.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Validation_RetryLimit">Ange en gräns mellan 0 och 10 000 omförsök.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Validation_RetryWindow">Ange ett tidsfönster mellan 1 och 10 080 minuter.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_RepairDeferred">Kontrollen är klar. Antal mediefiler som skjutits upp på grund av gränsen för omförsök: {0}.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_RepairHistoryError">Reparationen pausades eftersom uppgifterna om omförsök inte kunde läsas. Kontrollera repair-retries.json i tilläggsdata för Media Audit. Originalfilen har bevarats.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RepairTrailers">Hämta trailers från Steam</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_SearchYouTube">Sök efter officiella trailers på YouTube om de saknas på Steam</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RepairLogos">Hämta logotyper från Steam</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RepairArtwork">Hämta saknade omslag, bakgrunder och ikoner från Playnites metadataleverantörer</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_ReplaceArtwork">Säkerhetskopiera och ersätt bilder som inte klarar aktiverade kvalitetskontroller</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_RepairComplete">Mediekontrollen för installerade spel är klar. Se speltaggarna för kvarstående problem.</sys:String>
+
+    <!-- Media labels in scan notifications -->
+    <sys:String x:Key="LOC_MediaAudit_Media_Icon">Ikoner</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Cover">Omslag</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Background">Bakgrunder</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Logo">Logotyper</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Trailer">Trailers</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Microtrailer">Mikrotrailers</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_GameMusic">Spelmusik</sys:String>
+
+    <!-- Initial tag names -->
+    <sys:String x:Key="LOC_MediaAudit_Tag_Icon">Olämplig ikon</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Cover">Olämpligt omslag</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Background">Olämplig bakgrund</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Logo">Olämplig logotyp</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Trailer">Trailer saknas</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Microtrailer">Mikrotrailer saknas</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_GameMusic">Spelmusik saknas</sys:String>
+
+    <!-- Artwork presets -->
+    <sys:String x:Key="LOC_MediaAudit_Preset_SquareDefault">Kvadrat 1:1 (standard)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_SquareLarge">Kvadrat 1:1 (stor)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_StandardIco">ICO-standard</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_SquareAny">Kvadrat 1:1 (valfri storlek)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_Portrait">Stående (3:4)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_TallPortrait">Högt stående (9:16)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_AnyPortrait">Alla stående format</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_SteamHeader">Steam-sidhuvud (46:21)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_Square">Kvadrat (1:1)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_WideLogo">Bred logotyp (standard)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_SteamLogo">Steam-logotyp (strikt)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_AnyLogo">Valfri logotyp</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_Ultrawide">21:9 ultrabred</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_AnyLandscape">Alla liggande format</sys:String>
 </ResourceDictionary>

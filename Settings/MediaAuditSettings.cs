@@ -326,13 +326,27 @@ namespace MediaAudit
         public MediaAuditSettings() { }
 
         public MediaAuditSettings(MediaAuditPlugin plugin)
+            : this(plugin.LoadPluginSettings<MediaAuditSettings>(), key => ResourceProvider.GetString(key))
         {
             _plugin = plugin;
-            var saved = plugin.LoadPluginSettings<MediaAuditSettings>();
+        }
+
+        internal MediaAuditSettings(MediaAuditSettings saved, Func<string, string> localize)
+        {
+            // Saved names identify library tags and may be used in filters.
+            // Apply the current language only when creating a new profile.
             if (saved != null)
             {
                 CopyFrom(saved);
+                return;
             }
+            IconTagName = localize("LOC_MediaAudit_Tag_Icon") ?? IconTagName;
+            CoverTagName = localize("LOC_MediaAudit_Tag_Cover") ?? CoverTagName;
+            BackgroundTagName = localize("LOC_MediaAudit_Tag_Background") ?? BackgroundTagName;
+            LogoTagName = localize("LOC_MediaAudit_Tag_Logo") ?? LogoTagName;
+            TrailerTagName = localize("LOC_MediaAudit_Tag_Trailer") ?? TrailerTagName;
+            MicrotrailerTagName = localize("LOC_MediaAudit_Tag_Microtrailer") ?? MicrotrailerTagName;
+            GameMusicTagName = localize("LOC_MediaAudit_Tag_GameMusic") ?? GameMusicTagName;
         }
 
         // Media types the current settings actually audit. Tag handling keys off this,

@@ -78,4 +78,38 @@
     <sys:String x:Key="LOC_MediaAudit_Validation_IconMinSize">Icon minimum size must be at least 1 pixel.</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Validation_CoverMinDimensions">Cover minimum dimensions must be at least 1 pixel.</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Validation_BackgroundMinDimensions">Background minimum dimensions must be at least 1 pixel.</sys:String>
+
+    <!-- Media labels in scan notifications -->
+    <sys:String x:Key="LOC_MediaAudit_Media_Icon">Icons</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Cover">Covers</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Background">Backgrounds</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Logo">Logos</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Trailer">Trailers</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Microtrailer">Microtrailers</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_GameMusic">Game music</sys:String>
+
+    <!-- Initial tag names -->
+    <sys:String x:Key="LOC_MediaAudit_Tag_Icon">Undesired Icon</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Cover">Undesired Cover</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Background">Undesired Background</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Logo">Undesired Logo</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Trailer">Missing Trailer</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Microtrailer">Missing Microtrailer</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_GameMusic">Missing Game Music</sys:String>
+
+    <!-- Artwork presets -->
+    <sys:String x:Key="LOC_MediaAudit_Preset_SquareDefault">Square 1:1 (default)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_SquareLarge">Square 1:1 (large)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_StandardIco">ICO standard</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_SquareAny">Square 1:1 (any size)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_Portrait">Portrait (3:4)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_TallPortrait">Tall portrait (9:16)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_AnyPortrait">Any portrait</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_SteamHeader">Steam header (46:21)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_Square">Square (1:1)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_WideLogo">Wide logo (default)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_SteamLogo">Steam logo (strict)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_AnyLogo">Any logo</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_Ultrawide">21:9 Ultrawide</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_AnyLandscape">Any landscape</sys:String>
 </ResourceDictionary>

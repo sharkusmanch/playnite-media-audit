@@ -26,7 +26,7 @@
     <!-- Settings: General -->
     <sys:String x:Key="LOC_MediaAudit_Settings_BackgroundScanEnabled">定期バックグラウンドスキャンを有効にする</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_ScanInterval">スキャン間隔 (分):</sys:String>
-    <sys:String x:Key="LOC_MediaAudit_Settings_ReportMissing">不足しているメディアを報告</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_ReportMissing">アイコン、カバー、背景の不足を報告する</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_ShowScanNotification">バックグラウンドスキャン後に通知を表示</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_TagUndesiredMedia">問題のあるゲームにタグを付ける</sys:String>
 
@@ -61,4 +61,57 @@
     <sys:String x:Key="LOC_MediaAudit_Validation_IconMinSize">アイコンの最小サイズは1ピクセル以上にしてください。</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Validation_CoverMinDimensions">カバーの最小寸法は1ピクセル以上にしてください。</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Validation_BackgroundMinDimensions">背景の最小寸法は1ピクセル以上にしてください。</sys:String>
+
+    <!-- Installed game repair -->
+    <sys:String x:Key="LOC_MediaAudit_Menu_Repair">インストール済みゲームのメディアを修復</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Section_Repair">インストール済みゲームのメディアを修復</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_AutoRepair">起動時、ゲームのインストール時、ライブラリの更新時に自動修復する</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_PreferNewGames">再試行よりも、最近インストールまたは追加したゲームを優先する</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RetryLimit">再試行回数の上限</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RetryWindow">集計対象の直近の時間（分）</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RetryHint">手動の場合も含め、メディアファイルごとに再試行を 1 回ずつ数えます。上限を 0 にすると再試行を一時停止します。初回の試行は常に許可されます。</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Validation_RetryLimit">再試行回数の上限を 0 ～ 10,000 の範囲で入力してください。</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Validation_RetryWindow">集計時間を 1 ～ 10,080 分の範囲で入力してください。</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_RepairDeferred">チェックが完了しました。再試行回数の上限により、{0} 件のメディアの処理を延期しました。</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_RepairHistoryError">再試行データを読み込めないため、メディアの修復を一時停止しました。Media Audit の拡張機能データにある repair-retries.json を確認してください。元のファイルは保持されています。</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RepairTrailers">Steam からトレーラーをダウンロードする</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_SearchYouTube">Steam にトレーラーがない場合は YouTube で公式トレーラーを検索する</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RepairLogos">Steam からロゴをダウンロードする</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RepairArtwork">Playnite のメタデータプロバイダーから不足しているカバー、背景、アイコンを取得する</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_ReplaceArtwork">有効な品質チェックに合格しなかった画像をバックアップして置き換える</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_RepairComplete">インストール済みゲームのメディアチェックが完了しました。残っている問題はゲームのタグで確認できます。</sys:String>
+
+    <!-- Media labels in scan notifications -->
+    <sys:String x:Key="LOC_MediaAudit_Media_Icon">アイコン</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Cover">カバー</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Background">背景</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Logo">ロゴ</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Trailer">トレーラー</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Microtrailer">マイクロトレーラー</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_GameMusic">ゲーム音楽</sys:String>
+
+    <!-- Initial tag names -->
+    <sys:String x:Key="LOC_MediaAudit_Tag_Icon">アイコンが基準外</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Cover">カバーが基準外</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Background">背景が基準外</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Logo">ロゴが基準外</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Trailer">トレーラーなし</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Microtrailer">マイクロトレーラーなし</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_GameMusic">ゲーム音楽なし</sys:String>
+
+    <!-- Artwork presets -->
+    <sys:String x:Key="LOC_MediaAudit_Preset_SquareDefault">正方形 1:1（既定）</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_SquareLarge">正方形 1:1（大）</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_StandardIco">ICO 標準</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_SquareAny">正方形 1:1（サイズ不問）</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_Portrait">縦長（3:4）</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_TallPortrait">縦長（9:16）</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_AnyPortrait">縦長全般</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_SteamHeader">Steam ヘッダー（46:21）</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_Square">正方形（1:1）</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_WideLogo">横長ロゴ（既定）</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_SteamLogo">Steam ロゴ（厳密）</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_AnyLogo">すべてのロゴ</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_Ultrawide">21:9 ウルトラワイド</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_AnyLandscape">横長全般</sys:String>
 </ResourceDictionary>

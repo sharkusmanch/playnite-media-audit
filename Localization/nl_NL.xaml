@@ -26,7 +26,7 @@
     <!-- Settings: General -->
     <sys:String x:Key="LOC_MediaAudit_Settings_BackgroundScanEnabled">Intervalgebaseerd scannen op de achtergrond inschakelen</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_ScanInterval">Scaninterval (minuten):</sys:String>
-    <sys:String x:Key="LOC_MediaAudit_Settings_ReportMissing">Ontbrekende media melden</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_ReportMissing">Ontbrekende pictogrammen, covers en achtergronden melden</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_ShowScanNotification">Melding tonen na achtergrondscan</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_TagUndesiredMedia">Spellen met problemen taggen</sys:String>
 
@@ -61,4 +61,57 @@
     <sys:String x:Key="LOC_MediaAudit_Validation_IconMinSize">Minimale pictogramgrootte moet minimaal 1 pixel zijn.</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Validation_CoverMinDimensions">Minimale coverafmetingen moeten minimaal 1 pixel zijn.</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Validation_BackgroundMinDimensions">Minimale achtergrondafmetingen moeten minimaal 1 pixel zijn.</sys:String>
+
+    <!-- Installed game repair -->
+    <sys:String x:Key="LOC_MediaAudit_Menu_Repair">Media van geïnstalleerde spellen herstellen</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Section_Repair">Media van geïnstalleerde spellen herstellen</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_AutoRepair">Automatisch herstellen bij het opstarten, installeren van spellen en bijwerken van de bibliotheek</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_PreferNewGames">Nieuw geïnstalleerde en onlangs toegevoegde spellen voorrang geven op herhaalde pogingen</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RetryLimit">Maximaal aantal herhalingen</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RetryWindow">Voortschrijdend tijdvak (minuten)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RetryHint">Elke herhaalde poging telt één keer per mediabestand, ook bij handmatig opnieuw proberen. Stel het maximum in op 0 om herhalingen te pauzeren. Eerste pogingen zijn altijd toegestaan.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Validation_RetryLimit">Voer een maximum van 0 tot en met 10.000 herhalingen in.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Validation_RetryWindow">Voer een tijdvak van 1 tot en met 10.080 minuten in.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_RepairDeferred">Controle voltooid. Aantal mediabestanden dat vanwege de limiet is uitgesteld: {0}.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_RepairHistoryError">Het herstel is gepauzeerd omdat de gegevens over eerdere pogingen onleesbaar zijn. Controleer repair-retries.json in de extensiegegevens van Media Audit. Het oorspronkelijke bestand is behouden.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RepairTrailers">Trailers downloaden van Steam</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_SearchYouTube">Op YouTube naar officiële trailers zoeken als Steam er geen heeft</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RepairLogos">Logo’s downloaden van Steam</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RepairArtwork">Ontbrekende covers, achtergronden en pictogrammen ophalen bij de metadataproviders van Playnite</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_ReplaceArtwork">Afbeeldingen die niet door de ingeschakelde kwaliteitscontroles komen eerst back-uppen en dan vervangen</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_RepairComplete">De media van geïnstalleerde spellen zijn gecontroleerd. Bekijk de speltags voor de resterende problemen.</sys:String>
+
+    <!-- Media labels in scan notifications -->
+    <sys:String x:Key="LOC_MediaAudit_Media_Icon">Pictogrammen</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Cover">Covers</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Background">Achtergronden</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Logo">Logo’s</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Trailer">Trailers</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Microtrailer">Microtrailers</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_GameMusic">Spelmuziek</sys:String>
+
+    <!-- Initial tag names -->
+    <sys:String x:Key="LOC_MediaAudit_Tag_Icon">Ongeschikt pictogram</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Cover">Ongeschikte cover</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Background">Ongeschikte achtergrond</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Logo">Ongeschikt logo</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Trailer">Ontbrekende trailer</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Microtrailer">Ontbrekende microtrailer</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_GameMusic">Ontbrekende spelmuziek</sys:String>
+
+    <!-- Artwork presets -->
+    <sys:String x:Key="LOC_MediaAudit_Preset_SquareDefault">Vierkant 1:1 (standaard)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_SquareLarge">Vierkant 1:1 (groot)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_StandardIco">ICO-standaard</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_SquareAny">Vierkant 1:1 (elk formaat)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_Portrait">Staand (3:4)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_TallPortrait">Langwerpig staand (9:16)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_AnyPortrait">Elk staand formaat</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_SteamHeader">Steam-kopafbeelding (46:21)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_Square">Vierkant (1:1)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_WideLogo">Breed logo (standaard)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_SteamLogo">Steam-logo (strikt)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_AnyLogo">Elk logo</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_Ultrawide">21:9 ultrabreed</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_AnyLandscape">Elk liggend formaat</sys:String>
 </ResourceDictionary>

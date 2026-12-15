@@ -26,7 +26,7 @@
     <!-- Settings: General -->
     <sys:String x:Key="LOC_MediaAudit_Settings_BackgroundScanEnabled">Ativar análise periódica em segundo plano</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_ScanInterval">Intervalo de análise (minutos):</sys:String>
-    <sys:String x:Key="LOC_MediaAudit_Settings_ReportMissing">Reportar multimédia em falta</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_ReportMissing">Comunicar ícones, capas e fundos em falta</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_ShowScanNotification">Mostrar notificação após análise em segundo plano</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_TagUndesiredMedia">Etiquetar jogos com problemas</sys:String>
 
@@ -61,4 +61,57 @@
     <sys:String x:Key="LOC_MediaAudit_Validation_IconMinSize">O tamanho mínimo do ícone deve ser de pelo menos 1 píxel.</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Validation_CoverMinDimensions">As dimensões mínimas da capa devem ser de pelo menos 1 píxel.</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Validation_BackgroundMinDimensions">As dimensões mínimas do fundo devem ser de pelo menos 1 píxel.</sys:String>
+
+    <!-- Installed game repair -->
+    <sys:String x:Key="LOC_MediaAudit_Menu_Repair">Reparar multimédia dos jogos instalados</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Section_Repair">Reparar multimédia dos jogos instalados</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_AutoRepair">Reparar automaticamente ao iniciar, instalar jogos ou atualizar a biblioteca</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_PreferNewGames">Dar prioridade aos jogos recém-instalados ou adicionados antes de repetir tentativas</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RetryLimit">Máximo de novas tentativas</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RetryWindow">Intervalo móvel (minutos)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RetryHint">Cada nova tentativa conta uma vez por ficheiro multimédia, incluindo as manuais. Defina o máximo como 0 para suspender as repetições. A primeira tentativa é sempre permitida.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Validation_RetryLimit">Introduza um limite de novas tentativas entre 0 e 10 000.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Validation_RetryWindow">Introduza um intervalo entre 1 e 10 080 minutos.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_RepairDeferred">Verificação concluída. Ficheiros multimédia adiados devido ao limite de novas tentativas: {0}.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_RepairHistoryError">A reparação foi suspensa porque não foi possível ler os dados das tentativas. Verifique repair-retries.json nos dados da extensão Media Audit. O ficheiro original foi preservado.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RepairTrailers">Transferir trailers do Steam</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_SearchYouTube">Procurar trailers oficiais no YouTube quando não estiverem disponíveis no Steam</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RepairLogos">Transferir logótipos do Steam</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RepairArtwork">Obter capas, fundos e ícones em falta junto dos fornecedores de metadados do Playnite</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_ReplaceArtwork">Criar uma cópia de segurança e substituir as imagens que falhem as verificações de qualidade ativas</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_RepairComplete">A multimédia dos jogos instalados foi verificada. Consulte as etiquetas dos jogos para identificar os problemas restantes.</sys:String>
+
+    <!-- Media labels in scan notifications -->
+    <sys:String x:Key="LOC_MediaAudit_Media_Icon">Ícones</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Cover">Capas</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Background">Fundos</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Logo">Logótipos</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Trailer">Trailers</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Microtrailer">Microtrailers</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_GameMusic">Música do jogo</sys:String>
+
+    <!-- Initial tag names -->
+    <sys:String x:Key="LOC_MediaAudit_Tag_Icon">Ícone inadequado</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Cover">Capa inadequada</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Background">Fundo inadequado</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Logo">Logótipo inadequado</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Trailer">Trailer em falta</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Microtrailer">Microtrailer em falta</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_GameMusic">Música do jogo em falta</sys:String>
+
+    <!-- Artwork presets -->
+    <sys:String x:Key="LOC_MediaAudit_Preset_SquareDefault">Quadrado 1:1 (predefinido)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_SquareLarge">Quadrado 1:1 (grande)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_StandardIco">Norma ICO</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_SquareAny">Quadrado 1:1 (qualquer tamanho)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_Portrait">Vertical (3:4)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_TallPortrait">Vertical alongado (9:16)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_AnyPortrait">Qualquer formato vertical</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_SteamHeader">Cabeçalho do Steam (46:21)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_Square">Quadrado (1:1)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_WideLogo">Logótipo largo (predefinido)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_SteamLogo">Logótipo do Steam (rigoroso)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_AnyLogo">Qualquer logótipo</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_Ultrawide">21:9 ultralargo</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_AnyLandscape">Qualquer formato horizontal</sys:String>
 </ResourceDictionary>

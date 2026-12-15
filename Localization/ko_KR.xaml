@@ -26,7 +26,7 @@
     <!-- Settings: General -->
     <sys:String x:Key="LOC_MediaAudit_Settings_BackgroundScanEnabled">주기적 백그라운드 스캔 활성화</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_ScanInterval">스캔 간격 (분):</sys:String>
-    <sys:String x:Key="LOC_MediaAudit_Settings_ReportMissing">누락된 미디어 보고</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_ReportMissing">누락된 아이콘, 커버 및 배경 보고</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_ShowScanNotification">백그라운드 스캔 후 알림 표시</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_TagUndesiredMedia">문제가 있는 게임에 태그 지정</sys:String>
 
@@ -61,4 +61,57 @@
     <sys:String x:Key="LOC_MediaAudit_Validation_IconMinSize">아이콘 최소 크기는 1픽셀 이상이어야 합니다.</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Validation_CoverMinDimensions">커버 최소 크기는 1픽셀 이상이어야 합니다.</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Validation_BackgroundMinDimensions">배경 최소 크기는 1픽셀 이상이어야 합니다.</sys:String>
+
+    <!-- Installed game repair -->
+    <sys:String x:Key="LOC_MediaAudit_Menu_Repair">설치된 게임의 미디어 복구</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Section_Repair">설치된 게임의 미디어 복구</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_AutoRepair">시작할 때, 게임을 설치할 때, 라이브러리를 업데이트할 때 자동으로 복구</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_PreferNewGames">재시도보다 최근에 설치하거나 추가한 게임 우선 처리</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RetryLimit">최대 재시도 횟수</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RetryWindow">최근 집계 시간(분)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RetryHint">수동 재시도를 포함해 미디어 파일별로 재시도 횟수를 계산합니다. 최대 횟수를 0으로 설정하면 재시도가 일시 중지됩니다. 첫 시도는 항상 허용됩니다.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Validation_RetryLimit">재시도 한도를 0에서 10,000 사이로 입력하세요.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Validation_RetryWindow">집계 시간을 1분에서 10,080분 사이로 입력하세요.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_RepairDeferred">검사가 완료되었습니다. 재시도 한도에 도달하여 미디어 {0}개의 처리를 연기했습니다.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_RepairHistoryError">재시도 데이터를 읽을 수 없어 미디어 복구를 일시 중지했습니다. Media Audit 확장 기능 데이터에서 repair-retries.json 파일을 확인하세요. 원본 파일은 보존되었습니다.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RepairTrailers">Steam에서 트레일러 다운로드</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_SearchYouTube">Steam에 트레일러가 없으면 YouTube에서 공식 트레일러 검색</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RepairLogos">Steam에서 로고 다운로드</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RepairArtwork">Playnite 메타데이터 제공업체에서 누락된 커버, 배경 및 아이콘 가져오기</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_ReplaceArtwork">활성화된 품질 검사를 통과하지 못한 이미지 백업 후 교체</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_RepairComplete">설치된 게임의 미디어 검사가 완료되었습니다. 남은 문제는 게임 태그에서 확인하세요.</sys:String>
+
+    <!-- Media labels in scan notifications -->
+    <sys:String x:Key="LOC_MediaAudit_Media_Icon">아이콘</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Cover">커버</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Background">배경</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Logo">로고</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Trailer">트레일러</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Microtrailer">마이크로 트레일러</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_GameMusic">게임 음악</sys:String>
+
+    <!-- Initial tag names -->
+    <sys:String x:Key="LOC_MediaAudit_Tag_Icon">아이콘 기준 미달</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Cover">커버 기준 미달</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Background">배경 기준 미달</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Logo">로고 기준 미달</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Trailer">트레일러 누락</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Microtrailer">마이크로 트레일러 누락</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_GameMusic">게임 음악 누락</sys:String>
+
+    <!-- Artwork presets -->
+    <sys:String x:Key="LOC_MediaAudit_Preset_SquareDefault">정사각형 1:1(기본값)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_SquareLarge">정사각형 1:1(대형)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_StandardIco">ICO 표준</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_SquareAny">정사각형 1:1(크기 무관)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_Portrait">세로형(3:4)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_TallPortrait">긴 세로형(9:16)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_AnyPortrait">모든 세로형</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_SteamHeader">Steam 헤더(46:21)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_Square">정사각형(1:1)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_WideLogo">가로로 긴 로고(기본값)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_SteamLogo">Steam 로고(엄격)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_AnyLogo">모든 로고</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_Ultrawide">21:9 울트라와이드</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_AnyLandscape">모든 가로형</sys:String>
 </ResourceDictionary>

@@ -26,7 +26,7 @@
     <!-- Settings: General -->
     <sys:String x:Key="LOC_MediaAudit_Settings_BackgroundScanEnabled">Увімкнути фонове сканування за інтервалом</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_ScanInterval">Інтервал сканування (хвилини):</sys:String>
-    <sys:String x:Key="LOC_MediaAudit_Settings_ReportMissing">Повідомляти про відсутні медіа</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_ReportMissing">Повідомляти про відсутні значки, обкладинки й фони</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_ShowScanNotification">Показувати сповіщення після фонового сканування</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_TagUndesiredMedia">Позначати ігри з проблемами тегами</sys:String>
 
@@ -61,4 +61,57 @@
     <sys:String x:Key="LOC_MediaAudit_Validation_IconMinSize">Мінімальний розмір значка має бути не менше 1 пікселя.</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Validation_CoverMinDimensions">Мінімальні розміри обкладинки мають бути не менше 1 пікселя.</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Validation_BackgroundMinDimensions">Мінімальні розміри фону мають бути не менше 1 пікселя.</sys:String>
+
+    <!-- Installed game repair -->
+    <sys:String x:Key="LOC_MediaAudit_Menu_Repair">Відновити медіафайли встановлених ігор</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Section_Repair">Відновити медіафайли встановлених ігор</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_AutoRepair">Автоматично відновлювати під час запуску, встановлення ігор та оновлення бібліотеки</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_PreferNewGames">Спочатку обробляти нещодавно встановлені й додані ігри, потім повторювати спроби</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RetryLimit">Обмеження повторних спроб</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RetryWindow">Ковзний інтервал (хвилини)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RetryHint">Кожна повторна спроба, зокрема й ручна, враховується окремо для кожного файлу. Укажіть 0, щоб призупинити повторні спроби. Перші спроби дозволено завжди.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Validation_RetryLimit">Укажіть ліміт повторних спроб від 0 до 10 000.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Validation_RetryWindow">Укажіть інтервал від 1 до 10 080 хвилин.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_RepairDeferred">Перевірку завершено. Кількість файлів, відкладених через ліміт повторних спроб: {0}.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_RepairHistoryError">Відновлення призупинено, бо не вдалося прочитати дані про повторні спроби. Перевірте файл repair-retries.json у папці даних розширення Media Audit. Початковий файл збережено.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RepairTrailers">Завантажувати трейлери зі Steam</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_SearchYouTube">Шукати офіційні трейлери на YouTube, якщо їх немає в Steam</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RepairLogos">Завантажувати логотипи зі Steam</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RepairArtwork">Завантажувати відсутні обкладинки, фони та значки від постачальників метаданих Playnite</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_ReplaceArtwork">Створювати резервні копії та замінювати зображення, які не пройшли ввімкнені перевірки якості</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_RepairComplete">Перевірку медіафайлів встановлених ігор завершено. Невирішені проблеми позначено тегами ігор.</sys:String>
+
+    <!-- Media labels in scan notifications -->
+    <sys:String x:Key="LOC_MediaAudit_Media_Icon">Значки</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Cover">Обкладинки</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Background">Фони</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Logo">Логотипи</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Trailer">Трейлери</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Microtrailer">Мікротрейлери</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_GameMusic">Ігрова музика</sys:String>
+
+    <!-- Initial tag names -->
+    <sys:String x:Key="LOC_MediaAudit_Tag_Icon">Невідповідний значок</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Cover">Невідповідна обкладинка</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Background">Невідповідний фон</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Logo">Невідповідний логотип</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Trailer">Немає трейлера</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Microtrailer">Немає мікротрейлера</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_GameMusic">Немає ігрової музики</sys:String>
+
+    <!-- Artwork presets -->
+    <sys:String x:Key="LOC_MediaAudit_Preset_SquareDefault">Квадрат 1:1 (типово)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_SquareLarge">Квадрат 1:1 (великий)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_StandardIco">Стандарт ICO</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_SquareAny">Квадрат 1:1 (будь-який розмір)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_Portrait">Вертикальний (3:4)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_TallPortrait">Видовжений (9:16)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_AnyPortrait">Будь-який вертикальний</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_SteamHeader">Заголовок Steam (46:21)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_Square">Квадрат (1:1)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_WideLogo">Широкий логотип (типово)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_SteamLogo">Логотип Steam (сувора перевірка)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_AnyLogo">Будь-який логотип</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_Ultrawide">21:9 надширокий</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_AnyLandscape">Будь-який горизонтальний</sys:String>
 </ResourceDictionary>

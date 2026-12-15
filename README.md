@@ -39,6 +39,22 @@ Scans run automatically when a game is installed, added as installed, or its ico
 
 In **Media Audit → Settings → Repair installed game media**, choose which media to repair. Turn on automatic repair for unattended operation, or use **Extensions → Media Audit → Repair Installed Game Media** for a single pass. The ordinary scan commands only audit and tag.
 
+| Setting | Default | Effect |
+|---|---|---|
+| Automatic repair | Off | Checks installed games on startup, installation, library updates and every four hours. |
+| Prioritize new games | On | Handles first attempts before retries, starting with new installations and recent additions. |
+| Maximum retries | 5 | Limits repeat attempts across all games. Set to 0 to pause retries while allowing first attempts. |
+| Rolling window | 60 minutes | Counts attempts in the preceding interval. Each slot becomes available when that attempt leaves the window. |
+| Download trailers from Steam | On | Looks for missing full trailers. Requires FFmpeg and FFprobe. |
+| Search YouTube | Off | Uses yt-dlp to look for an official trailer when Steam has none. Requires trailer downloads to be enabled. |
+| Download logos from Steam | On | Fills missing logos even when logo quality checks are off. |
+| Fill missing artwork | On | Gets covers, backgrounds and icons in Playnite’s configured provider order for each field. |
+| Back up and replace artwork | Off | Replaces images that fail an enabled check when a suitable replacement is available. Requires the corresponding download option. |
+
+The download options apply to manual and automatic repairs. Enabling a download option alone does not start a repair. Existing tag names are preserved on upgrade. New profiles use the current language for default tag names.
+
+### How repair works
+
 - Automatic repair checks installed games (including hidden ones) after startup, installation and library updates. It also checks local files every four hours. Starting a game or editing settings pauses repair. When play or editing ends, unfinished manual work resumes in the same Playnite session, preserving new-install priority and completed attempts.
 - **Prioritize newly installed and recently added games** puts first attempts ahead of retries. Games just installed in this session go first, followed by the most recently added installed games. Turn this off to keep visible games first.
 - **Maximum retries** defaults to 5 per **rolling window** of 60 minutes. Set the limit to 0 to pause retries. First attempts stay available. Each repeat attempt for one media item uses one slot, including manual retries. Providers may make several requests per attempt. The extension saves attempt times in `repair-retry-history.json` across restarts. Deferred automatic retries resume as slots open.

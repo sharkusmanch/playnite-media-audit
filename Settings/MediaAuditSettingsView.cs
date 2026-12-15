@@ -22,15 +22,15 @@ namespace MediaAudit
             public int MaxWidth { get; set; }
             public int MaxHeight { get; set; }
 
-            public override string ToString() => Name;
+            public override string ToString() => Name.StartsWith("LOC_", StringComparison.Ordinal) ? Loc(Name) : Name;
         }
 
         private static readonly List<MediaPreset> IconPresets = new List<MediaPreset>
         {
-            new MediaPreset { Name = "Square 1:1 (default)",   AspectRatio = 1.0, Tolerance = 0.1, MinWidth = 64,  MinHeight = 64,  MaxWidth = 512,  MaxHeight = 512 },
-            new MediaPreset { Name = "Square 1:1 (large)",     AspectRatio = 1.0, Tolerance = 0.1, MinWidth = 128, MinHeight = 128, MaxWidth = 1024, MaxHeight = 1024 },
-            new MediaPreset { Name = "ICO standard",           AspectRatio = 1.0, Tolerance = 0.1, MinWidth = 256, MinHeight = 256, MaxWidth = 256,  MaxHeight = 256 },
-            new MediaPreset { Name = "Square 1:1 (any size)",  AspectRatio = 1.0, Tolerance = 0.1, MinWidth = 16,  MinHeight = 16,  MaxWidth = 0,    MaxHeight = 0 },
+            new MediaPreset { Name = "LOC_MediaAudit_Preset_SquareDefault", AspectRatio = 1.0, Tolerance = 0.1, MinWidth = 64,  MinHeight = 64,  MaxWidth = 512,  MaxHeight = 512 },
+            new MediaPreset { Name = "LOC_MediaAudit_Preset_SquareLarge", AspectRatio = 1.0, Tolerance = 0.1, MinWidth = 128, MinHeight = 128, MaxWidth = 1024, MaxHeight = 1024 },
+            new MediaPreset { Name = "LOC_MediaAudit_Preset_StandardIco", AspectRatio = 1.0, Tolerance = 0.1, MinWidth = 256, MinHeight = 256, MaxWidth = 256,  MaxHeight = 256 },
+            new MediaPreset { Name = "LOC_MediaAudit_Preset_SquareAny", AspectRatio = 1.0, Tolerance = 0.1, MinWidth = 16,  MinHeight = 16,  MaxWidth = 0,    MaxHeight = 0 },
         };
 
         private static readonly List<MediaPreset> CoverPresets = new List<MediaPreset>
@@ -39,19 +39,19 @@ namespace MediaAudit
             new MediaPreset { Name = "Epic Games (2:3 HD)",    AspectRatio = 0.667, Tolerance = 0.1,  MinWidth = 600, MinHeight = 900 },
             new MediaPreset { Name = "GOG (27:38)",            AspectRatio = 0.71,  Tolerance = 0.1,  MinWidth = 342, MinHeight = 482 },
             new MediaPreset { Name = "IGDB (3:4)",             AspectRatio = 0.75,  Tolerance = 0.1,  MinWidth = 264, MinHeight = 352 },
-            new MediaPreset { Name = "Portrait (3:4)",         AspectRatio = 0.75,  Tolerance = 0.1,  MinWidth = 300, MinHeight = 400 },
-            new MediaPreset { Name = "Tall portrait (9:16)",   AspectRatio = 0.5625, Tolerance = 0.1, MinWidth = 360, MinHeight = 640 },
-            new MediaPreset { Name = "Any portrait",           AspectRatio = 0.7,   Tolerance = 0.2,  MinWidth = 200, MinHeight = 280 },
-            new MediaPreset { Name = "Steam header (46:21)",   AspectRatio = 2.19,  Tolerance = 0.15, MinWidth = 460, MinHeight = 215 },
-            new MediaPreset { Name = "Square (1:1)",           AspectRatio = 1.0,   Tolerance = 0.1,  MinWidth = 300, MinHeight = 300 },
+            new MediaPreset { Name = "LOC_MediaAudit_Preset_Portrait", AspectRatio = 0.75,  Tolerance = 0.1,  MinWidth = 300, MinHeight = 400 },
+            new MediaPreset { Name = "LOC_MediaAudit_Preset_TallPortrait", AspectRatio = 0.5625, Tolerance = 0.1, MinWidth = 360, MinHeight = 640 },
+            new MediaPreset { Name = "LOC_MediaAudit_Preset_AnyPortrait", AspectRatio = 0.7,   Tolerance = 0.2,  MinWidth = 200, MinHeight = 280 },
+            new MediaPreset { Name = "LOC_MediaAudit_Preset_SteamHeader", AspectRatio = 2.19,  Tolerance = 0.15, MinWidth = 460, MinHeight = 215 },
+            new MediaPreset { Name = "LOC_MediaAudit_Preset_Square", AspectRatio = 1.0,   Tolerance = 0.1,  MinWidth = 300, MinHeight = 300 },
         };
 
         private static readonly List<MediaPreset> LogoPresets = new List<MediaPreset>
         {
-            new MediaPreset { Name = "Wide logo (default)",    AspectRatio = 2.5, Tolerance = 1.5, MinWidth = 400, MinHeight = 150 },
+            new MediaPreset { Name = "LOC_MediaAudit_Preset_WideLogo", AspectRatio = 2.5, Tolerance = 1.5, MinWidth = 400, MinHeight = 150 },
             new MediaPreset { Name = "SteamGridDB",            AspectRatio = 2.5, Tolerance = 1.5, MinWidth = 500, MinHeight = 200 },
-            new MediaPreset { Name = "Steam logo (strict)",    AspectRatio = 2.5, Tolerance = 0.5, MinWidth = 600, MinHeight = 240 },
-            new MediaPreset { Name = "Any logo",               AspectRatio = 2.5, Tolerance = 2.0, MinWidth = 200, MinHeight = 80 },
+            new MediaPreset { Name = "LOC_MediaAudit_Preset_SteamLogo", AspectRatio = 2.5, Tolerance = 0.5, MinWidth = 600, MinHeight = 240 },
+            new MediaPreset { Name = "LOC_MediaAudit_Preset_AnyLogo", AspectRatio = 2.5, Tolerance = 2.0, MinWidth = 200, MinHeight = 80 },
         };
 
         private static readonly List<MediaPreset> BackgroundPresets = new List<MediaPreset>
@@ -61,9 +61,9 @@ namespace MediaAudit
             new MediaPreset { Name = "16:9 1440p",             AspectRatio = 1.778, Tolerance = 0.15, MinWidth = 2560, MinHeight = 1440 },
             new MediaPreset { Name = "16:9 4K",                AspectRatio = 1.778, Tolerance = 0.15, MinWidth = 3840, MinHeight = 2160 },
             new MediaPreset { Name = "16:10",                  AspectRatio = 1.6,   Tolerance = 0.15, MinWidth = 1920, MinHeight = 1200 },
-            new MediaPreset { Name = "21:9 Ultrawide",         AspectRatio = 2.333, Tolerance = 0.15, MinWidth = 2560, MinHeight = 1080 },
+            new MediaPreset { Name = "LOC_MediaAudit_Preset_Ultrawide", AspectRatio = 2.333, Tolerance = 0.15, MinWidth = 2560, MinHeight = 1080 },
             new MediaPreset { Name = "Steam Hero (32:15)",     AspectRatio = 2.133, Tolerance = 0.15, MinWidth = 3200, MinHeight = 1500 },
-            new MediaPreset { Name = "Any landscape",          AspectRatio = 1.6,   Tolerance = 0.5,  MinWidth = 1280, MinHeight = 720 },
+            new MediaPreset { Name = "LOC_MediaAudit_Preset_AnyLandscape", AspectRatio = 1.6,   Tolerance = 0.5,  MinWidth = 1280, MinHeight = 720 },
         };
 
         public MediaAuditSettingsView()
@@ -226,13 +226,15 @@ namespace MediaAudit
             panel.Children.Add(new TextBlock
             {
                 Text = label,
+                TextWrapping = TextWrapping.Wrap,
                 Width = 180,
                 VerticalAlignment = VerticalAlignment.Center
             });
 
             var combo = new ComboBox
             {
-                Width = 200,
+                MinWidth = 180,
+                HorizontalAlignment = HorizontalAlignment.Stretch,
                 ItemsSource = presets,
                 IsEditable = false
             };
@@ -258,7 +260,7 @@ namespace MediaAudit
             populate(stack);
             parent.Children.Add(new GroupBox
             {
-                Header = header,
+                Header = new TextBlock { Text = header, TextWrapping = TextWrapping.Wrap },
                 Content = stack,
                 Margin = new Thickness(0, 0, 0, 10),
                 Padding = new Thickness(10)
@@ -269,7 +271,8 @@ namespace MediaAudit
         {
             var cb = new CheckBox
             {
-                Content = label,
+                Content = new TextBlock { Text = label, TextWrapping = TextWrapping.Wrap },
+                HorizontalContentAlignment = HorizontalAlignment.Stretch,
                 Margin = new Thickness(0, 5, 0, 0)
             };
             cb.SetBinding(ToggleButton.IsCheckedProperty, new Binding(binding));
@@ -282,6 +285,7 @@ namespace MediaAudit
             panel.Children.Add(new TextBlock
             {
                 Text = label,
+                TextWrapping = TextWrapping.Wrap,
                 Width = 180,
                 VerticalAlignment = VerticalAlignment.Center
             });
@@ -300,6 +304,7 @@ namespace MediaAudit
             panel.Children.Add(new TextBlock
             {
                 Text = label,
+                TextWrapping = TextWrapping.Wrap,
                 Width = 180,
                 VerticalAlignment = VerticalAlignment.Center
             });
