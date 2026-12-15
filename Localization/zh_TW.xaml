@@ -26,7 +26,7 @@
     <!-- Settings: General -->
     <sys:String x:Key="LOC_MediaAudit_Settings_BackgroundScanEnabled">啟用定時背景掃描</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_ScanInterval">掃描間隔（分鐘）：</sys:String>
-    <sys:String x:Key="LOC_MediaAudit_Settings_ReportMissing">報告缺少的媒體</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_ReportMissing">回報缺少的圖示、封面和背景</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_ShowScanNotification">背景掃描後顯示通知</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_TagUndesiredMedia">為有問題的遊戲加上標籤</sys:String>
 
@@ -61,4 +61,83 @@
     <sys:String x:Key="LOC_MediaAudit_Validation_IconMinSize">圖示最小尺寸至少為 1 像素。</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Validation_CoverMinDimensions">封面最小尺寸至少為 1 像素。</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Validation_BackgroundMinDimensions">背景最小尺寸至少為 1 像素。</sys:String>
+
+    <!-- Installed game repair -->
+    <sys:String x:Key="LOC_MediaAudit_Menu_Repair">修復已安裝遊戲的媒體檔案</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Section_Repair">修復已安裝遊戲的媒體檔案</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_AutoRepair">在啟動時、安裝遊戲後及更新遊戲庫後自動修復</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_PreferNewGames">優先處理新安裝及最近新增的遊戲，然後再重試</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RetryLimit">全域修復次數上限</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RetryWindow">滾動時間範圍（分鐘）</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RetryHint">所有遊戲共用此上限。每個媒體項目的每次嘗試都會計入，包括首次嘗試、重試與手動修復。設為 0 可暫停修復，掃描仍會繼續。</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Validation_RetryLimit">請輸入 0 到 10,000 之間的修復次數上限。</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Validation_RetryWindow">請輸入 1 到 10,080 分鐘之間的滾動時間範圍。</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_RepairDeferred">已達全域修復次數上限，已延後處理 {0} 個媒體項目。</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_RepairHistoryError">修復已暫停。請確認是否可存取 Media Audit 擴充功能資料中的 repair-retries.json 和 repair-retry-history.json。</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RepairTrailers">從 Steam 下載預告片</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_SearchYouTube">如果 Steam 沒有預告片，則在 YouTube 搜尋官方預告片</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RepairLogos">從 Steam 下載標誌</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RepairArtwork">透過 Playnite 中繼資料提供者補齊缺少的封面、背景和圖示</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_Prefer4KBackgrounds">修復時優先使用 4K 背景，並允許較低解析度</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_ReplaceArtwork">備份並取代未通過已啟用品質檢查的圖片</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_RepairComplete">已完成已安裝遊戲的媒體檢查。請查看遊戲標籤，瞭解尚未解決的問題。</sys:String>
+
+    <!-- Media labels in scan notifications -->
+    <sys:String x:Key="LOC_MediaAudit_Media_Icon">圖示</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Cover">封面</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Background">背景</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Logo">標誌</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Trailer">預告片</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Microtrailer">微預告片</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_GameMusic">遊戲音樂</sys:String>
+
+    <!-- Initial tag names -->
+    <sys:String x:Key="LOC_MediaAudit_Tag_Icon">圖示不符要求</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Cover">封面不符要求</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Background">背景不符要求</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Logo">標誌不符要求</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Trailer">缺少預告片</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Microtrailer">缺少微預告片</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_GameMusic">缺少遊戲音樂</sys:String>
+
+    <!-- Artwork presets -->
+    <sys:String x:Key="LOC_MediaAudit_Preset_SquareDefault">正方形 1:1（預設）</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_SquareLarge">正方形 1:1（大）</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_StandardIco">ICO 標準</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_SquareAny">正方形 1:1（不限尺寸）</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_Portrait">直式（3:4）</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_TallPortrait">長直式（9:16）</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_AnyPortrait">不限直式比例</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_SteamHeader">Steam 頁首圖（46:21）</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_Square">正方形（1:1）</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_WideLogo">寬版標誌（預設）</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_SteamLogo">Steam 標誌（嚴格）</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_AnyLogo">所有標誌</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_Ultrawide">21:9 超寬螢幕</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_AnyLandscape">不限橫式比例</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Title">Playnite 篩選預設</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Enable">使用篩選預設進行掃描與修復</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Hint">符合任一包含預設的遊戲都會處理，排除項目優先。即使選擇僅檢查已安裝的遊戲，也會處理未安裝的遊戲。</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Include">包含</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Exclude">排除</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Choose">請至少選擇一個要包含的預設。</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Preview">預覽符合的遊戲</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Count">共符合 {0} 款遊戲，其中 {1} 款尚未安裝</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Missing">找不到預設（{0}）</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Empty">所選遊戲中沒有符合預設條件的遊戲。</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Error">篩選預設遺失或無法使用。請在 Media Audit 設定中檢查所選預設。</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Repair">修復符合條件的遊戲媒體</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Scan">掃描符合條件的遊戲媒體</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Done">已完成符合條件的遊戲媒體檢查。</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Games">遊戲</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Audits">掃描</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Repairs">修復</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Artwork">圖片</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Tags">標籤</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Downloads">下載</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_AuditOnly">Media Audit 僅檢查微型預告片和遊戲音樂，不會下載這些檔案。</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_DefaultScope">掃描整個遊戲庫或選取的遊戲。修復範圍為已安裝的遊戲，包含隱藏的遊戲。</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Custom">自訂</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_ExactSquare">正方形 1:1（精確符合）</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_ExactWide">16:9（精確符合，不限解析度）</sys:String>
 </ResourceDictionary>

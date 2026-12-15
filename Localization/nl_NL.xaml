@@ -26,7 +26,7 @@
     <!-- Settings: General -->
     <sys:String x:Key="LOC_MediaAudit_Settings_BackgroundScanEnabled">Intervalgebaseerd scannen op de achtergrond inschakelen</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_ScanInterval">Scaninterval (minuten):</sys:String>
-    <sys:String x:Key="LOC_MediaAudit_Settings_ReportMissing">Ontbrekende media melden</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_ReportMissing">Ontbrekende pictogrammen, covers en achtergronden melden</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_ShowScanNotification">Melding tonen na achtergrondscan</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_TagUndesiredMedia">Spellen met problemen taggen</sys:String>
 
@@ -61,4 +61,83 @@
     <sys:String x:Key="LOC_MediaAudit_Validation_IconMinSize">Minimale pictogramgrootte moet minimaal 1 pixel zijn.</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Validation_CoverMinDimensions">Minimale coverafmetingen moeten minimaal 1 pixel zijn.</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Validation_BackgroundMinDimensions">Minimale achtergrondafmetingen moeten minimaal 1 pixel zijn.</sys:String>
+
+    <!-- Installed game repair -->
+    <sys:String x:Key="LOC_MediaAudit_Menu_Repair">Media van geïnstalleerde spellen herstellen</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Section_Repair">Media van geïnstalleerde spellen herstellen</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_AutoRepair">Automatisch herstellen bij het opstarten, installeren van spellen en bijwerken van de bibliotheek</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_PreferNewGames">Nieuw geïnstalleerde en onlangs toegevoegde spellen voorrang geven op herhaalde pogingen</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RetryLimit">Algemene herstellimiet</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RetryWindow">Voortschrijdend tijdvak (minuten)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RetryHint">Alle spellen delen deze limiet. Elke poging per media-item telt mee, ook de eerste poging, herhalingen en handmatig herstel. Met 0 wordt herstel gepauzeerd en gaan scans door.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Validation_RetryLimit">Voer een herstellimiet van 0 tot 10.000 in.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Validation_RetryWindow">Voer een voortschrijdend tijdvak van 1 tot 10.080 minuten in.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_RepairDeferred">Door de algemene herstellimiet zijn {0} media-items uitgesteld.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_RepairHistoryError">Herstel gepauzeerd. Controleer de toegang tot repair-retries.json en repair-retry-history.json in de extensiegegevens van Media Audit.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RepairTrailers">Trailers downloaden van Steam</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_SearchYouTube">Op YouTube naar officiële trailers zoeken als Steam er geen heeft</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RepairLogos">Logo’s downloaden van Steam</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RepairArtwork">Ontbrekende covers, achtergronden en pictogrammen ophalen bij de metadataproviders van Playnite</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_Prefer4KBackgrounds">Bij herstel de voorkeur geven aan 4K-achtergronden en lagere resoluties toestaan</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_ReplaceArtwork">Afbeeldingen die niet door de ingeschakelde kwaliteitscontroles komen eerst back-uppen en dan vervangen</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_RepairComplete">De media van geïnstalleerde spellen zijn gecontroleerd. Bekijk de speltags voor de resterende problemen.</sys:String>
+
+    <!-- Media labels in scan notifications -->
+    <sys:String x:Key="LOC_MediaAudit_Media_Icon">Pictogrammen</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Cover">Covers</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Background">Achtergronden</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Logo">Logo’s</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Trailer">Trailers</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Microtrailer">Microtrailers</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_GameMusic">Spelmuziek</sys:String>
+
+    <!-- Initial tag names -->
+    <sys:String x:Key="LOC_MediaAudit_Tag_Icon">Ongeschikt pictogram</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Cover">Ongeschikte cover</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Background">Ongeschikte achtergrond</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Logo">Ongeschikt logo</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Trailer">Ontbrekende trailer</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Microtrailer">Ontbrekende microtrailer</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_GameMusic">Ontbrekende spelmuziek</sys:String>
+
+    <!-- Artwork presets -->
+    <sys:String x:Key="LOC_MediaAudit_Preset_SquareDefault">Vierkant 1:1 (standaard)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_SquareLarge">Vierkant 1:1 (groot)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_StandardIco">ICO-standaard</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_SquareAny">Vierkant 1:1 (elk formaat)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_Portrait">Staand (3:4)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_TallPortrait">Langwerpig staand (9:16)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_AnyPortrait">Elk staand formaat</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_SteamHeader">Steam-kopafbeelding (46:21)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_Square">Vierkant (1:1)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_WideLogo">Breed logo (standaard)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_SteamLogo">Steam-logo (strikt)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_AnyLogo">Elk logo</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_Ultrawide">21:9 ultrabreed</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_AnyLandscape">Elk liggend formaat</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Title">Opgeslagen Playnite-filters</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Enable">Gebruik opgeslagen filters voor scans en herstel</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Hint">Een spel hoeft maar aan één opgenomen filter te voldoen. Uitsluitingen krijgen voorrang. Ook niet-geïnstalleerde spellen tellen mee wanneer alleen geïnstalleerde spellen zijn aangevinkt.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Include">Opnemen</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Exclude">Uitsluiten</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Choose">Selecteer minstens één filter om op te nemen.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Preview">Resultaten bekijken</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Count">{0} overeenkomende spellen, waarvan {1} niet geïnstalleerd</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Missing">Ontbrekend filter ({0})</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Empty">Geen spel in deze selectie voldoet aan de filters.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Error">Een opgeslagen filter ontbreekt of is niet beschikbaar. Controleer de selectie in de instellingen van Media Audit.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Repair">Media van overeenkomende spellen herstellen</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Scan">Media van overeenkomende spellen scannen</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Done">Mediacontrole voor overeenkomende spellen voltooid.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Games">Spellen</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Audits">Scans</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Repairs">Herstel</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Artwork">Afbeeldingen</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Tags">Tags</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Downloads">Downloads</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_AuditOnly">Media Audit controleert microtrailers en spelmuziek zonder ze te downloaden.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_DefaultScope">Scans controleren de bibliotheek of geselecteerde spellen. Herstel geldt voor geïnstalleerde spellen, ook verborgen spellen.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Custom">Aangepast</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_ExactSquare">Vierkant 1:1 (exact)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_ExactWide">16:9 (exact, elke resolutie)</sys:String>
 </ResourceDictionary>

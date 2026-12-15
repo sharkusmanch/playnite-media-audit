@@ -26,7 +26,7 @@
     <!-- Settings: General -->
     <sys:String x:Key="LOC_MediaAudit_Settings_BackgroundScanEnabled">W&#322;&#261;cz skanowanie w tle w okre&#347;lonych odst&#281;pach</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_ScanInterval">Interwa&#322; skanowania (minuty):</sys:String>
-    <sys:String x:Key="LOC_MediaAudit_Settings_ReportMissing">Raportuj brakuj&#261;ce media</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_ReportMissing">Zgłaszaj brakujące ikony, okładki i tła</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_ShowScanNotification">Poka&#380; powiadomienie po skanowaniu w tle</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_TagUndesiredMedia">Taguj gry z problemami</sys:String>
 
@@ -61,4 +61,83 @@
     <sys:String x:Key="LOC_MediaAudit_Validation_IconMinSize">Minimalny rozmiar ikony musi wynosi&#263; co najmniej 1 piksel.</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Validation_CoverMinDimensions">Minimalne wymiary ok&#322;adki musz&#261; wynosi&#263; co najmniej 1 piksel.</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Validation_BackgroundMinDimensions">Minimalne wymiary t&#322;a musz&#261; wynosi&#263; co najmniej 1 piksel.</sys:String>
+
+    <!-- Installed game repair -->
+    <sys:String x:Key="LOC_MediaAudit_Menu_Repair">Napraw multimedia zainstalowanych gier</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Section_Repair">Napraw multimedia zainstalowanych gier</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_AutoRepair">Naprawiaj automatycznie przy uruchamianiu, instalacji gry i aktualizacji biblioteki</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_PreferNewGames">Przetwarzaj nowo zainstalowane i ostatnio dodane gry przed ponowieniem prób</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RetryLimit">Globalny limit napraw</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RetryWindow">Ruchome okno czasowe (minuty)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RetryHint">Limit obejmuje wszystkie gry. Liczy się każda próba dla danego elementu, w tym pierwsza, ponowiona i ręczna. Ustaw 0, aby wstrzymać naprawy i kontynuować skanowanie.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Validation_RetryLimit">Podaj limit napraw od 0 do 10 000.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Validation_RetryWindow">Podaj przedział czasowy od 1 do 10 080 minut.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_RepairDeferred">Z powodu globalnego limitu napraw odłożono przetwarzanie elementów w liczbie {0}.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_RepairHistoryError">Naprawy wstrzymano. Sprawdź dostęp do plików repair-retries.json i repair-retry-history.json w danych rozszerzenia Media Audit.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RepairTrailers">Pobieraj zwiastuny ze Steam</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_SearchYouTube">Szukaj oficjalnych zwiastunów w YouTube, gdy brakuje ich w Steam</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RepairLogos">Pobieraj logotypy ze Steam</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RepairArtwork">Pobieraj brakujące okładki, tła i ikony od dostawców metadanych w Playnite</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_Prefer4KBackgrounds">Podczas naprawy preferuj tła w 4K i dopuszczaj niższe rozdzielczości</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_ReplaceArtwork">Twórz kopie zapasowe i zastępuj obrazy, które nie przejdą włączonych kontroli jakości</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_RepairComplete">Zakończono sprawdzanie multimediów zainstalowanych gier. Pozostałe problemy znajdziesz za pomocą tagów gier.</sys:String>
+
+    <!-- Media labels in scan notifications -->
+    <sys:String x:Key="LOC_MediaAudit_Media_Icon">Ikony</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Cover">Okładki</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Background">Tła</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Logo">Logotypy</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Trailer">Zwiastuny</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Microtrailer">Mikrozwiastuny</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_GameMusic">Muzyka z gier</sys:String>
+
+    <!-- Initial tag names -->
+    <sys:String x:Key="LOC_MediaAudit_Tag_Icon">Nieodpowiednia ikona</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Cover">Nieodpowiednia okładka</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Background">Nieodpowiednie tło</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Logo">Nieodpowiedni logotyp</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Trailer">Brak zwiastuna</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Microtrailer">Brak mikrozwiastuna</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_GameMusic">Brak muzyki z gry</sys:String>
+
+    <!-- Artwork presets -->
+    <sys:String x:Key="LOC_MediaAudit_Preset_SquareDefault">Kwadrat 1:1 (domyślny)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_SquareLarge">Kwadrat 1:1 (duży)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_StandardIco">Standard ICO</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_SquareAny">Kwadrat 1:1 (dowolny rozmiar)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_Portrait">Pionowy (3:4)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_TallPortrait">Wysoki pionowy (9:16)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_AnyPortrait">Dowolny pionowy</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_SteamHeader">Nagłówek Steam (46:21)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_Square">Kwadrat (1:1)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_WideLogo">Szerokie logo (domyślne)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_SteamLogo">Logo Steam (ścisłe kryteria)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_AnyLogo">Dowolne logo</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_Ultrawide">21:9 ultraszeroki</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_AnyLandscape">Dowolny poziomy</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Title">Zapisane filtry Playnite</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Enable">Użyj zapisanych filtrów do skanowania i naprawy</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Hint">Wystarczy dopasowanie do jednego uwzględnionego filtra. Wykluczenia mają pierwszeństwo. Uwzględniane są też gry niezainstalowane, nawet jeśli włączono sprawdzanie tylko zainstalowanych.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Include">Uwzględnij</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Exclude">Wyklucz</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Choose">Wybierz co najmniej jeden filtr do uwzględnienia.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Preview">Podgląd wyników</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Count">Liczba pasujących gier wynosi {0}, w tym niezainstalowanych {1}</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Missing">Brakujący filtr ({0})</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Empty">Żadna z wybranych gier nie pasuje do filtrów.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Error">Brak zapisanego filtra lub jest on niedostępny. Sprawdź wybór w ustawieniach Media Audit.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Repair">Napraw multimedia pasujących gier</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Scan">Skanuj multimedia pasujących gier</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Done">Zakończono sprawdzanie multimediów pasujących gier.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Games">Gry</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Audits">Skanowanie</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Repairs">Naprawy</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Artwork">Grafiki</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Tags">Tagi</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Downloads">Pobieranie</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_AuditOnly">Media Audit sprawdza mikrozwiastuny i muzykę z gier bez ich pobierania.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_DefaultScope">Skanowanie obejmuje bibliotekę lub wybrane gry. Naprawy dotyczą zainstalowanych gier, również ukrytych.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Custom">Niestandardowe</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_ExactSquare">Kwadrat 1:1 (dokładnie)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_ExactWide">16:9 (dokładnie, dowolna rozdzielczość)</sys:String>
 </ResourceDictionary>

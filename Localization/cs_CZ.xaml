@@ -26,7 +26,7 @@
     <!-- Settings: General -->
     <sys:String x:Key="LOC_MediaAudit_Settings_BackgroundScanEnabled">Povolit pravideln&#233; skenov&#225;n&#237; na pozad&#237;</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_ScanInterval">Interval skenov&#225;n&#237; (minuty):</sys:String>
-    <sys:String x:Key="LOC_MediaAudit_Settings_ReportMissing">Hl&#225;sit chyb&#283;j&#237;c&#237; m&#233;dia</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_ReportMissing">Hlásit chybějící ikony, obaly a pozadí</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_ShowScanNotification">Zobrazit ozn&#225;men&#237; po skenov&#225;n&#237; na pozad&#237;</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_TagUndesiredMedia">Ozna&#269;it hry s probl&#233;my</sys:String>
 
@@ -61,4 +61,83 @@
     <sys:String x:Key="LOC_MediaAudit_Validation_IconMinSize">Minim&#225;ln&#237; velikost ikony mus&#237; b&#253;t alespo&#328; 1 pixel.</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Validation_CoverMinDimensions">Minim&#225;ln&#237; rozm&#283;ry obalu mus&#237; b&#253;t alespo&#328; 1 pixel.</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Validation_BackgroundMinDimensions">Minim&#225;ln&#237; rozm&#283;ry pozad&#237; mus&#237; b&#253;t alespo&#328; 1 pixel.</sys:String>
+
+    <!-- Installed game repair -->
+    <sys:String x:Key="LOC_MediaAudit_Menu_Repair">Opravit média nainstalovaných her</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Section_Repair">Opravit média nainstalovaných her</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_AutoRepair">Automaticky opravovat při spuštění, instalaci hry a aktualizaci knihovny</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_PreferNewGames">Upřednostnit nově nainstalované a nedávno přidané hry před opakovanými pokusy</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RetryLimit">Celkový limit oprav</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RetryWindow">Klouzavé období (minuty)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RetryHint">Limit platí pro všechny hry. Počítá se každý pokus u každé položky včetně prvního pokusu, opakování a ručních oprav. Hodnota 0 pozastaví opravy, kontroly pokračují.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Validation_RetryLimit">Zadejte limit oprav od 0 do 10 000.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Validation_RetryWindow">Zadejte klouzavé období od 1 do 10 080 minut.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_RepairDeferred">Celkový limit oprav odložil zpracování položek v počtu {0}.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_RepairHistoryError">Opravy jsou pozastaveny. Zkontrolujte přístup k souborům repair-retries.json a repair-retry-history.json v datech rozšíření Media Audit.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RepairTrailers">Stahovat trailery ze Steamu</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_SearchYouTube">Hledat oficiální trailery na YouTube, pokud nejsou dostupné na Steamu</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RepairLogos">Stahovat loga ze Steamu</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RepairArtwork">Doplnit chybějící obaly, pozadí a ikony od poskytovatelů metadat v Playnite</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_Prefer4KBackgrounds">Při opravě upřednostnit pozadí ve 4K a povolit i nižší rozlišení</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_ReplaceArtwork">Zálohovat a nahradit obrázky, které neprojdou zapnutými kontrolami kvality</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_RepairComplete">Kontrola médií nainstalovaných her byla dokončena. Zbývající problémy najdete podle štítků her.</sys:String>
+
+    <!-- Media labels in scan notifications -->
+    <sys:String x:Key="LOC_MediaAudit_Media_Icon">Ikony</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Cover">Obaly</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Background">Pozadí</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Logo">Loga</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Trailer">Trailery</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Microtrailer">Mikrotrailery</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_GameMusic">Herní hudba</sys:String>
+
+    <!-- Initial tag names -->
+    <sys:String x:Key="LOC_MediaAudit_Tag_Icon">Nevyhovující ikona</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Cover">Nevyhovující obal</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Background">Nevyhovující pozadí</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Logo">Nevyhovující logo</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Trailer">Chybějící trailer</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Microtrailer">Chybějící mikrotrailer</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_GameMusic">Chybějící herní hudba</sys:String>
+
+    <!-- Artwork presets -->
+    <sys:String x:Key="LOC_MediaAudit_Preset_SquareDefault">Čtverec 1:1 (výchozí)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_SquareLarge">Čtverec 1:1 (velký)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_StandardIco">Standard ICO</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_SquareAny">Čtverec 1:1 (libovolná velikost)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_Portrait">Na výšku (3:4)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_TallPortrait">Úzký na výšku (9:16)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_AnyPortrait">Libovolný na výšku</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_SteamHeader">Záhlaví Steamu (46:21)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_Square">Čtverec (1:1)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_WideLogo">Široké logo (výchozí)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_SteamLogo">Logo Steamu (přísná kontrola)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_AnyLogo">Libovolné logo</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_Ultrawide">21:9 ultraširoký</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_AnyLandscape">Libovolný na šířku</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Title">Předvolby filtrů Playnite</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Enable">Použít předvolby filtrů pro kontrolu a opravu</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Hint">Stačí, aby hra odpovídala jedné zahrnuté předvolbě. Vyloučení mají přednost. Zahrnou se i nenainstalované hry bez ohledu na omezení kontroly na nainstalované hry.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Include">Zahrnout</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Exclude">Vyloučit</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Choose">Vyberte alespoň jednu předvolbu k zahrnutí.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Preview">Náhled výsledků</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Count">Odpovídající hry celkem {0}, z toho nenainstalovaných {1}</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Missing">Chybějící předvolba ({0})</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Empty">Žádná hra ve výběru neodpovídá předvolbám.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Error">Předvolba filtru chybí nebo není dostupná. Zkontrolujte výběr v nastavení Media Audit.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Repair">Opravit média odpovídajících her</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Scan">Zkontrolovat média odpovídajících her</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Done">Kontrola médií odpovídajících her dokončena.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Games">Hry</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Audits">Kontroly</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Repairs">Opravy</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Artwork">Obrázky</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Tags">Štítky</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Downloads">Stahování</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_AuditOnly">Media Audit krátké upoutávky a herní hudbu pouze kontroluje. Nestahuje je.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_DefaultScope">Kontrola zahrnuje knihovnu nebo vybrané hry. Opravy se vztahují na nainstalované hry včetně skrytých.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Custom">Vlastní</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_ExactSquare">Čtverec 1:1 (přesně)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_ExactWide">16:9 (přesně, libovolné rozlišení)</sys:String>
 </ResourceDictionary>

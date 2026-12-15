@@ -26,7 +26,7 @@
     <!-- Settings: General -->
     <sys:String x:Key="LOC_MediaAudit_Settings_BackgroundScanEnabled">Activează scanarea periodică în fundal</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_ScanInterval">Interval de scanare (minute):</sys:String>
-    <sys:String x:Key="LOC_MediaAudit_Settings_ReportMissing">Raportează media lipsă</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_ReportMissing">Semnalează pictogramele, copertele și fundalurile lipsă</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_ShowScanNotification">Afișează notificare după scanarea în fundal</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_TagUndesiredMedia">Etichetează jocurile cu probleme</sys:String>
 
@@ -61,4 +61,83 @@
     <sys:String x:Key="LOC_MediaAudit_Validation_IconMinSize">Dimensiunea minimă a pictogramei trebuie să fie de cel puțin 1 pixel.</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Validation_CoverMinDimensions">Dimensiunile minime ale copertei trebuie să fie de cel puțin 1 pixel.</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Validation_BackgroundMinDimensions">Dimensiunile minime ale fundalului trebuie să fie de cel puțin 1 pixel.</sys:String>
+
+    <!-- Installed game repair -->
+    <sys:String x:Key="LOC_MediaAudit_Menu_Repair">Repară fișierele media ale jocurilor instalate</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Section_Repair">Repară fișierele media ale jocurilor instalate</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_AutoRepair">Repară automat la pornire, la instalarea unui joc și la actualizarea bibliotecii</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_PreferNewGames">Acordă prioritate jocurilor nou instalate sau adăugate recent înainte de reîncercări</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RetryLimit">Limită globală de reparare</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RetryWindow">Interval glisant (minute)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RetryHint">Limita este comună tuturor jocurilor. Se numără fiecare încercare per element media, inclusiv prima încercare, reîncercările și reparațiile manuale. Valoarea 0 suspendă reparațiile, iar scanările continuă.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Validation_RetryLimit">Introdu o limită de reparare între 0 și 10.000.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Validation_RetryWindow">Introdu un interval glisant între 1 și 10.080 de minute.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_RepairDeferred">Limita globală de reparare a amânat {0} elemente media.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_RepairHistoryError">Reparații suspendate. Verifică accesul la repair-retries.json și repair-retry-history.json în datele extensiei Media Audit.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RepairTrailers">Descarcă trailere de pe Steam</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_SearchYouTube">Caută trailere oficiale pe YouTube dacă nu sunt disponibile pe Steam</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RepairLogos">Descarcă logouri de pe Steam</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RepairArtwork">Obține copertele, fundalurile și pictogramele lipsă de la furnizorii de metadate Playnite</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_Prefer4KBackgrounds">Preferă fundalurile 4K la reparare și acceptă rezoluții mai mici</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_ReplaceArtwork">Creează copii de rezervă și înlocuiește imaginile care nu trec verificările de calitate activate</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_RepairComplete">Fișierele media ale jocurilor instalate au fost verificate. Consultă etichetele jocurilor pentru a vedea problemele rămase.</sys:String>
+
+    <!-- Media labels in scan notifications -->
+    <sys:String x:Key="LOC_MediaAudit_Media_Icon">Pictograme</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Cover">Coperte</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Background">Fundaluri</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Logo">Logouri</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Trailer">Trailere</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Microtrailer">Microtrailere</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_GameMusic">Muzica jocului</sys:String>
+
+    <!-- Initial tag names -->
+    <sys:String x:Key="LOC_MediaAudit_Tag_Icon">Pictogramă necorespunzătoare</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Cover">Copertă necorespunzătoare</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Background">Fundal necorespunzător</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Logo">Logo necorespunzător</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Trailer">Trailer lipsă</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Microtrailer">Microtrailer lipsă</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_GameMusic">Muzica jocului lipsește</sys:String>
+
+    <!-- Artwork presets -->
+    <sys:String x:Key="LOC_MediaAudit_Preset_SquareDefault">Pătrat 1:1 (implicit)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_SquareLarge">Pătrat 1:1 (mare)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_StandardIco">Standard ICO</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_SquareAny">Pătrat 1:1 (orice dimensiune)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_Portrait">Portret (3:4)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_TallPortrait">Portret înalt (9:16)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_AnyPortrait">Orice format portret</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_SteamHeader">Antet Steam (46:21)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_Square">Pătrat (1:1)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_WideLogo">Logo lat (implicit)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_SteamLogo">Logo Steam (strict)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_AnyLogo">Orice logo</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_Ultrawide">21:9 ultralat</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_AnyLandscape">Orice format peisaj</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Title">Filtre prestabilite Playnite</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Enable">Folosește filtre prestabilite pentru scanare și reparare</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Hint">Este suficient ca jocul să corespundă unui filtru inclus. Excluderile au prioritate. Sunt incluse și jocurile neinstalate, chiar dacă verificarea se limitează la cele instalate.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Include">Include în selecție</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Exclude">Exclude din selecție</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Choose">Selectează cel puțin un filtru de inclus.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Preview">Previzualizează rezultatele</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Count">{0} jocuri potrivite, dintre care {1} neinstalate</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Missing">Filtru lipsă ({0})</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Empty">Niciun joc din selecție nu corespunde filtrelor.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Error">Un filtru prestabilit lipsește sau nu este disponibil. Verifică selecția în setările Media Audit.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Repair">Repară fișierele media ale jocurilor potrivite</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Scan">Scanează fișierele media ale jocurilor potrivite</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Done">Verificarea media a jocurilor potrivite s-a încheiat.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Games">Jocuri</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Audits">Scanări</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Repairs">Reparații</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Artwork">Imagini</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Tags">Etichete</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Downloads">Descărcări</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_AuditOnly">Media Audit verifică microtrailerele și muzica jocurilor fără să le descarce.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_DefaultScope">Scanările verifică biblioteca sau jocurile selectate. Reparațiile includ jocurile instalate, chiar și pe cele ascunse.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Custom">Personalizat</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_ExactSquare">Pătrat 1:1 (exact)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_ExactWide">16:9 (exact, orice rezoluție)</sys:String>
 </ResourceDictionary>

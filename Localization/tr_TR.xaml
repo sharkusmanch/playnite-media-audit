@@ -26,7 +26,7 @@
     <!-- Settings: General -->
     <sys:String x:Key="LOC_MediaAudit_Settings_BackgroundScanEnabled">Zamanlı arka plan taramasını etkinleştir</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_ScanInterval">Tarama aralığı (dakika):</sys:String>
-    <sys:String x:Key="LOC_MediaAudit_Settings_ReportMissing">Eksik medyayı bildir</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_ReportMissing">Eksik simgeleri, kapakları ve arka planları bildir</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_ShowScanNotification">Arka plan taramasından sonra bildirim göster</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Settings_TagUndesiredMedia">Sorunlu oyunları etiketle</sys:String>
 
@@ -61,4 +61,83 @@
     <sys:String x:Key="LOC_MediaAudit_Validation_IconMinSize">Simge minimum boyutu en az 1 piksel olmalıdır.</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Validation_CoverMinDimensions">Kapak minimum boyutları en az 1 piksel olmalıdır.</sys:String>
     <sys:String x:Key="LOC_MediaAudit_Validation_BackgroundMinDimensions">Arka plan minimum boyutları en az 1 piksel olmalıdır.</sys:String>
+
+    <!-- Installed game repair -->
+    <sys:String x:Key="LOC_MediaAudit_Menu_Repair">Yüklü oyunların medya dosyalarını onar</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Section_Repair">Yüklü oyunların medya dosyalarını onar</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_AutoRepair">Başlangıçta, oyun yüklendiğinde ve kütüphane güncellendiğinde otomatik olarak onar</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_PreferNewGames">Yeni yüklenen ve yakın zamanda eklenen oyunlara yeniden denemelerden önce öncelik ver</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RetryLimit">Genel onarım sınırı</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RetryWindow">Kayan zaman aralığı (dakika)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RetryHint">Tüm oyunlar aynı sınırı paylaşır. Her medya öğesi için ilk deneme, tekrarlar ve elle yapılan onarımlar dahil her deneme sayılır. 0 değeri onarımları duraklatır, taramalar devam eder.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Validation_RetryLimit">0 ile 10.000 arasında bir onarım sınırı girin.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Validation_RetryWindow">1 ile 10.080 dakika arasında bir kayan zaman aralığı girin.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_RepairDeferred">Genel onarım sınırı nedeniyle {0} medya öğesi ertelendi.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_RepairHistoryError">Onarımlar duraklatıldı. Media Audit eklenti verilerindeki repair-retries.json ve repair-retry-history.json dosyalarına erişimi kontrol edin.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RepairTrailers">Fragmanları Steam’den indir</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_SearchYouTube">Steam’de yoksa resmî fragmanları YouTube’da ara</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RepairLogos">Logoları Steam’den indir</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_RepairArtwork">Eksik kapak, arka plan ve simgeleri Playnite meta veri sağlayıcılarından al</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_Prefer4KBackgrounds">Onarım sırasında 4K arka planları tercih et ve daha düşük çözünürlüklere izin ver</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Settings_ReplaceArtwork">Etkin kalite denetimlerinden geçemeyen görselleri yedekle ve değiştir</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_RepairComplete">Yüklü oyunların medya denetimi tamamlandı. Kalan sorunlar için oyun etiketlerine bakın.</sys:String>
+
+    <!-- Media labels in scan notifications -->
+    <sys:String x:Key="LOC_MediaAudit_Media_Icon">Simgeler</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Cover">Kapaklar</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Background">Arka planlar</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Logo">Logolar</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Trailer">Fragmanlar</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_Microtrailer">Mikro fragmanlar</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Media_GameMusic">Oyun müziği</sys:String>
+
+    <!-- Initial tag names -->
+    <sys:String x:Key="LOC_MediaAudit_Tag_Icon">Uygun olmayan simge</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Cover">Uygun olmayan kapak</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Background">Uygun olmayan arka plan</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Logo">Uygun olmayan logo</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Trailer">Eksik fragman</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_Microtrailer">Eksik mikro fragman</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Tag_GameMusic">Eksik oyun müziği</sys:String>
+
+    <!-- Artwork presets -->
+    <sys:String x:Key="LOC_MediaAudit_Preset_SquareDefault">Kare 1:1 (varsayılan)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_SquareLarge">Kare 1:1 (büyük)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_StandardIco">ICO standardı</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_SquareAny">Kare 1:1 (her boyut)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_Portrait">Dikey (3:4)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_TallPortrait">Uzun dikey (9:16)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_AnyPortrait">Her dikey biçim</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_SteamHeader">Steam başlığı (46:21)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_Square">Kare (1:1)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_WideLogo">Geniş logo (varsayılan)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_SteamLogo">Steam logosu (katı)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_AnyLogo">Her türlü logo</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_Ultrawide">21:9 ultra geniş</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Preset_AnyLandscape">Her yatay biçim</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Title">Playnite filtre önayarları</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Enable">Tarama ve onarım için filtre önayarlarını kullan</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Hint">Dahil edilen önayarlardan biriyle eşleşmek yeterlidir. Hariç tutulanlar önceliklidir. Yalnızca yüklü oyunlar seçili olsa bile yüklü olmayan oyunlar da kapsama alınır.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Include">Dahil et</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Exclude">Hariç tut</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Choose">Dahil etmek için en az bir önayar seçin.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Preview">Eşleşmeleri önizle</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Count">{0} oyun eşleşti, {1} tanesi yüklü değil</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Missing">Eksik önayar ({0})</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Empty">Seçimdeki hiçbir oyun önayarlarla eşleşmiyor.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Error">Bir filtre önayarı eksik veya kullanılamıyor. Media Audit ayarlarında seçimleri kontrol edin.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Repair">Eşleşen oyunların medyasını onar</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Scan">Eşleşen oyunların medyasını tara</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_Filter_Done">Eşleşen oyunların medya denetimi tamamlandı.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Games">Oyunlar</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Audits">Taramalar</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Repairs">Onarımlar</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Artwork">Görseller</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Tags">Etiketler</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Downloads">İndirmeler</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_AuditOnly">Media Audit mikro fragmanları ve oyun müziklerini yalnızca kontrol eder. Bu öğeleri indirmez.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_DefaultScope">Taramalar kitaplığı veya seçili oyunları denetler. Onarımlar gizli olanlar dahil yüklü oyunları kapsar.</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_Custom">Özel</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_ExactSquare">Kare 1:1 (tam)</sys:String>
+    <sys:String x:Key="LOC_MediaAudit_UI_ExactWide">16:9 (tam, her çözünürlük)</sys:String>
 </ResourceDictionary>

@@ -19,7 +19,8 @@ namespace MediaAudit
 
         // True between BeginEdit and End/CancelEdit. A scan that finishes in that window
         // must not persist settings, or it would commit edits the user may still cancel.
-        internal bool IsEditing;
+        internal volatile bool IsEditing;
+        internal int EditVersion;
 
         public event PropertyChangedEventHandler PropertyChanged;
 
@@ -29,6 +30,21 @@ namespace MediaAudit
         }
 
         // General
+        public bool UseFilterPresets { get; set; }
+        public List<Guid> IncludedFilterPresetIds { get; set; } = new List<Guid>();
+        public List<Guid> ExcludedFilterPresetIds { get; set; } = new List<Guid>();
+        public bool AutoRepairInstalled { get; set; }
+        // Keep the persisted keys so upgrades retain the existing limit and interval.
+        public int MaxRetriesPerWindow { get; set; } = 5;
+        public int RetryWindowMinutes { get; set; } = 60;
+        public bool PreferNewGames { get; set; } = true;
+        public bool RepairArtwork { get; set; } = true;
+        public bool Prefer4KBackgrounds { get; set; }
+        public bool ReplaceLowQualityArtwork { get; set; }
+        public bool RepairLogos { get; set; } = true;
+        public bool RepairTrailers { get; set; } = true;
+        public bool SearchYouTube { get; set; }
+
         private bool _backgroundScanEnabled = true;
         public bool BackgroundScanEnabled
         {
@@ -315,13 +331,27 @@ namespace MediaAudit
         public MediaAuditSettings() { }
 
         public MediaAuditSettings(MediaAuditPlugin plugin)
+            : this(plugin.LoadPluginSettings<MediaAuditSettings>(), key => ResourceProvider.GetString(key))
         {
             _plugin = plugin;
-            var saved = plugin.LoadPluginSettings<MediaAuditSettings>();
+        }
+
+        internal MediaAuditSettings(MediaAuditSettings saved, Func<string, string> localize)
+        {
+            // Saved names identify library tags and may be used in filters.
+            // Apply the current language only when creating a new profile.
             if (saved != null)
             {
                 CopyFrom(saved);
+                return;
             }
+            IconTagName = localize("LOC_MediaAudit_Tag_Icon") ?? IconTagName;
+            CoverTagName = localize("LOC_MediaAudit_Tag_Cover") ?? CoverTagName;
+            BackgroundTagName = localize("LOC_MediaAudit_Tag_Background") ?? BackgroundTagName;
+            LogoTagName = localize("LOC_MediaAudit_Tag_Logo") ?? LogoTagName;
+            TrailerTagName = localize("LOC_MediaAudit_Tag_Trailer") ?? TrailerTagName;
+            MicrotrailerTagName = localize("LOC_MediaAudit_Tag_Microtrailer") ?? MicrotrailerTagName;
+            GameMusicTagName = localize("LOC_MediaAudit_Tag_GameMusic") ?? GameMusicTagName;
         }
 
         // Media types the current settings actually audit. Tag handling keys off this,
@@ -354,7 +384,20 @@ namespace MediaAudit
 
         private void CopyFrom(MediaAuditSettings source)
         {
+            UseFilterPresets = source.UseFilterPresets;
+            IncludedFilterPresetIds = new List<Guid>(source.IncludedFilterPresetIds ?? new List<Guid>());
+            ExcludedFilterPresetIds = new List<Guid>(source.ExcludedFilterPresetIds ?? new List<Guid>());
             BackgroundScanEnabled = source.BackgroundScanEnabled;
+            AutoRepairInstalled = source.AutoRepairInstalled;
+            MaxRetriesPerWindow = source.MaxRetriesPerWindow;
+            RetryWindowMinutes = source.RetryWindowMinutes;
+            PreferNewGames = source.PreferNewGames;
+            RepairArtwork = source.RepairArtwork;
+            Prefer4KBackgrounds = source.Prefer4KBackgrounds;
+            ReplaceLowQualityArtwork = source.ReplaceLowQualityArtwork;
+            RepairLogos = source.RepairLogos;
+            RepairTrailers = source.RepairTrailers;
+            SearchYouTube = source.SearchYouTube;
             ScanIntervalMinutes = source.ScanIntervalMinutes;
             ReportMissing = source.ReportMissing;
             ShowScanNotification = source.ShowScanNotification;
@@ -400,6 +443,8 @@ namespace MediaAudit
         public void BeginEdit()
         {
             IsEditing = true;
+            System.Threading.Interlocked.Increment(ref EditVersion);
+            _plugin?.PauseRepairsForEdit();
             lock (TagIdsLock)
             {
                 // GetClone serializes this object, which enumerates TagIds. A scan on the
@@ -436,13 +481,20 @@ namespace MediaAudit
             // Pick up a changed interval or a toggled-off background scan now, rather
             // than leaving the old schedule running until Playnite restarts.
             _plugin.ApplyScanSchedule();
+            _plugin.UpdateRepairSchedule();
         }
 
         public bool VerifySettings(out List<string> errors)
         {
             errors = new List<string>();
+            if (UseFilterPresets && IncludedFilterPresetIds.Count == 0)
+                errors.Add(ResourceProvider.GetString("LOC_MediaAudit_Filter_Choose"));
             if (BackgroundScanEnabled && ScanIntervalMinutes < 1)
                 errors.Add(ResourceProvider.GetString("LOC_MediaAudit_Validation_ScanInterval"));
+            if (MaxRetriesPerWindow < 0 || MaxRetriesPerWindow > RepairBudget.MaxLimit)
+                errors.Add(ResourceProvider.GetString("LOC_MediaAudit_Validation_RetryLimit"));
+            if (RetryWindowMinutes < 1 || RetryWindowMinutes > RepairBudget.MaxMinutes)
+                errors.Add(ResourceProvider.GetString("LOC_MediaAudit_Validation_RetryWindow"));
             if (IconMinSize < 1)
                 errors.Add(ResourceProvider.GetString("LOC_MediaAudit_Validation_IconMinSize"));
             if (CoverMinWidth < 1 || CoverMinHeight < 1)

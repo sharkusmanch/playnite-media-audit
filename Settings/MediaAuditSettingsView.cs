@@ -1,14 +1,18 @@
 using Playnite.SDK;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
+using System.Globalization;
+using System.Linq;
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Data;
 
 namespace MediaAudit
 {
-    public class MediaAuditSettingsView : UserControl
+    public partial class MediaAuditSettingsView : UserControl
     {
         private static readonly ILogger logger = LogManager.GetLogger();
 
@@ -22,275 +26,370 @@ namespace MediaAudit
             public int MaxWidth { get; set; }
             public int MaxHeight { get; set; }
 
-            public override string ToString() => Name;
+            public override string ToString() => Name.StartsWith("LOC_", StringComparison.Ordinal) ? Loc(Name) : Name;
         }
 
         private static readonly List<MediaPreset> IconPresets = new List<MediaPreset>
         {
-            new MediaPreset { Name = "Square 1:1 (default)",   AspectRatio = 1.0, Tolerance = 0.1, MinWidth = 64,  MinHeight = 64,  MaxWidth = 512,  MaxHeight = 512 },
-            new MediaPreset { Name = "Square 1:1 (large)",     AspectRatio = 1.0, Tolerance = 0.1, MinWidth = 128, MinHeight = 128, MaxWidth = 1024, MaxHeight = 1024 },
-            new MediaPreset { Name = "ICO standard",           AspectRatio = 1.0, Tolerance = 0.1, MinWidth = 256, MinHeight = 256, MaxWidth = 256,  MaxHeight = 256 },
-            new MediaPreset { Name = "Square 1:1 (any size)",  AspectRatio = 1.0, Tolerance = 0.1, MinWidth = 16,  MinHeight = 16,  MaxWidth = 0,    MaxHeight = 0 },
+            new MediaPreset { Name = "LOC_MediaAudit_Preset_SquareDefault", AspectRatio = 1.0, Tolerance = 0.1, MinWidth = 64,  MinHeight = 64,  MaxWidth = 512,  MaxHeight = 512 },
+            new MediaPreset { Name = "LOC_MediaAudit_Preset_SquareLarge", AspectRatio = 1.0, Tolerance = 0.1, MinWidth = 128, MinHeight = 128, MaxWidth = 1024, MaxHeight = 1024 },
+            new MediaPreset { Name = "LOC_MediaAudit_Preset_StandardIco", AspectRatio = 1.0, Tolerance = 0.1, MinWidth = 256, MinHeight = 256, MaxWidth = 256,  MaxHeight = 256 },
+            new MediaPreset { Name = "LOC_MediaAudit_Preset_SquareAny", AspectRatio = 1.0, Tolerance = 0.1, MinWidth = 16,  MinHeight = 16,  MaxWidth = 0,    MaxHeight = 0 },
         };
 
         private static readonly List<MediaPreset> CoverPresets = new List<MediaPreset>
         {
+            new MediaPreset { Name = "LOC_MediaAudit_UI_ExactSquare", AspectRatio = 1.0, Tolerance = 0, MinWidth = 300, MinHeight = 300 },
             new MediaPreset { Name = "Steam (2:3)",            AspectRatio = 0.667, Tolerance = 0.1,  MinWidth = 300, MinHeight = 450 },
             new MediaPreset { Name = "Epic Games (2:3 HD)",    AspectRatio = 0.667, Tolerance = 0.1,  MinWidth = 600, MinHeight = 900 },
             new MediaPreset { Name = "GOG (27:38)",            AspectRatio = 0.71,  Tolerance = 0.1,  MinWidth = 342, MinHeight = 482 },
             new MediaPreset { Name = "IGDB (3:4)",             AspectRatio = 0.75,  Tolerance = 0.1,  MinWidth = 264, MinHeight = 352 },
-            new MediaPreset { Name = "Portrait (3:4)",         AspectRatio = 0.75,  Tolerance = 0.1,  MinWidth = 300, MinHeight = 400 },
-            new MediaPreset { Name = "Tall portrait (9:16)",   AspectRatio = 0.5625, Tolerance = 0.1, MinWidth = 360, MinHeight = 640 },
-            new MediaPreset { Name = "Any portrait",           AspectRatio = 0.7,   Tolerance = 0.2,  MinWidth = 200, MinHeight = 280 },
-            new MediaPreset { Name = "Steam header (46:21)",   AspectRatio = 2.19,  Tolerance = 0.15, MinWidth = 460, MinHeight = 215 },
-            new MediaPreset { Name = "Square (1:1)",           AspectRatio = 1.0,   Tolerance = 0.1,  MinWidth = 300, MinHeight = 300 },
+            new MediaPreset { Name = "LOC_MediaAudit_Preset_Portrait", AspectRatio = 0.75,  Tolerance = 0.1,  MinWidth = 300, MinHeight = 400 },
+            new MediaPreset { Name = "LOC_MediaAudit_Preset_TallPortrait", AspectRatio = 0.5625, Tolerance = 0.1, MinWidth = 360, MinHeight = 640 },
+            new MediaPreset { Name = "LOC_MediaAudit_Preset_AnyPortrait", AspectRatio = 0.7,   Tolerance = 0.2,  MinWidth = 200, MinHeight = 280 },
+            new MediaPreset { Name = "LOC_MediaAudit_Preset_SteamHeader", AspectRatio = 2.19,  Tolerance = 0.15, MinWidth = 460, MinHeight = 215 },
+            new MediaPreset { Name = "LOC_MediaAudit_Preset_Square", AspectRatio = 1.0,   Tolerance = 0.1,  MinWidth = 300, MinHeight = 300 },
         };
 
         private static readonly List<MediaPreset> LogoPresets = new List<MediaPreset>
         {
-            new MediaPreset { Name = "Wide logo (default)",    AspectRatio = 2.5, Tolerance = 1.5, MinWidth = 400, MinHeight = 150 },
+            new MediaPreset { Name = "LOC_MediaAudit_Preset_WideLogo", AspectRatio = 2.5, Tolerance = 1.5, MinWidth = 400, MinHeight = 150 },
             new MediaPreset { Name = "SteamGridDB",            AspectRatio = 2.5, Tolerance = 1.5, MinWidth = 500, MinHeight = 200 },
-            new MediaPreset { Name = "Steam logo (strict)",    AspectRatio = 2.5, Tolerance = 0.5, MinWidth = 600, MinHeight = 240 },
-            new MediaPreset { Name = "Any logo",               AspectRatio = 2.5, Tolerance = 2.0, MinWidth = 200, MinHeight = 80 },
+            new MediaPreset { Name = "LOC_MediaAudit_Preset_SteamLogo", AspectRatio = 2.5, Tolerance = 0.5, MinWidth = 600, MinHeight = 240 },
+            new MediaPreset { Name = "LOC_MediaAudit_Preset_AnyLogo", AspectRatio = 2.5, Tolerance = 2.0, MinWidth = 200, MinHeight = 80 },
         };
 
         private static readonly List<MediaPreset> BackgroundPresets = new List<MediaPreset>
         {
-            new MediaPreset { Name = "16:9 720p",              AspectRatio = 1.778, Tolerance = 0.15, MinWidth = 1280, MinHeight = 720 },
-            new MediaPreset { Name = "16:9 1080p",             AspectRatio = 1.778, Tolerance = 0.15, MinWidth = 1920, MinHeight = 1080 },
-            new MediaPreset { Name = "16:9 1440p",             AspectRatio = 1.778, Tolerance = 0.15, MinWidth = 2560, MinHeight = 1440 },
-            new MediaPreset { Name = "16:9 4K",                AspectRatio = 1.778, Tolerance = 0.15, MinWidth = 3840, MinHeight = 2160 },
+            new MediaPreset { Name = "LOC_MediaAudit_UI_ExactWide", AspectRatio = 16d / 9, Tolerance = 0, MinWidth = 16, MinHeight = 9 },
+            new MediaPreset { Name = "16:9 720p",              AspectRatio = 16d / 9, Tolerance = 0.15, MinWidth = 1280, MinHeight = 720 },
+            new MediaPreset { Name = "16:9 1080p",             AspectRatio = 16d / 9, Tolerance = 0.15, MinWidth = 1920, MinHeight = 1080 },
+            new MediaPreset { Name = "16:9 1440p",             AspectRatio = 16d / 9, Tolerance = 0.15, MinWidth = 2560, MinHeight = 1440 },
+            new MediaPreset { Name = "16:9 4K",                AspectRatio = 16d / 9, Tolerance = 0.15, MinWidth = 3840, MinHeight = 2160 },
             new MediaPreset { Name = "16:10",                  AspectRatio = 1.6,   Tolerance = 0.15, MinWidth = 1920, MinHeight = 1200 },
-            new MediaPreset { Name = "21:9 Ultrawide",         AspectRatio = 2.333, Tolerance = 0.15, MinWidth = 2560, MinHeight = 1080 },
+            new MediaPreset { Name = "LOC_MediaAudit_Preset_Ultrawide", AspectRatio = 2.333, Tolerance = 0.15, MinWidth = 2560, MinHeight = 1080 },
             new MediaPreset { Name = "Steam Hero (32:15)",     AspectRatio = 2.133, Tolerance = 0.15, MinWidth = 3200, MinHeight = 1500 },
-            new MediaPreset { Name = "Any landscape",          AspectRatio = 1.6,   Tolerance = 0.5,  MinWidth = 1280, MinHeight = 720 },
+            new MediaPreset { Name = "LOC_MediaAudit_Preset_AnyLandscape", AspectRatio = 1.6,   Tolerance = 0.5,  MinWidth = 1280, MinHeight = 720 },
         };
 
-        public MediaAuditSettingsView()
+        public MediaAuditSettingsView() : this(null) { }
+
+        internal MediaAuditSettingsView(IGameDatabase database)
         {
-            logger.Debug("Initializing settings view.");
-            var mainStack = new StackPanel { Margin = new Thickness(20) };
+            var tabs = new TabControl { Margin = new Thickness(4), HorizontalContentAlignment = HorizontalAlignment.Stretch };
+            var games = AddTab(tabs, "Games");
+            var audits = AddTab(tabs, "Audits");
+            var repairs = AddTab(tabs, "Repairs");
+            var artwork = AddTab(tabs, "Artwork");
+            var tags = AddTab(tabs, "Tags");
 
-            AddSection(mainStack, Loc("LOC_MediaAudit_Section_General"), stack =>
+            AddSection(games, Loc("LOC_MediaAudit_Filter_Title"), stack => AddFilterOptions(stack, database));
+
+            AddSection(audits, Loc("LOC_MediaAudit_Section_General"), stack =>
             {
-                AddCheckbox(stack, Loc("LOC_MediaAudit_Settings_BackgroundScanEnabled"), "BackgroundScanEnabled");
-                AddNumericField(stack, Loc("LOC_MediaAudit_Settings_ScanInterval"), "ScanIntervalMinutes");
-                AddCheckbox(stack, Loc("LOC_MediaAudit_Settings_ReportMissing"), "ReportMissing");
-                AddCheckbox(stack, Loc("LOC_MediaAudit_Settings_ShowScanNotification"), "ShowScanNotification");
-                AddCheckbox(stack, Loc("LOC_MediaAudit_Settings_TagUndesiredMedia"), "TagUndesiredMedia");
+                var schedule = Check(stack, "BackgroundScanEnabled");
+                DependsOn(Field(stack, "ScanInterval", "ScanIntervalMinutes"), schedule);
+                Check(stack, "ReportMissing");
+                Check(stack, "ShowScanNotification");
             });
 
-            AddSection(mainStack, Loc("LOC_MediaAudit_Section_MediaTypes"), stack =>
+            AddSection(audits, Loc("LOC_MediaAudit_Section_MediaTypes"), stack =>
             {
-                AddCheckbox(stack, Loc("LOC_MediaAudit_Settings_CheckIcons"), "CheckIcons");
-                AddCheckbox(stack, Loc("LOC_MediaAudit_Settings_CheckCovers"), "CheckCovers");
-                AddCheckbox(stack, Loc("LOC_MediaAudit_Settings_CheckBackgrounds"), "CheckBackgrounds");
+                Check(stack, "CheckCovers");
+                Check(stack, "CheckBackgrounds");
+                Check(stack, "CheckIcons");
+                ExtraCheck(stack, "CheckLogos", "LogoInstalledOnly");
+                ExtraCheck(stack, "CheckTrailers", "TrailerInstalledOnly");
+                ExtraCheck(stack, "CheckMicrotrailers", "MicrotrailerInstalledOnly");
+                ExtraCheck(stack, "CheckGameMusic", "GameMusicInstalledOnly");
+                Hint(stack, Loc("LOC_MediaAudit_UI_AuditOnly"));
             });
 
-            AddSection(mainStack, Loc("LOC_MediaAudit_Section_IconStandards"), stack =>
+            _repairHeader = AddSection(repairs, Loc("LOC_MediaAudit_Section_Repair"), stack =>
             {
-                AddPresetDropdown(stack, Loc("LOC_MediaAudit_Settings_Preset"), IconPresets, s =>
-                {
-                    s.IconAspectRatioTolerance = 0;
-                    s.IconMinSize = 0;
-                    s.IconMaxSize = 0;
-                }, (s, p) =>
-                {
-                    s.IconAspectRatioTolerance = p.Tolerance;
-                    s.IconMinSize = p.MinWidth;
-                    s.IconMaxSize = p.MaxWidth;
-                });
-                AddTextField(stack, Loc("LOC_MediaAudit_Settings_TagName"), "IconTagName");
-                AddNumericField(stack, Loc("LOC_MediaAudit_Settings_MinSize"), "IconMinSize");
-                AddNumericField(stack, Loc("LOC_MediaAudit_Settings_MaxSize"), "IconMaxSize");
-                AddNumericField(stack, Loc("LOC_MediaAudit_Settings_AspectRatioTolerance"), "IconAspectRatioTolerance");
+                Check(stack, "AutoRepairInstalled", "AutoRepair");
+                Check(stack, "PreferNewGames");
+                Field(stack, "RetryLimit", "MaxRetriesPerWindow");
+                Field(stack, "RetryWindow", "RetryWindowMinutes");
+                Hint(stack, Loc("LOC_MediaAudit_Settings_RetryHint"));
             });
 
-            AddSection(mainStack, Loc("LOC_MediaAudit_Section_CoverStandards"), stack =>
+            AddSection(repairs, Loc("LOC_MediaAudit_UI_Downloads"), stack =>
             {
-                AddPresetDropdown(stack, Loc("LOC_MediaAudit_Settings_Preset"), CoverPresets, s =>
-                {
-                    s.CoverAspectRatio = 0;
-                    s.CoverAspectRatioTolerance = 0;
-                    s.CoverMinWidth = 0;
-                    s.CoverMinHeight = 0;
-                }, (s, p) =>
-                {
-                    s.CoverAspectRatio = p.AspectRatio;
-                    s.CoverAspectRatioTolerance = p.Tolerance;
-                    s.CoverMinWidth = p.MinWidth;
-                    s.CoverMinHeight = p.MinHeight;
-                });
-                AddTextField(stack, Loc("LOC_MediaAudit_Settings_TagName"), "CoverTagName");
-                AddNumericField(stack, Loc("LOC_MediaAudit_Settings_ExpectedAspectRatio"), "CoverAspectRatio");
-                AddNumericField(stack, Loc("LOC_MediaAudit_Settings_AspectRatioTolerance"), "CoverAspectRatioTolerance");
-                AddNumericField(stack, Loc("LOC_MediaAudit_Settings_MinWidth"), "CoverMinWidth");
-                AddNumericField(stack, Loc("LOC_MediaAudit_Settings_MinHeight"), "CoverMinHeight");
+                var trailers = Check(stack, "RepairTrailers");
+                DependsOn(Check(stack, "SearchYouTube"), trailers);
+                Check(stack, "RepairLogos");
+                var images = Check(stack, "RepairArtwork");
+                DependsOn(Check(stack, "Prefer4KBackgrounds"), images);
+                Check(stack, "ReplaceLowQualityArtwork", "ReplaceArtwork");
             });
 
-            AddSection(mainStack, Loc("LOC_MediaAudit_Section_BackgroundStandards"), stack =>
-            {
-                AddPresetDropdown(stack, Loc("LOC_MediaAudit_Settings_Preset"), BackgroundPresets, s =>
-                {
-                    s.BackgroundAspectRatio = 0;
-                    s.BackgroundAspectRatioTolerance = 0;
-                    s.BackgroundMinWidth = 0;
-                    s.BackgroundMinHeight = 0;
-                }, (s, p) =>
-                {
-                    s.BackgroundAspectRatio = p.AspectRatio;
-                    s.BackgroundAspectRatioTolerance = p.Tolerance;
-                    s.BackgroundMinWidth = p.MinWidth;
-                    s.BackgroundMinHeight = p.MinHeight;
-                });
-                AddTextField(stack, Loc("LOC_MediaAudit_Settings_TagName"), "BackgroundTagName");
-                AddNumericField(stack, Loc("LOC_MediaAudit_Settings_ExpectedAspectRatio"), "BackgroundAspectRatio");
-                AddNumericField(stack, Loc("LOC_MediaAudit_Settings_AspectRatioTolerance"), "BackgroundAspectRatioTolerance");
-                AddNumericField(stack, Loc("LOC_MediaAudit_Settings_MinWidth"), "BackgroundMinWidth");
-                AddNumericField(stack, Loc("LOC_MediaAudit_Settings_MinHeight"), "BackgroundMinHeight");
-            });
+            AddStandards(artwork, "Cover", "CoverStandards", CoverPresets);
+            AddStandards(artwork, "Background", "BackgroundStandards", BackgroundPresets);
+            AddStandards(artwork, "Icon", "IconStandards", IconPresets);
+            AddStandards(artwork, "Logo", "Logo", LogoPresets);
 
-            AddSection(mainStack, Loc("LOC_MediaAudit_Section_Logo"), stack =>
+            AddSection(tags, Loc("LOC_MediaAudit_UI_Tags"), stack =>
             {
-                AddCheckbox(stack, Loc("LOC_MediaAudit_Settings_CheckLogos"), "CheckLogos");
-                AddCheckbox(stack, Loc("LOC_MediaAudit_Settings_InstalledOnly"), "LogoInstalledOnly");
-                AddPresetDropdown(stack, Loc("LOC_MediaAudit_Settings_Preset"), LogoPresets, s =>
-                {
-                    s.LogoAspectRatio = 0;
-                    s.LogoAspectRatioTolerance = 0;
-                    s.LogoMinWidth = 0;
-                    s.LogoMinHeight = 0;
-                }, (s, p) =>
-                {
-                    s.LogoAspectRatio = p.AspectRatio;
-                    s.LogoAspectRatioTolerance = p.Tolerance;
-                    s.LogoMinWidth = p.MinWidth;
-                    s.LogoMinHeight = p.MinHeight;
-                });
-                AddTextField(stack, Loc("LOC_MediaAudit_Settings_TagName"), "LogoTagName");
-                AddNumericField(stack, Loc("LOC_MediaAudit_Settings_ExpectedAspectRatio"), "LogoAspectRatio");
-                AddNumericField(stack, Loc("LOC_MediaAudit_Settings_AspectRatioTolerance"), "LogoAspectRatioTolerance");
-                AddNumericField(stack, Loc("LOC_MediaAudit_Settings_MinWidth"), "LogoMinWidth");
-                AddNumericField(stack, Loc("LOC_MediaAudit_Settings_MinHeight"), "LogoMinHeight");
+                var enabled = Check(stack, "TagUndesiredMedia");
+                var fields = new StackPanel { Margin = new Thickness(0, 8, 0, 0) };
+                DependsOn(fields, enabled, false);
+                stack.Children.Add(fields);
+                foreach (var type in new[] { "Cover", "Background", "Icon", "Logo", "Trailer", "Microtrailer", "GameMusic" })
+                    Field(fields, null, type + "TagName", Loc("LOC_MediaAudit_Media_" + type));
             });
-
-            AddSection(mainStack, Loc("LOC_MediaAudit_Section_Videos"), stack =>
-            {
-                AddCheckbox(stack, Loc("LOC_MediaAudit_Settings_CheckTrailers"), "CheckTrailers");
-                AddCheckbox(stack, Loc("LOC_MediaAudit_Settings_TrailerInstalledOnly"), "TrailerInstalledOnly");
-                AddTextField(stack, Loc("LOC_MediaAudit_Settings_TrailerTagName"), "TrailerTagName");
-                AddCheckbox(stack, Loc("LOC_MediaAudit_Settings_CheckMicrotrailers"), "CheckMicrotrailers");
-                AddCheckbox(stack, Loc("LOC_MediaAudit_Settings_MicrotrailerInstalledOnly"), "MicrotrailerInstalledOnly");
-                AddTextField(stack, Loc("LOC_MediaAudit_Settings_MicrotrailerTagName"), "MicrotrailerTagName");
-            });
-
-            AddSection(mainStack, Loc("LOC_MediaAudit_Section_GameMusic"), stack =>
-            {
-                AddCheckbox(stack, Loc("LOC_MediaAudit_Settings_CheckGameMusic"), "CheckGameMusic");
-                AddCheckbox(stack, Loc("LOC_MediaAudit_Settings_InstalledOnly"), "GameMusicInstalledOnly");
-                AddTextField(stack, Loc("LOC_MediaAudit_Settings_TagName"), "GameMusicTagName");
-            });
-
-            Content = new ScrollViewer
-            {
-                Content = mainStack,
-                VerticalScrollBarVisibility = ScrollBarVisibility.Auto
-            };
+            Content = tabs;
         }
 
         private static string Loc(string key) => ResourceProvider.GetString(key);
 
-        private void AddPresetDropdown(StackPanel parent, string label, List<MediaPreset> presets,
-            Action<MediaAuditSettings> clear, Action<MediaAuditSettings, MediaPreset> apply)
+        private static StackPanel AddTab(TabControl tabs, string name)
         {
-            var panel = new DockPanel { Margin = new Thickness(0, 5, 0, 5) };
-            panel.Children.Add(new TextBlock
+            var panel = new StackPanel { Margin = new Thickness(12, 10, 12, 4) };
+            var label = Loc("LOC_MediaAudit_UI_" + name);
+            var tab = new TabItem
             {
-                Text = label,
-                Width = 180,
-                VerticalAlignment = VerticalAlignment.Center
-            });
-
-            var combo = new ComboBox
-            {
-                Width = 200,
-                ItemsSource = presets,
-                IsEditable = false
+                Name = name,
+                Header = new TextBlock { Text = label, Margin = new Thickness(3, 2, 3, 2) },
+                Content = new ScrollViewer
+                {
+                    Content = panel, VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
+                    HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled
+                }
             };
-
-            combo.SelectionChanged += (s, e) =>
-            {
-                var preset = combo.SelectedItem as MediaPreset;
-                var settings = DataContext as MediaAuditSettings;
-                if (preset == null || settings == null)
-                    return;
-
-                clear(settings);
-                apply(settings, preset);
-            };
-
-            panel.Children.Add(combo);
-            parent.Children.Add(panel);
+            AutomationProperties.SetName(tab, label);
+            tabs.Items.Add(tab);
+            return panel;
         }
 
-        private static void AddSection(StackPanel parent, string header, Action<StackPanel> populate)
+        private static TextBlock AddSection(StackPanel parent, string header, Action<StackPanel> populate)
         {
             var stack = new StackPanel();
+            var title = new TextBlock { Text = header, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap };
             populate(stack);
             parent.Children.Add(new GroupBox
             {
-                Header = header,
-                Content = stack,
-                Margin = new Thickness(0, 0, 0, 10),
-                Padding = new Thickness(10)
+                Header = title, Content = stack, HorizontalContentAlignment = HorizontalAlignment.Stretch,
+                Margin = new Thickness(0, 0, 0, 12), Padding = new Thickness(12, 6, 12, 12)
             });
+            return title;
         }
 
-        private static void AddCheckbox(StackPanel parent, string label, string binding)
+        private static TextBlock Hint(StackPanel parent, string text)
         {
-            var cb = new CheckBox
+            var hint = new TextBlock
             {
-                Content = label,
-                Margin = new Thickness(0, 5, 0, 0)
+                Text = text, TextWrapping = TextWrapping.Wrap, Opacity = 0.85, Margin = new Thickness(0, 8, 0, 0)
             };
-            cb.SetBinding(ToggleButton.IsCheckedProperty, new Binding(binding));
-            parent.Children.Add(cb);
+            parent.Children.Add(hint);
+            return hint;
         }
 
-        private static void AddTextField(StackPanel parent, string label, string binding)
+        private static CheckBox Check(StackPanel parent, string binding, string label = null)
         {
-            var panel = new DockPanel { Margin = new Thickness(0, 5, 0, 0) };
-            panel.Children.Add(new TextBlock
-            {
-                Text = label,
-                Width = 180,
-                VerticalAlignment = VerticalAlignment.Center
-            });
-            var tb = new TextBox { Width = 200 };
-            tb.SetBinding(TextBox.TextProperty, new Binding(binding)
-            {
-                UpdateSourceTrigger = UpdateSourceTrigger.PropertyChanged
-            });
-            panel.Children.Add(tb);
-            parent.Children.Add(panel);
+            var text = Loc("LOC_MediaAudit_Settings_" + (label ?? binding));
+            return AddCheckbox(parent, text, binding);
         }
 
-        private static void AddNumericField(StackPanel parent, string label, string binding)
+        private static CheckBox AddCheckbox(StackPanel parent, string label, string binding)
         {
-            var panel = new DockPanel { Margin = new Thickness(0, 5, 0, 0) };
-            panel.Children.Add(new TextBlock
+            var box = new CheckBox
             {
-                Text = label,
-                Width = 180,
-                VerticalAlignment = VerticalAlignment.Center
+                Content = new TextBlock { Text = label, TextWrapping = TextWrapping.Wrap },
+                HorizontalContentAlignment = HorizontalAlignment.Stretch,
+                Margin = new Thickness(0, 7, 0, 0)
+            };
+            AutomationProperties.SetName(box, label);
+            box.SetBinding(ToggleButton.IsCheckedProperty, new Binding(binding));
+            parent.Children.Add(box);
+            return box;
+        }
+
+        private static void DependsOn(FrameworkElement element, CheckBox parent, bool indent = true)
+        {
+            if (indent)
+                element.Margin = new Thickness(24, 5, 0, 0);
+            element.SetBinding(IsEnabledProperty, new Binding("IsChecked") { Source = parent });
+        }
+
+        private void ExtraCheck(StackPanel parent, string check, string restriction)
+        {
+            var enabled = Check(parent, check);
+            var options = new StackPanel();
+            DependsOn(options, enabled);
+            parent.Children.Add(options);
+            var installed = Check(options, restriction, "InstalledOnly");
+            installed.Margin = new Thickness(0);
+            _installedOnly.Add(options);
+        }
+
+        private static Grid LabeledRow(StackPanel parent, string label, FrameworkElement editor)
+        {
+            var row = new Grid { Margin = new Thickness(0, 7, 0, 0) };
+            row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(45, GridUnitType.Star) });
+            row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(55, GridUnitType.Star) });
+            row.Children.Add(new TextBlock
+            {
+                Text = label, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center,
+                Margin = new Thickness(0, 0, 10, 0)
             });
-            var tb = new TextBox { Width = 100 };
-            tb.SetBinding(TextBox.TextProperty, new Binding(binding)
+            AutomationProperties.SetName(editor, label);
+            Grid.SetColumn(editor, 1);
+            row.Children.Add(editor);
+            parent.Children.Add(row);
+            return row;
+        }
+
+        private sealed class AspectRatioConverter : IValueConverter
+        {
+            public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
             {
+                if (!(value is double number))
+                    return DependencyProperty.UnsetValue;
+                if (number == 1)
+                    return "1:1";
+                if (Math.Abs(number - 16d / 9) < 1e-12)
+                    return "16:9";
+                return number.ToString("R", culture);
+            }
+
+            public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+            {
+                bool Parse(string text, out double number) =>
+                    (double.TryParse(text, NumberStyles.Float, culture, out number) ||
+                     double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out number)) &&
+                    number > 0 && !double.IsInfinity(number);
+
+                var parts = (value as string ?? "").Split(':');
+                if (parts.Length > 2 || !Parse(parts[0], out var numerator))
+                    return DependencyProperty.UnsetValue;
+                if (parts.Length == 1)
+                    return numerator;
+                if (!Parse(parts[1], out var denominator))
+                    return DependencyProperty.UnsetValue;
+                var ratio = numerator / denominator;
+                if (ratio <= 0 || double.IsInfinity(ratio))
+                    return DependencyProperty.UnsetValue;
+                return ratio;
+            }
+        }
+
+        private static Grid Field(StackPanel parent, string label, string property, string tagLabel = null)
+        {
+            var box = new TextBox { HorizontalAlignment = HorizontalAlignment.Stretch };
+            if (tagLabel == null)
+            {
+                box.MaxWidth = 168;
+                box.HorizontalAlignment = HorizontalAlignment.Left;
+                box.MinWidth = 105;
+            }
+            box.SetBinding(TextBox.TextProperty, new Binding(property)
+            {
+                Converter = label == "ExpectedAspectRatio" ? new AspectRatioConverter() : null,
                 UpdateSourceTrigger = UpdateSourceTrigger.PropertyChanged
             });
-            panel.Children.Add(tb);
-            parent.Children.Add(panel);
+            return LabeledRow(parent, tagLabel ?? Loc("LOC_MediaAudit_Settings_" + label), box);
+        }
+
+        private static void AddStandards(StackPanel parent, string field, string header, List<MediaPreset> presets)
+        {
+            AddSection(parent, Loc("LOC_MediaAudit_Section_" + header), stack =>
+            {
+                var custom = new MediaPreset { Name = "LOC_MediaAudit_UI_Custom" };
+                var combo = new ComboBox
+                {
+                    ItemsSource = presets.Concat(new[] { custom }).ToList(),
+                    Name = field + "Preset", HorizontalContentAlignment = HorizontalAlignment.Stretch
+                };
+                LabeledRow(stack, Loc("LOC_MediaAudit_Settings_Preset"), combo);
+                var type = (MediaType)Enum.Parse(typeof(MediaType), field);
+                if (type != MediaType.Icon)
+                    Field(stack, "ExpectedAspectRatio", field + "AspectRatio");
+                Field(stack, "AspectRatioTolerance", field + "AspectRatioTolerance");
+                if (type == MediaType.Icon)
+                {
+                    Field(stack, "MinSize", "IconMinSize");
+                    Field(stack, "MaxSize", "IconMaxSize");
+                }
+                else
+                {
+                    Field(stack, "MinWidth", field + "MinWidth");
+                    Field(stack, "MinHeight", field + "MinHeight");
+                }
+
+                // Showing the currently matching preset must never rewrite custom settings.
+                bool syncing = false;
+                void Refresh()
+                {
+                    if (syncing || !(combo.DataContext is MediaAuditSettings settings))
+                        return;
+                    var rule = MediaScanner.GetStandards(type, settings);
+                    syncing = true;
+                    try
+                    {
+                        combo.SelectedItem = presets.FirstOrDefault(p =>
+                            Math.Abs(p.AspectRatio - rule.ExpectedAspectRatio) < 1e-12 &&
+                            p.Tolerance == rule.AspectRatioTolerance &&
+                            p.MinWidth == rule.MinWidth && p.MinHeight == rule.MinHeight &&
+                            p.MaxWidth == rule.MaxWidth && p.MaxHeight == rule.MaxHeight) ?? custom;
+                    }
+                    finally { syncing = false; }
+                }
+
+                void OnChange(object sender, PropertyChangedEventArgs e)
+                {
+                    if (e.PropertyName?.StartsWith(field, StringComparison.Ordinal) == true)
+                        Refresh();
+                }
+
+                combo.DataContextChanged += (s, e) =>
+                {
+                    if (e.OldValue is MediaAuditSettings old)
+                        PropertyChangedEventManager.RemoveHandler(old, OnChange, "");
+                    if (e.NewValue is MediaAuditSettings current)
+                        PropertyChangedEventManager.AddHandler(current, OnChange, "");
+                    Refresh();
+                };
+                combo.SelectionChanged += (s, e) =>
+                {
+                    if (syncing || !(combo.SelectedItem is MediaPreset p) || p == custom ||
+                        !(combo.DataContext is MediaAuditSettings settings))
+                        return;
+                    syncing = true;
+                    try { ApplyPreset(settings, type, p); }
+                    finally { syncing = false; }
+                };
+            });
+        }
+
+        private static void ApplyPreset(MediaAuditSettings s, MediaType type, MediaPreset p)
+        {
+            switch (type)
+            {
+                case MediaType.Icon:
+                    s.IconAspectRatioTolerance = p.Tolerance;
+                    s.IconMinSize = p.MinWidth;
+                    s.IconMaxSize = p.MaxWidth;
+                    break;
+                case MediaType.Cover:
+                    s.CoverAspectRatio = p.AspectRatio;
+                    s.CoverAspectRatioTolerance = p.Tolerance;
+                    s.CoverMinWidth = p.MinWidth;
+                    s.CoverMinHeight = p.MinHeight;
+                    break;
+                case MediaType.Background:
+                    s.BackgroundAspectRatio = p.AspectRatio;
+                    s.BackgroundAspectRatioTolerance = p.Tolerance;
+                    s.BackgroundMinWidth = p.MinWidth;
+                    s.BackgroundMinHeight = p.MinHeight;
+                    break;
+                case MediaType.Logo:
+                    s.LogoAspectRatio = p.AspectRatio;
+                    s.LogoAspectRatioTolerance = p.Tolerance;
+                    s.LogoMinWidth = p.MinWidth;
+                    s.LogoMinHeight = p.MinHeight;
+                    break;
+            }
         }
     }
 }

@@ -89,6 +89,15 @@ namespace MediaAudit
 
     public class MediaStandards
     {
+        // The bounds are inclusive. Ratios such as 330 / 300 differ from
+        // 1.0 by slightly more than 0.1 in binary floating point.
+        internal bool AcceptsAspect(int width, int height) =>
+            width > 0 && height > 0 &&
+            Math.Abs((double)width / height - ExpectedAspectRatio) <= AspectRatioTolerance + 1e-12;
+
+        internal bool TooLarge(int width, int height) =>
+            (MaxWidth > 0 && width > MaxWidth) || (MaxHeight > 0 && height > MaxHeight);
+
         public double ExpectedAspectRatio { get; set; }
         public double AspectRatioTolerance { get; set; }
         public int MinWidth { get; set; }
